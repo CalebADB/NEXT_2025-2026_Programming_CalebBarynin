@@ -1,0 +1,10 @@
+^C:\USERS\TN-2019\DESKTOP\WORK\UBISOFT\NEXT2026\NEXT_2025-2026_PROGRAMMING_CALEBBARYNIN\BUILD\WIN64\CMAKEFILES\D197EDFF541B4D54B29F28CA65B8F1FD\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin -BC:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/UbiTorContestAPI.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
