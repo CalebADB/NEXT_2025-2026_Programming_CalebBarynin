@@ -21,13 +21,13 @@ namespace ge
             Render,
             Always // Used primarily for ERROR calls
         };
-        static bool PRINTDEBUGINITIALIZE = false;
-        static bool PRINTDEBUGUPDATE = false;
-        static bool PRINTDEBUGPHYSICS = false;
-        static bool PRINTDEBUGRENDER = false;
-        static bool PRINTDEBUGALWAYS = true;
+        static bool PRINT_DEBUG_INITIALIZE = false;
+        static bool PRINT_DEBUG_UPDATE = false;
+        static bool PRINT_DEBUG_PHYSICS = false;
+        static bool PRINT_DEBUG_RENDER = false;
+        static bool PRINT_DEBUG_ALWAYS = true;
 
-        static bool PRINTOUTPUTLOG = false;
+        static bool PRINT_OUTPUT_LOG = false;
 
         class FOutputLog
         {
@@ -67,7 +67,7 @@ namespace ge
 
             void RenderLog()
             {
-                if (!PRINTOUTPUTLOG) return;
+                if (!PRINT_OUTPUT_LOG) return;
                 int OutputLogIdx = 1;
                 for (const auto& [_, MessageString] : OutputLogMessageString)
                 {
@@ -83,42 +83,41 @@ namespace ge
         };
 
         template<typename... Args>
-        void Output(EOutputType Type, const char* inString, Args... args)
+        void Output(EOutputType Type, const char* InString, Args... args)
         {
             switch (Type)
             {
             case Initialize:
-                if (!PRINTDEBUGINITIALIZE) return;
+                if (!PRINT_DEBUG_INITIALIZE) return;
                 break;
             case Update:
-                if (!PRINTDEBUGUPDATE) return;
+                if (!PRINT_DEBUG_UPDATE) return;
                 break;
             case Physics:
-                if (!PRINTDEBUGPHYSICS) return;
+                if (!PRINT_DEBUG_PHYSICS) return;
                 break;
             case Render:
-                if (!PRINTDEBUGRENDER) return;
+                if (!PRINT_DEBUG_RENDER) return;
                 break;
             case Always:
-                if (!PRINTDEBUGALWAYS) return;
+                if (!PRINT_DEBUG_ALWAYS) return;
                 break;
             }
 
-            char buffer[100];
-            int x = 10;
-            snprintf(buffer, sizeof(buffer), inString, args...);
+            char Buffer[100];
+            snprintf(Buffer, sizeof(Buffer), InString, args...);
 
             // Convert to std::wstring
-            std::wstring wideString;
-            for (size_t i = 0; i < std::strlen(buffer); ++i) {
-                wideString += static_cast<wchar_t>(buffer[i]);
+            std::wstring WideString;
+            for (size_t i = 0; i < std::strlen(Buffer); ++i) {
+                WideString += static_cast<wchar_t>(Buffer[i]);
             }
 
-            wideString += static_cast<wchar_t>('\n');
+            WideString += static_cast<wchar_t>('\n');
 
             // Use OutputDebugStringW for wide strings
-            OutputDebugStringW(wideString.c_str());
-            App::Print(10, 10, buffer, 1.0f, 1.0f, 1.0f, GLUT_BITMAP_TIMES_ROMAN_10);
+            OutputDebugStringW(WideString.c_str());
+            App::Print(10, 10, Buffer, 1.0f, 1.0f, 1.0f, GLUT_BITMAP_TIMES_ROMAN_10);
         }
     }
 };
