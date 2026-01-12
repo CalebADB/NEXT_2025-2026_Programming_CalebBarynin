@@ -1,14 +1,37 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\World\World.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesMath.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameTest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\World\World.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesDebug.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesGameGlobals.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesMath.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
     <CustomBuild Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{5491ACC4-C97E-3BA0-861D-9AAF6D167FD5}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source Files">
       <UniqueIdentifier>{F37E345D-5288-32BE-8E8A-D3A1E1E2099F}</UniqueIdentifier>
     </Filter>

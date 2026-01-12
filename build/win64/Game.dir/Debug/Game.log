@@ -1,3 +1,11 @@
-﻿  Building Custom Rule C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/CMakeLists.txt
-  GameTest.cpp
+﻿  World.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\utility(473,10): warning C4200: nonstandard extension used: zero-sized array in struct/union
+  (compiling source file '../../src/Game/GameEngine/Actor/World/World.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\utility(473,10):
+      This member will be ignored by a defaulted constructor or copy/move assignment operator
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\utility(473,10):
+      the template instantiation context (the oldest one first) is
+          C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesDebug.h(72,55):
+          see reference to class template instantiation 'std::pair<const int,char []>' being compiled
+  
   Game.vcxproj -> C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\build\win64\Debug\Game.exe

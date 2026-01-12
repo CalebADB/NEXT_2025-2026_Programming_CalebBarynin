@@ -15,6 +15,18 @@
 #include "../ContestAPI/app.h"
 //------------------------------------------------------------------------
 
+
+//------------------------------------------------------------------------
+// GameEngine include files
+//------------------------------------------------------------------------
+#include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+
+//------------------------------------------------------------------------
+// Game engine global decleration 
+//------------------------------------------------------------------------
+ge::AWorld* ge::GAMEWORLD = nullptr;
+
+
 //------------------------------------------------------------------------
 // Example data....
 //------------------------------------------------------------------------
@@ -33,17 +45,23 @@ enum
 //------------------------------------------------------------------------
 void Init()
 {
-	//------------------------------------------------------------------------
-	// Example Sprite Code....
-	testSprite = App::CreateSprite("./data/TestData/Test.bmp", 8, 4);
-	testSprite->SetPosition(400.0f, 400.0f);
-	const float speed = 1.0f / 15.0f;
-	testSprite->CreateAnimation(ANIM_BACKWARDS, speed, { 0,1,2,3,4,5,6,7 });
-	testSprite->CreateAnimation(ANIM_LEFT, speed, { 8,9,10,11,12,13,14,15 });
-	testSprite->CreateAnimation(ANIM_RIGHT, speed, { 16,17,18,19,20,21,22,23 });
-	testSprite->CreateAnimation(ANIM_FORWARDS, speed, { 24,25,26,27,28,29,30,31 });
-	testSprite->SetScale(1.0f);
-	//------------------------------------------------------------------------
+	ge::GAMEWORLD = new ge::AWorld(std::string("World"));
+
+	ge::GAMEWORLD->BeginWorld();
+
+	{ 
+		////------------------------------------------------------------------------
+		//// Example Sprite Code....
+		//testSprite = App::CreateSprite("./data/TestData/Test.bmp", 8, 4);
+		//testSprite->SetPosition(400.0f, 400.0f);
+		//const float speed = 1.0f / 15.0f;
+		//testSprite->CreateAnimation(ANIM_BACKWARDS, speed, { 0,1,2,3,4,5,6,7 });
+		//testSprite->CreateAnimation(ANIM_LEFT, speed, { 8,9,10,11,12,13,14,15 });
+		//testSprite->CreateAnimation(ANIM_RIGHT, speed, { 16,17,18,19,20,21,22,23 });
+		//testSprite->CreateAnimation(ANIM_FORWARDS, speed, { 24,25,26,27,28,29,30,31 });
+		//testSprite->SetScale(1.0f);
+		////------------------------------------------------------------------------
+	}
 }
 
 //------------------------------------------------------------------------
@@ -52,72 +70,77 @@ void Init()
 //------------------------------------------------------------------------
 void Update(const float deltaTime)
 {
-	//------------------------------------------------------------------------
-	// Example Sprite Code....
-	testSprite->Update(deltaTime);
-	if (App::GetController().GetLeftThumbStickX() > 0.5f)
+	float throttledDeltaTime = min(0.01f, deltaTime / 1000.0f);
+	ge::GAMEWORLD->UpdateWorld(throttledDeltaTime);
+	
 	{
-		testSprite->SetAnimation(ANIM_RIGHT);
-		float x, y;
-		testSprite->GetPosition(x, y);
-		x += 1.0f;
-		testSprite->SetPosition(x, y);
-	}
-	if (App::GetController().GetLeftThumbStickX() < -0.5f)
-	{
-		testSprite->SetAnimation(ANIM_LEFT);
-		float x, y;
-		testSprite->GetPosition(x, y);
-		x -= 1.0f;
-		testSprite->SetPosition(x, y);
-	}
-	if (App::GetController().GetLeftThumbStickY() > 0.5f)
-	{
-		testSprite->SetAnimation(ANIM_FORWARDS);
-		float x, y;
-		testSprite->GetPosition(x, y);
-		y += 1.0f;
-		testSprite->SetPosition(x, y);
-	}
-	if (App::GetController().GetLeftThumbStickY() < -0.5f)
-	{
-		testSprite->SetAnimation(ANIM_BACKWARDS);
-		float x, y;
-		testSprite->GetPosition(x, y);
-		y -= 1.0f;
-		testSprite->SetPosition(x, y);
-	}
+		////------------------------------------------------------------------------
+		//// Example Sprite Code....
+		//testSprite->Update(deltaTime);
+		//if (App::GetController().GetLeftThumbStickX() > 0.5f)
+		//{
+		//	testSprite->SetAnimation(ANIM_RIGHT);
+		//	float x, y;
+		//	testSprite->GetPosition(x, y);
+		//	x += 1.0f;
+		//	testSprite->SetPosition(x, y);
+		//}
+		//if (App::GetController().GetLeftThumbStickX() < -0.5f)
+		//{
+		//	testSprite->SetAnimation(ANIM_LEFT);
+		//	float x, y;
+		//	testSprite->GetPosition(x, y);
+		//	x -= 1.0f;
+		//	testSprite->SetPosition(x, y);
+		//}
+		//if (App::GetController().GetLeftThumbStickY() > 0.5f)
+		//{
+		//	testSprite->SetAnimation(ANIM_FORWARDS);
+		//	float x, y;
+		//	testSprite->GetPosition(x, y);
+		//	y += 1.0f;
+		//	testSprite->SetPosition(x, y);
+		//}
+		//if (App::GetController().GetLeftThumbStickY() < -0.5f)
+		//{
+		//	testSprite->SetAnimation(ANIM_BACKWARDS);
+		//	float x, y;
+		//	testSprite->GetPosition(x, y);
+		//	y -= 1.0f;
+		//	testSprite->SetPosition(x, y);
+		//}
 
-	if (App::GetController().CheckButton(App::BTN_DPAD_UP, false))
-	{
-		testSprite->SetScale(testSprite->GetScale() + 0.1f);
-	}
-	if (App::GetController().CheckButton(App::BTN_DPAD_DOWN, false))
-	{
-		testSprite->SetScale(testSprite->GetScale() - 0.1f);
-	}
-	if (App::GetController().CheckButton(App::BTN_DPAD_LEFT, false))
-	{
-		testSprite->SetAngle(testSprite->GetAngle() + 0.1f);
-	}
-	if (App::GetController().CheckButton(App::BTN_DPAD_RIGHT, false))
-	{
-		testSprite->SetAngle(testSprite->GetAngle() - 0.1f);
-	}
-	if (App::GetController().CheckButton(App::BTN_A, true))
-	{
-		testSprite->SetAnimation(-1);
-	}
-	//------------------------------------------------------------------------
-	// Sample Sound.
-	//------------------------------------------------------------------------
-	if (App::GetController().CheckButton(App::BTN_B, true))
-	{
-		App::PlayAudio("./Data/TestData/Test.wav", true);
-	}
-	if (App::GetController().CheckButton(App::BTN_X, true))
-	{
-		App::StopAudio("./Data/TestData/Test.wav");
+		//if (App::GetController().CheckButton(App::BTN_DPAD_UP, false))
+		//{
+		//	testSprite->SetScale(testSprite->GetScale() + 0.1f);
+		//}
+		//if (App::GetController().CheckButton(App::BTN_DPAD_DOWN, false))
+		//{
+		//	testSprite->SetScale(testSprite->GetScale() - 0.1f);
+		//}
+		//if (App::GetController().CheckButton(App::BTN_DPAD_LEFT, false))
+		//{
+		//	testSprite->SetAngle(testSprite->GetAngle() + 0.1f);
+		//}
+		//if (App::GetController().CheckButton(App::BTN_DPAD_RIGHT, false))
+		//{
+		//	testSprite->SetAngle(testSprite->GetAngle() - 0.1f);
+		//}
+		//if (App::GetController().CheckButton(App::BTN_A, true))
+		//{
+		//	testSprite->SetAnimation(-1);
+		//}
+		////------------------------------------------------------------------------
+		//// Sample Sound.
+		////------------------------------------------------------------------------
+		//if (App::GetController().CheckButton(App::BTN_B, true))
+		//{
+		//	App::PlayAudio("./Data/TestData/Test.wav", true);
+		//}
+		//if (App::GetController().CheckButton(App::BTN_X, true))
+		//{
+		//	App::StopAudio("./Data/TestData/Test.wav");
+		//}
 	}
 }
 
@@ -127,42 +150,47 @@ void Update(const float deltaTime)
 //------------------------------------------------------------------------
 void Render()
 {
-	//------------------------------------------------------------------------
-	// Example Sprite Code....
-	testSprite->Draw();
-	//------------------------------------------------------------------------
+	ge::GAMEWORLD->RenderWorld();
 
-	//------------------------------------------------------------------------
-	// Example Text.
-	//------------------------------------------------------------------------
-	App::Print(100, 100, "Sample Text");
 
-	//------------------------------------------------------------------------
-	// Example Line Drawing.
-	//------------------------------------------------------------------------
-	static float a = 0.0f;
-	const float r = 1.0f;
-	float g = 1.0f;
-	float b = 1.0f;
-	a += 0.1f;
-	for (int i = 0; i < 20; i++)
 	{
+		////------------------------------------------------------------------------
+		//// Example Sprite Code....
+		//testSprite->Draw();
+		////------------------------------------------------------------------------
 
-		const float sx = 200 + sinf(a + i * 0.1f) * 60.0f;
-		const float sy = 200 + cosf(a + i * 0.1f) * 60.0f;
-		const float ex = 700 - sinf(a + i * 0.1f) * 60.0f;
-		const float ey = 700 - cosf(a + i * 0.1f) * 60.0f;
-		g = (float)i / 20.0f;
-		b = (float)i / 20.0f;
-		App::DrawLine(sx, sy, ex, ey, r, g, b);
+		////------------------------------------------------------------------------
+		//// Example Text.
+		////------------------------------------------------------------------------
+		//App::Print(100, 100, "Sample Text");
+
+		////------------------------------------------------------------------------
+		//// Example Line Drawing.
+		////------------------------------------------------------------------------
+		//static float a = 0.0f;
+		//const float r = 1.0f;
+		//float g = 1.0f;
+		//float b = 1.0f;
+		//a += 0.1f;
+		//for (int i = 0; i < 20; i++)
+		//{
+
+		//	const float sx = 200 + sinf(a + i * 0.1f) * 60.0f;
+		//	const float sy = 200 + cosf(a + i * 0.1f) * 60.0f;
+		//	const float ex = 700 - sinf(a + i * 0.1f) * 60.0f;
+		//	const float ey = 700 - cosf(a + i * 0.1f) * 60.0f;
+		//	g = (float)i / 20.0f;
+		//	b = (float)i / 20.0f;
+		//	App::DrawLine(sx, sy, ex, ey, r, g, b);
+		//}
+
+		////------------------------------------------------------------------------
+		//// Example Triangle Drawing.
+		////------------------------------------------------------------------------
+		//App::DrawTriangle(600.0f, 300.0f, -1, 1, 650.0f, 400.0f, 0, 1, 700.0f, 300.0f, 0, 1, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f);
+		//App::DrawTriangle(500.0f, 300.0f, 0, 1, 550.0f, 450.0f, 0.5, 1, 700.0f, 340.0f, -0.5, 1, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+		//App::DrawTriangle(800.0f, 300.0f, 0, 1, 850.0f, 400.0f, 0, 1, 900.0f, 300.0f, 0, 1, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, true);
 	}
-
-	//------------------------------------------------------------------------
-	// Example Triangle Drawing.
-	//------------------------------------------------------------------------
-	App::DrawTriangle(600.0f, 300.0f, -1, 1, 650.0f, 400.0f, 0, 1, 700.0f, 300.0f, 0, 1, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f);
-	App::DrawTriangle(500.0f, 300.0f, 0, 1, 550.0f, 450.0f, 0.5, 1, 700.0f, 340.0f, -0.5, 1, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-	App::DrawTriangle(800.0f, 300.0f, 0, 1, 850.0f, 400.0f, 0, 1, 900.0f, 300.0f, 0, 1, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, true);
 }
 //------------------------------------------------------------------------
 // Add your shutdown code here. Called when the APP_QUIT_KEY is pressed.
@@ -170,8 +198,13 @@ void Render()
 //------------------------------------------------------------------------
 void Shutdown()
 {
-	//------------------------------------------------------------------------
-	// Example Sprite Code....
-	delete testSprite;
-	//------------------------------------------------------------------------
+	//ge::debug::Output(ge::debug::EOutputType::Always, "Shutdown()");
+
+
+	{
+		////------------------------------------------------------------------------
+		//// Example Sprite Code....
+		//delete testSprite;
+		////------------------------------------------------------------------------
+	}
 }
