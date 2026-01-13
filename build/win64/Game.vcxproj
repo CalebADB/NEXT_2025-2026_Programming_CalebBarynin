@@ -394,6 +394,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Manager\Physics\Octree.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Manager\Physics\PhysicsManager.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Manager\Render\RenderManager.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Manager\UI\UIManager.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Physics\GravityWellComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Physics\OrbitComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Physics\PhysicalComp.h" />
@@ -405,6 +406,13 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Scene\Mesh\SphereMeshComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Scene\SceneComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Scene\Shape\ShapeComp.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Cursor\UICursorComp.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIBoxComp.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIButtonComp.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIScalarBarComp.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UITextComp.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Overlay\UIOverlayComp.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\UIComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Object.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesDebug.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesGameGlobals.h" />
@@ -431,6 +439,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Manager\Physics\Octree.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Manager\Physics\PhysicsManager.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Manager\Render\RenderManager.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Manager\UI\UIManager.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Physics\GravityWellComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Physics\OrbitComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Physics\PhysicalComp.cpp" />
@@ -442,6 +451,13 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Scene\Mesh\SphereMeshComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Scene\SceneComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Scene\Shape\ShapeComp.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Cursor\UICursorComp.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIBoxComp.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIButtonComp.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIScalarBarComp.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UITextComp.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Overlay\UIOverlayComp.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\UIComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Object.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesMath.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameTest.cpp" />
