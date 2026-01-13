@@ -115,6 +115,7 @@ namespace ge
 
         //////////math::MVector3 PlayerPosition = GAMEWORLD->GameManagerComp->GetPlayer()->GetGlobalTransformData().Position;
         math::MVector3 PlayerPosition = math::MVector3::ZeroVector();
+        //////////
 
         math::MVector3 RotatedNorthPole = LocalNorthPole.GetRotatedBy(SphereRotation) * Radius;//math::MVector3(LocalNorthPole.X * Scale.X, LocalNorthPole.Y * Scale.Y, LocalNorthPole.Z * Scale.Z).RotatedBy(SphereRotation);
         math::MVector3 RotatedSouthPole = math::MVector3::GetInverse(RotatedNorthPole);

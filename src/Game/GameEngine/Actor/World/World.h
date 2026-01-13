@@ -1,11 +1,17 @@
 #ifndef _GWORLD_H
 #define _GWORLD_H
 
+#include <string>
+#include <vector>
+#include <memory>
+#include <type_traits>
+
 #include "GameEngine/Utilities/UtilitiesDebug.h"
 
 #include "GameEngine/Actor/Actor.h"
 
 #include "GameEngine/Comp/Manager/Render/RenderManager.h"
+#include "GameEngine/Comp/Manager/Physics/PhysicsManager.h"
 
 namespace ge
 {
@@ -14,11 +20,12 @@ namespace ge
 	public:
 		GRenderManagerComp* RenderManagerComp = nullptr;
 
+		GPhysicsManagerComp* PhysicsManagerComp = nullptr;
+
 	protected:
 		int frame = 0;
 
 		std::vector<std::unique_ptr<GObject>> Objects;
-
 
 	public:
 		AWorld(const std::string& Name)

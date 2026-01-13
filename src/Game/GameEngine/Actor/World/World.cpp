@@ -4,7 +4,9 @@ namespace ge
 {
     void AWorld::BeginWorld()
     {
+        AWorld::Begin();
 
+        frame = -1;
     }
 
 

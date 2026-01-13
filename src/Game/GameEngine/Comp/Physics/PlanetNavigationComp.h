@@ -1,0 +1,60 @@
+#ifndef _GPLANETNAVIGATORCOMP_H
+#define _GPLANETNAVIGATORCOMP_H
+
+#include "GameEngine/Utilities/UtilitiesMath.h"
+
+#include "GameEngine/Comp/Comp.h"
+
+#include "GameEngine/Comp/Physics/PhysicalComp.h"
+
+namespace ge
+{
+    class APlanet;
+
+    // Main physics component class
+    class GPlanetNavigationComp : public GComp
+    {
+    protected:
+        // Navigator Propertied
+        GPhysicalComp* PhysicalComp = nullptr;
+        float GroundDisplacement = 0.0;
+
+        // Planet Properties
+        APlanet* EmbarkedPlanet = nullptr;
+
+        math::MVector3 PlanetNorthPole = math::MVector3::UpVector();
+        math::MQuaternion SphericalLocation = math::MQuaternion::Identity();
+        math::MQuaternion Direction = math::MQuaternion::Identity();
+        float PlanetRadius = 0.0f;
+        float NavigatorTangentialSpeed = 0.0f;
+        math::MVector3 NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
+
+    public:
+        GPlanetNavigationComp(const std::string& Name)
+            :
+            GComp(Name)
+        {};
+
+        void Initialize(GPhysicalComp* PhysicalComp, float GroundDisplacement);
+
+        virtual void Destroy();
+
+    protected:
+        virtual void Update(float deltaTime);
+
+    public:
+        bool IsEmbarked() const { return PhysicalComp->GetPhysicsType() == EPhysicsType::PlanetSurface; }
+        virtual void EmbarkOn(APlanet* Planet, math::MVector3 NavigatorVelocity);
+        virtual void Disembark(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
+
+        void AddTangentialAcceleration(math::MVector3 FrameAcceleration);
+        void ApplyTangentialAcceleration(float deltaTime);
+
+        math::MTransformData GetLocalTransformData();
+
+        APlanet* GetEmbarkedPlanet() const;
+        math::MVector3 GetNavigatorUp();
+    };
+}
+
+#endif // _GPLANETNAVIGATORCOMP_H
