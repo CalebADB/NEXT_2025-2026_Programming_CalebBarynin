@@ -3,7 +3,9 @@
 
 #include "GameEngine/Comp/Manager/Manager.h"
 
+#include "GameEngine/Comp/Scene/Camera/CameraComp.h"
 #include "GameEngine/Comp/Scene/Mesh/MeshComp.h"
+#include "GameEngine/Comp/Scene/Mesh/SphereMeshComp.h"
 
 namespace ge
 {
@@ -20,7 +22,7 @@ namespace ge
 	private:
 		std::list<GMeshComp*> MeshComps;
 		std::vector<FOccludedMeshData> FrameOccludedMeshDatas;
-		//////////GCameraComp* GameCameraComp = nullptr;
+		GCameraComp* GameCameraComp = nullptr;
 
 		float PulseSpeed = 2;
 		float PulseInterval = 2;
@@ -36,31 +38,32 @@ namespace ge
 		GRenderManagerComp(const std::string& Name)
 			:
 			GManagerComp(Name)
-		{}
+		{
+		}
 
 		virtual void Begin();
 
 	protected:
 		virtual void Update(float deltaTime);
 	public:
-		//////////void AssignGameCamera(GCameraComp* CameraComp);
+		void AssignGameCamera(GCameraComp* CameraComp);
 
 		void AddMeshComp(GMeshComp* MeshComp);
 		void RemoveMeshComp(GMeshComp* MeshComp);
 
-		//////////void Render();
-		//////////void PostProcess();
+		void Render();
+		void PostProcess();
 
 		math::MMatrix4x4 GetViewMatrix() const;
 		math::MMatrix4x4 GetProjectionMatrix() const;
 
 	private:
-		//////////math::MMatrix4x4 BuildProjectionMatrix();
-		//////////void DrawXAtPosition(float X, float Y);
-		//////////void DrawCircleAtPosition(float X, float Y, float Radius);
-		//////////void DrawBounds(float MinX, float MinY, float MaxX, float MaxY, math::MVector3 Color);
-		//////////void DrawTriangle(math::MVector3 PointA, math::MVector3 PointB, math::MVector3 PointC, math::MVector3 Color);
-		//////////void AddOccludedMeshData(GMeshComp* MeshComp);
+		math::MMatrix4x4 BuildProjectionMatrix();
+		void DrawXAtPosition(float X, float Y);
+		void DrawCircleAtPosition(float X, float Y, float Radius);
+		void DrawBounds(float MinX, float MinY, float MaxX, float MaxY, math::MVector3 Color);
+		void DrawTriangle(math::MVector3 PointA, math::MVector3 PointB, math::MVector3 PointC, math::MVector3 Color);
+		void AddOccludedMeshData(GMeshComp* MeshComp);
 	};
 };
 

@@ -33,7 +33,7 @@ namespace ge
         {
         private:
             std::map<int, float> OutputLogMessageTime;
-            std::map<int, char[]> OutputLogMessageString;
+            std::map<int, std::string> OutputLogMessageString;
             float OldestMessageIdx = 0;
             float NextMessageIdx = 0;
             float MaxOutputLogMessages = 10;
@@ -67,18 +67,18 @@ namespace ge
 
             void RenderLog()
             {
-                if (!PRINT_OUTPUT_LOG) return;
-                int OutputLogIdx = 1;
-                for (const auto& [_, MessageString] : OutputLogMessageString)
-                {
-                    if (OutputLogIdx > MaxOutputLogMessages)
-                    {
-                        break;
-                    }
-                    App::Print(10, 10, MessageString, 1.0f, 1.0f, 1.0f, GLUT_BITMAP_TIMES_ROMAN_10);
+                //if (!PRINT_OUTPUT_LOG) return;
+                //int OutputLogIdx = 1;
+                //for (const auto& [_, MessageString] : OutputLogMessageString)
+                //{
+                //    if (OutputLogIdx > MaxOutputLogMessages)
+                //    {
+                //        break;
+                //    }
+                //    App::Print(10, 10, MessageString, 1.0f, 1.0f, 1.0f, GLUT_BITMAP_TIMES_ROMAN_10);
 
-                    OutputLogIdx++;
-                }
+                //    OutputLogIdx++;
+                //}
             }
         };
 
