@@ -26,10 +26,11 @@ namespace ge
 		GOctree* Octree = nullptr;
 
 	public:
-		GPhysicsManagerComp(const std::string& Name) 
-			: 
-			GManagerComp(Name) 
-		{}
+		GPhysicsManagerComp(const std::string& Name)
+			:
+			GManagerComp(Name)
+		{
+		}
 
 		virtual void Begin();
 		virtual void Destroy();
@@ -39,29 +40,29 @@ namespace ge
 		void AddPhysicalComp(GPhysicalComp* PhysicalComp);
 		void AddPlanetNavigationComp(GPlanetNavigationComp* PlanetNavigationComp);
 		void AddGravityWellComp(GGravityWellComp* GravityWellComp);
-		
+
 		void RemovePlayerControllerComp(GPlayerControllerComp* PlayerControllerComp);
 		void RemovePhysicalComp(GPhysicalComp* PhysicalComp);
 		void RemovePlanetNavigationComp(GPlanetNavigationComp* PlanetNavigationComp);
 		void RemoveGravityWellComp(GGravityWellComp* GravityWellComp);
 
-		//////////void HandleForces(float deltaTime);
-		//////////void HandleDisplacement(float deltaTime);
+		void HandleForces(float deltaTime);
+		void HandleDisplacement(float deltaTime);
 
-		//////////void ResetTriggerCollisions();
-		//////////void CheckCollisions();
+		void ResetTriggerCollisions();
+		void CheckCollisions();
 
 	private:
-		//////////math::MVector3 GetGravityAtPosition(math::MVector3 Position);
+		math::MVector3 GetGravityAtPosition(math::MVector3 Position);
 
-		//////////void HandleCollision(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2);
-		//////////void HandlePlanetCollisionImpact(GPlanetPhysicalComp* TargetPhysicalComp);
-		//////////void HandlePlayerCollisionImpact(GPlayerPhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
-		//////////void HandlePressureWaveCollisionImpact(GPressureWavePhysicalComp* TargetPhysicalComp);
-		//////////void HandleProjectileCollisionImpact(GProjectilePhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
-		//////////void HandlePropCollisionImpact(GPropPhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
-		//////////void HandleTriggerCollision(GTriggerPhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp);
-		
+		void HandleCollision(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2);
+		void HandlePlanetCollisionImpact(GPlanetPhysicalComp* TargetPhysicalComp);
+		void HandlePlayerCollisionImpact(GPlayerPhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
+		void HandlePressureWaveCollisionImpact(GPressureWavePhysicalComp* TargetPhysicalComp);
+		void HandleProjectileCollisionImpact(GProjectilePhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
+		void HandlePropCollisionImpact(GPropPhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
+		void HandleTriggerCollision(GTriggerPhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp);
+
 	};
 };
 
