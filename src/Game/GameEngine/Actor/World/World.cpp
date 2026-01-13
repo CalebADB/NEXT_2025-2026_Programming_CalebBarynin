@@ -4,7 +4,6 @@ namespace ge
 {
     void AWorld::BeginWorld()
     {
-        ge::debug::Output(ge::debug::EOutputType::Always, "BeginWorld(), %s", Name.c_str());
 
     }
 

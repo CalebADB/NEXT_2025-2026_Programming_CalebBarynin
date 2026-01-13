@@ -5,17 +5,20 @@
 
 #include "GameEngine/Actor/Actor.h"
 
+#include "GameEngine/Comp/Manager/Render/RenderManager.h"
+
 namespace ge
 {
 	class AWorld : public AActor
 	{
 	public:
-		const std::string Name;
+		GRenderManagerComp* RenderManagerComp = nullptr;
 
 	protected:
 		int frame = 0;
 
 		std::vector<std::unique_ptr<GObject>> Objects;
+
 
 	public:
 		AWorld(const std::string& Name)

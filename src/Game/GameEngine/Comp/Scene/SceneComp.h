@@ -1,9 +1,9 @@
 #ifndef _GSCENECOMP_H
 #define _GSCENECOMP_H
 
-#include "GameEngine/Comp/Comp.h"
-
 #include "GameEngine/Utilities/UtilitiesMath.h"
+
+#include "GameEngine/Comp/Comp.h"
 
 namespace ge
 {
