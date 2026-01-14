@@ -1,6 +1,8 @@
 #include "PhysicsManager.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+#include "GameEngine/Actor/World/World.h"
+
 
 #include "GameEngine/Actor/Planet/Planet.h"
 #include "GameEngine/Actor/Player/Player.h"

@@ -1,5 +1,10 @@
 #include "World.h"
 
+#include "GameEngine/Comp/Manager/Game/GameManager.h"
+#include "GameEngine/Comp/Manager/UI/UIManager.h"
+#include "GameEngine/Comp/Manager/Render/RenderManager.h"
+#include "GameEngine/Comp/Manager/Physics/PhysicsManager.h"
+
 namespace ge
 {
     void AWorld::BeginWorld()

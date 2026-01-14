@@ -1,6 +1,8 @@
 #include "GolfHole.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+#include "GameEngine/Actor/World/World.h"
+
 
 #include <random>
 
@@ -51,8 +53,5 @@ namespace ge
         math::MQuaternion RadialCoord = math::MQuaternion::FromEuler(math::MVector3(RandRoll, RandPitch, RandYaw));
         math::MVector3 LocalPosition = math::MVector3::UpVector().GetRotatedBy(RadialCoord) * (PlanetRadius);
         SetLocalTransformData(math::MTransformData(LocalPosition, RadialCoord, math::MVector3::OneVector()));
-    }
-    void AGolfHole::DebugFunc2020()
-    {
     }
 };

@@ -1,6 +1,8 @@
 #include "SpherePlanet.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+#include "GameEngine/Actor/World/World.h"
+
 
 namespace ge
 {

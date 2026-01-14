@@ -1,6 +1,9 @@
 #include "MeshComp.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+#include "GameEngine/Actor/World/World.h"
+#include "GameEngine/Comp/Manager/Render/RenderManager.h"
+
 
 namespace ge
 {

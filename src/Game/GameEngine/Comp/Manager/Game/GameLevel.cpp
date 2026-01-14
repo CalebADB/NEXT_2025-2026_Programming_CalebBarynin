@@ -1,6 +1,8 @@
 #include "GameLevel.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+#include "GameEngine/Actor/World/World.h"
+
 
 #include "GameEngine/Comp/UI/Overlay/UIGolfNavOverlayComp.h"
 #include "GameEngine/Comp/UI/Overlay/UIGolfMenuOverlayComp.h"

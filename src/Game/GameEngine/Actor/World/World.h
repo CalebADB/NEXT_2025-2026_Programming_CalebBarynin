@@ -10,13 +10,13 @@
 
 #include "GameEngine/Actor/Actor.h"
 
-#include "GameEngine/Comp/Manager/Game/GameManager.h"
-#include "GameEngine/Comp/Manager/UI/UIManager.h"
-#include "GameEngine/Comp/Manager/Render/RenderManager.h"
-#include "GameEngine/Comp/Manager/Physics/PhysicsManager.h"
-
 namespace ge
 {
+	class GGameManagerComp;
+	class GUIManagerComp;
+	class GRenderManagerComp;
+	class GPhysicsManagerComp;
+
 	class AWorld : public AActor
 	{
 	public:

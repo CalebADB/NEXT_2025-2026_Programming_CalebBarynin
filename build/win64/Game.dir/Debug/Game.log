@@ -1,50 +1,18 @@
-﻿  Actor.cpp
-  Particle.cpp
-  ParticleEffect.cpp
-  EssentialShape.cpp
-  OrbitingBody.cpp
-  Planet.cpp
-  OrbitingSpherePlanet.cpp
-  SpherePlanet.cpp
-  Player.cpp
-  Wheatley.cpp
-  PressureWave.cpp
-  GolfBall.cpp
-  Projectile.cpp
-  Prop.cpp
-  TimeContainerProp.cpp
+﻿  Wheatley.cpp
   GolfHole.cpp
-  Trigger.cpp
   World.cpp
-  PlayerControllerComp.cpp
   GameLevel.cpp
-  Generating Code...
-  Compiling...
   GameManager.cpp
-  Octree.cpp
-  PhysicsManager.cpp
-  GravityWellComp.cpp
-  PhysicalComp.cpp
   PlanetNavigationComp.cpp
-  PlayerArmComp.cpp
-  EssentialMeshComp.cpp
-  MeshComp.cpp
   SphereMeshComp.cpp
-  ShapeComp.cpp
-  UIButtonComp.cpp
-  UIScalarBarComp.cpp
-  UITextComp.cpp
   UIFuelScalarBarComp.cpp
   UIMoneyTextComp.cpp
   UIBallInfoComp.cpp
   UICollectGolfMoneyComp.cpp
   UIGolfLevelInfoComp.cpp
   UIWinScreenComp.cpp
-  Generating Code...
-  Compiling...
   UIGolfMenuOverlayComp.cpp
   UIGolfNavOverlayComp.cpp
-  UIOverlayComp.cpp
   UIStoreMenuOverlayComp.cpp
   UITitleMenuOverlayComp.cpp
   UIAddFuelButtonComp.cpp
@@ -55,6 +23,4 @@
   UIUpgradeFuelTankButtonComp.cpp
   UIUpgradeJetpackThrustButtonComp.cpp
   UIUpgradeJumpThrustButtonComp.cpp
-  GameTest.cpp
-  Generating Code...
   Game.vcxproj -> C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\build\win64\Debug\Game.exe

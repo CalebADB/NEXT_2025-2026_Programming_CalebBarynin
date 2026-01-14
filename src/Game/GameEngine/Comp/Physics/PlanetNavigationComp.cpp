@@ -1,6 +1,10 @@
 #include "PlanetNavigationComp.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+#include "GameEngine/Actor/World/World.h"
+#include "GameEngine/Comp/Manager/Game/GameManager.h"
+#include "GameEngine/Comp/Manager/Physics/PhysicsManager.h"
+
 
 #include "GameEngine/Actor/Planet/Planet.h"
 #include "GameEngine/Actor/Planet/SpherePlanet/SpherePlanet.h"

@@ -20,6 +20,7 @@
 // GameEngine include files
 //------------------------------------------------------------------------
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+#include "GameEngine/Actor/World/World.h"
 
 //------------------------------------------------------------------------
 // Game engine global decleration 
