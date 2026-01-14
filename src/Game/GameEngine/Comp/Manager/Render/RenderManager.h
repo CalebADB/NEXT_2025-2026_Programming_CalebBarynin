@@ -51,7 +51,7 @@ namespace ge
 		void AddMeshComp(GMeshComp* MeshComp);
 		void RemoveMeshComp(GMeshComp* MeshComp);
 
-		void Render();
+		void BuildMatrices();
 		void PostProcess();
 
 		math::MMatrix4x4 GetViewMatrix() const;

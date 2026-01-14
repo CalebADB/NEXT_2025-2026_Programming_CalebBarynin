@@ -26,7 +26,7 @@ namespace ge
 		std::vector<std::vector<math::MQuaternion>> RadialGrid;
 		std::vector<std::vector<math::MVector3>> DisplacementGrid;
 		std::vector<std::vector<float>> DotProductGrid;
-		std::vector<std::vector<math::MVector3>> SilouetteTriangles;
+		std::vector<std::vector<math::MVector3>> SilhouetteTriangles;
 
 		math::MVector2 ScreenMin = math::MVector2::ZeroVector();
 		math::MVector2 ScreenMax = math::MVector2::ZeroVector();
@@ -37,14 +37,16 @@ namespace ge
 		float SphereZValue = 0.0f;
 		int LimitSelection = 0;
 
-		bool bIsSilouetteFrozen = false;
-		math::MVector3 SilouetteSphereToPlayer = math::MVector3::ZeroVector();
-		math::MVector3 SilouetteSphereToPlayerDir = math::MVector3::ZeroVector();
+		bool bShouldDrawSilhouette = false;
+		bool bIsSilhouetteFrozen = false;
+		math::MVector3 SilhouetteSphereToPlayer = math::MVector3::ZeroVector();
+		math::MVector3 SilhouetteSphereToPlayerDir = math::MVector3::ZeroVector();
+
 	public:
 		math::MVector3 ScreenSphereCenter = math::MVector3::ZeroVector();
 		float MaxScreenRadius = 1.0f;
 		math::MVector3 MaxScreenSphereCoord = math::MVector3::ZeroVector();
-		FSilouetteNode SilouetteNodeTree;
+		FSilhouetteNode SilhouetteNodeTree;
 
 	public:
 		GSphereMeshComp(const std::string& Name)
@@ -65,9 +67,10 @@ namespace ge
 		math::MVector2 GetSphereScreenMax() { return ScreenMax; };
 
 	private:
-		void BuildGrid();
-		void BuildSilouetteTree();
-		void BuildSphereRenderDataBuffer();
+		void BuildRadialGrid();
+		void BuildSilhouetteTree();
+
+		void BuildGridRenderDataBuffer();
 		void BuildSphereLineRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, float DotProduct, bool bIsPole);
 	};
 };

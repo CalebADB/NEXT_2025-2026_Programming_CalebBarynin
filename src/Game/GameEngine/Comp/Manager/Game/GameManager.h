@@ -62,7 +62,6 @@ namespace ge
 		void HandleKeyboard();
 		void HandleCursor(float deltaTime);
 		void HandleUI();
-		void ReleaseCursor();
 
 		void HandleLevel();
 		void LoadLevel(EGameLevelType GameLevelTitle);

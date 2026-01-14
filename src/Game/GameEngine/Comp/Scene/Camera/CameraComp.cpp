@@ -6,6 +6,7 @@ namespace ge
     {
         GSceneComp::Begin();
     }
+
     void GCameraComp::Update(float deltaTime)
     {
         GSceneComp::Update(deltaTime);

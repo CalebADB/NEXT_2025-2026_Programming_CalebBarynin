@@ -149,11 +149,11 @@ namespace ge
 
 	void GGameManagerComp::HandleCursor(float deltaTime)
 	{
-		float MouseX = 0.0f;
-		float MouseY = 0.0f;
-		App::GetMousePos(MouseX, MouseY);
-		CursorPosition = math::MVector2(MouseX, MouseY);
-		CursorDelta = CursorPosition - LastCursorPosition;
+		//float MouseX = 0.0f;
+		//float MouseY = 0.0f;
+		//App::GetMousePos(MouseX, MouseY);
+		//CursorPosition = math::MVector2(MouseX, MouseY);
+		//CursorDelta = CursorPosition - LastCursorPosition;
 
 		switch (GameInputType)
 		{
@@ -169,11 +169,11 @@ namespace ge
 		}
 		case EGameInputType::PlayerCamera:
 		{
-			APlayer* Player = GetPlayer();
-			if (Player != nullptr)
-			{
-				Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromCursor(deltaTime, CursorDelta);
-			}
+			//APlayer* Player = GetPlayer();
+			//if (Player != nullptr)
+			//{
+			//	Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromCursor(deltaTime, CursorDelta);
+			//}
 
 			break;
 		}
@@ -206,12 +206,6 @@ namespace ge
 			}
 		}
 	}
-
-	void GGameManagerComp::ReleaseCursor()
-	{
-
-	}
-
 
 	void GGameManagerComp::HandleLevel()
 	{

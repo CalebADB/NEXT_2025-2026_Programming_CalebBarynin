@@ -4,7 +4,7 @@
 
 namespace ge
 {
-	void FSilouetteNode::SetTriangleScreenPoints()
+	void FSilhouetteNode::SetTriangleScreenPoints()
 	{
 		math::MMatrix4x4 ViewMatrix = GAMEWORLD->RenderManagerComp->GetViewMatrix();
 		math::MMatrix4x4 ProjectionMatrix = GAMEWORLD->RenderManagerComp->GetProjectionMatrix();
@@ -87,9 +87,15 @@ namespace ge
 		return RenderDataLines;
 	}
 
+	std::vector <FRenderDataTri> GMeshComp::GetRenderDataTris() const
+	{
+		return RenderDataTris;
+	}
+
 	void GMeshComp::BuildRenderDataBuffer()
 	{
         RenderDataLines.clear();
+		RenderDataTris.clear();
 
         if (!bIsVisible)
         {

@@ -117,7 +117,7 @@ namespace ge
 
             // Use OutputDebugStringW for wide strings
             OutputDebugStringW(WideString.c_str());
-            App::Print(10, 10, Buffer, 1.0f, 1.0f, 1.0f, GLUT_BITMAP_TIMES_ROMAN_10);
+            //App::Print(10, 10, Buffer, 1.0f, 1.0f, 1.0f, GLUT_BITMAP_TIMES_ROMAN_10);
         }
     }
 };

@@ -5,6 +5,7 @@ namespace ge
 	void GUICursorComp::UpdateUI()
 	{
 		App::GetMousePos(Position.X, Position.Y);
+		Position.Y = APP_INIT_WINDOW_HEIGHT - Position.Y;
 
 		GUIComp::UpdateUI();
 	}

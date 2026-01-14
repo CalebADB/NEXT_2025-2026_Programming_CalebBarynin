@@ -41,13 +41,15 @@ namespace ge
         GComp::Update(deltaTime);
     }
 
-    void GRenderManagerComp::Render()
+    void GRenderManagerComp::BuildMatrices()
     {
         // Preliminary checks
         if (GameCameraComp == nullptr)
         {
             return;
         }
+
+        debug::Output(debug::Always, "BuildMatrices");
 
         // Get camera orientation and position
         math::MQuaternion CamOrientation = GameCameraComp->GetGlobalTransformData().Rotation;
@@ -60,7 +62,7 @@ namespace ge
         math::MVector3 CamUp = math::MVector3::UpVector().GetRotatedBy(CamOrientation);
         // Compute view matrix
         ViewMatrix = math::MMatrix4x4::CreateViewMatrix(CamPosition, CamTarget, CamUp);
-
+        
         ProjectionMatrix = BuildProjectionMatrix();
     }
 
@@ -110,15 +112,15 @@ namespace ge
             GSphereMeshComp* SphereMeshComp = (GSphereMeshComp*)OccludedMeshData.MeshComp;
 
             bool bShouldDrawBounds = true;
-            for (FSilouetteNode SilouetteNodeFirstDegree : SphereMeshComp->SilouetteNodeTree.Nodes)
+            for (FSilhouetteNode SilhouetteNodeFirstDegree : SphereMeshComp->SilhouetteNodeTree.Nodes)
             {
-                DrawTriangle(SilouetteNodeFirstDegree.TriangleScreenPointA, SilouetteNodeFirstDegree.TriangleScreenPointB, SilouetteNodeFirstDegree.TriangleScreenPointC, math::MVector3::GetColorRed());
-                if (bShouldDrawBounds) DrawBounds(SilouetteNodeFirstDegree.MinBounds.X, SilouetteNodeFirstDegree.MinBounds.Y, SilouetteNodeFirstDegree.MaxBounds.X, SilouetteNodeFirstDegree.MaxBounds.Y, math::MVector3::GetColorGold());
+                DrawTriangle(SilhouetteNodeFirstDegree.TriangleScreenPointA, SilhouetteNodeFirstDegree.TriangleScreenPointB, SilhouetteNodeFirstDegree.TriangleScreenPointC, math::MVector3::GetColorRed());
+                if (bShouldDrawBounds) DrawBounds(SilhouetteNodeFirstDegree.MinBounds.X, SilhouetteNodeFirstDegree.MinBounds.Y, SilhouetteNodeFirstDegree.MaxBounds.X, SilhouetteNodeFirstDegree.MaxBounds.Y, math::MVector3::GetColorGold());
 
-                for (FSilouetteNode SilouetteNodeSecondDegree : SilouetteNodeFirstDegree.Nodes)
+                for (FSilhouetteNode SilhouetteNodeSecondDegree : SilhouetteNodeFirstDegree.Nodes)
                 {
-                    DrawTriangle(SilouetteNodeSecondDegree.TriangleScreenPointA, SilouetteNodeSecondDegree.TriangleScreenPointB, SilouetteNodeSecondDegree.TriangleScreenPointC, math::MVector3::GetColorRed());
-                    if (bShouldDrawBounds) DrawBounds(SilouetteNodeSecondDegree.MinBounds.X, SilouetteNodeSecondDegree.MinBounds.Y, SilouetteNodeSecondDegree.MaxBounds.X, SilouetteNodeSecondDegree.MaxBounds.Y, math::MVector3::GetColorGold());
+                    DrawTriangle(SilhouetteNodeSecondDegree.TriangleScreenPointA, SilhouetteNodeSecondDegree.TriangleScreenPointB, SilhouetteNodeSecondDegree.TriangleScreenPointC, math::MVector3::GetColorRed());
+                    if (bShouldDrawBounds) DrawBounds(SilhouetteNodeSecondDegree.MinBounds.X, SilhouetteNodeSecondDegree.MinBounds.Y, SilhouetteNodeSecondDegree.MaxBounds.X, SilhouetteNodeSecondDegree.MaxBounds.Y, math::MVector3::GetColorGold());
                     bShouldDrawBounds = false;
                 }
             }

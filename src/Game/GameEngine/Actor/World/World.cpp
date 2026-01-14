@@ -70,7 +70,8 @@ namespace ge
     void AWorld::RenderWorld()
     {        
         UpdateGlobalTransform();
-        RenderManagerComp->Render();
+        debug::Output(debug::Always, "RenderWorld()");
+        RenderManagerComp->BuildMatrices();
         AActor::Render();
         RenderManagerComp->PostProcess();
         UIManagerComp->RenderUI();

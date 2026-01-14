@@ -15,8 +15,8 @@ namespace ge
         this->bShouldChoseSlices = bShouldChoseSlices;
         this->CustomLongitudeSliceCount = CustomLongitudeSliceCount;
         this->CustomLatitudeSliceCount = CustomLatitudeSliceCount;
-        BuildGrid();
-        BuildSilouetteTree();
+        BuildRadialGrid();
+        BuildSilhouetteTree();
     }
 
     void GSphereMeshComp::RenderSceneData()
@@ -39,10 +39,11 @@ namespace ge
         MaxScreenYDotProductLimit = -10.0f;
         MaxScreenRadius = 0.0f;
 
-        BuildSphereRenderDataBuffer();
+        debug::Output(debug::Always, "BuildSphereRenderDataBuffer");
+        BuildGridRenderDataBuffer();
     }
 
-    void GSphereMeshComp::BuildGrid()
+    void GSphereMeshComp::BuildRadialGrid()
     {
         RadialGrid.clear();
 
@@ -77,34 +78,34 @@ namespace ge
         }
     }
 
-    void GSphereMeshComp::BuildSilouetteTree()
+    void GSphereMeshComp::BuildSilhouetteTree()
     {
 
         for (int Idx = 0; Idx < 4; Idx++)
         {
-            FSilouetteNode SilouetteNodeFirstDegree;
-            SilouetteNodeFirstDegree.bIsTriangle = true;
+            FSilhouetteNode SilhouetteNodeFirstDegree;
+            SilhouetteNodeFirstDegree.bIsTriangle = true;
 
             for (int Idx = 0; Idx < 1; Idx++)
             {
-                FSilouetteNode SilouetteNodeSecondDegree;
-                SilouetteNodeSecondDegree.bIsTriangle = true;
+                FSilhouetteNode SilhouetteNodeSecondDegree;
+                SilhouetteNodeSecondDegree.bIsTriangle = true;
 
                 for (int Idx = 0; Idx < 2; Idx++)
                 {
-                    FSilouetteNode SilouetteNodeThirdDegree;
-                    SilouetteNodeThirdDegree.bIsTriangle = true;
+                    FSilhouetteNode SilhouetteNodeThirdDegree;
+                    SilhouetteNodeThirdDegree.bIsTriangle = true;
 
-                    SilouetteNodeSecondDegree.Nodes.push_back(SilouetteNodeThirdDegree);
+                    SilhouetteNodeSecondDegree.Nodes.push_back(SilhouetteNodeThirdDegree);
                 }
-                SilouetteNodeFirstDegree.Nodes.push_back(SilouetteNodeSecondDegree);
+                SilhouetteNodeFirstDegree.Nodes.push_back(SilhouetteNodeSecondDegree);
             }
-            SilouetteNodeTree.Nodes.push_back(SilouetteNodeFirstDegree);
+            SilhouetteNodeTree.Nodes.push_back(SilhouetteNodeFirstDegree);
         }
     }
 
 
-    void GSphereMeshComp::BuildSphereRenderDataBuffer()
+    void GSphereMeshComp::BuildGridRenderDataBuffer()
     {
         DisplacementGrid.clear();
         DotProductGrid.clear();
@@ -124,29 +125,26 @@ namespace ge
         float GlobalNorthPoleDotProduct = math::MVector3::CalcDotProduct(RotatedNorthPole, SphereToPlayerDir);
         float GlobalSouthPoleDotProduct = math::MVector3::CalcDotProduct(RotatedSouthPole, SphereToPlayerDir);
 
+        if (bShouldDrawSilhouette)
         {
             if (App::IsKeyPressed(App::KEY_G)) // G Key
             {
-                bIsSilouetteFrozen = true;
+                bIsSilhouetteFrozen = true;
             }
             if (App::IsKeyPressed(App::KEY_H)) // H Key
             {
-                bIsSilouetteFrozen = false;
+                bIsSilhouetteFrozen = false;
             }
 
-            if (!bIsSilouetteFrozen)
+            if (!bIsSilhouetteFrozen)
             {
-                SilouetteSphereToPlayer = SphereToPlayer;
-                SilouetteSphereToPlayerDir = SphereToPlayerDir;
-            }
-            else
-            {
-                int debug = 20 + 30;
+                SilhouetteSphereToPlayer = SphereToPlayer;
+                SilhouetteSphereToPlayerDir = SphereToPlayerDir;
             }
 
-            float SphereToPlayerDistance = SilouetteSphereToPlayer.GetMagnitude();
-            float SilouetteEdgeRotationAngle = acosf(Radius / SphereToPlayerDistance);
-            debug::Output(debug::EOutputType::Always, "SilouetteEdgeRotationAngle: %.2f, Radius: %.2f, SphereToPlayerDistance: %.2f", (SilouetteEdgeRotationAngle / math::M_DEG_TO_RAD), Radius, SphereToPlayerDistance);
+            float SphereToPlayerDistance = SilhouetteSphereToPlayer.GetMagnitude();
+            float SilhouetteEdgeRotationAngle = acosf(Radius / SphereToPlayerDistance);
+            //debug::Output(debug::EOutputType::Always, "SilhouetteEdgeRotationAngle: %.2f, Radius: %.2f, SphereToPlayerDistance: %.2f", (SilhouetteEdgeRotationAngle / math::M_DEG_TO_RAD), Radius, SphereToPlayerDistance);
             math::MVector3 ArbitraryVector = math::MVector3::ForwardVector();
             if (SphereToPlayer.X <= SphereToPlayer.Y 
                 && 
@@ -159,57 +157,57 @@ namespace ge
                 ArbitraryVector = math::MVector3::UpVector();
             }
 
-            math::MVector3 SilouetteEdgeRotationAxis = SilouetteSphereToPlayerDir.GetCrossProduct(ArbitraryVector).GetNormalized();
+            math::MVector3 SilhouetteEdgeRotationAxis = SilhouetteSphereToPlayerDir.GetCrossProduct(ArbitraryVector).GetNormalized();
             
 
-            math::MQuaternion SilouetteEdgeRotation = math::MQuaternion::FromAxisAngle(SilouetteEdgeRotationAxis, SilouetteEdgeRotationAngle);
+            math::MQuaternion SilhouetteEdgeRotation = math::MQuaternion::FromAxisAngle(SilhouetteEdgeRotationAxis, SilhouetteEdgeRotationAngle);
 
-            math::MVector3 SilouetteCoordBase = SilouetteSphereToPlayerDir * (Radius);
-            math::MVector3 SilouetteCoordFirstDegreeA = SilouetteCoordBase.GetRotatedBy(SilouetteEdgeRotation);
+            math::MVector3 SilhouetteCoordBase = SilhouetteSphereToPlayerDir * (Radius);
+            math::MVector3 SilhouetteCoordFirstDegreeA = SilhouetteCoordBase.GetRotatedBy(SilhouetteEdgeRotation);
 
 
             //for (int Idx = 0; Idx < 60; Idx++)
             //{
-            //    math::MVector3 SilouetteEdgePrev = SilouetteEdge;
-            //    SilouetteEdge = SilouetteEdge.GetRotatedBy(SilouetteCircumferenceRotation);
+            //    math::MVector3 SilhouetteEdgePrev = SilhouetteEdge;
+            //    SilhouetteEdge = SilhouetteEdge.GetRotatedBy(SilhouetteCircumferenceRotation);
 
             //    BuildSphereLineRenderDataBuffer(
             //        SphereCenter ,
-            //        SphereCenter + SilouetteEdge,
+            //        SphereCenter + SilhouetteEdge,
             //        1.0f,
             //        true);
             //}
-            math::MQuaternion FirstDegreeRotation = math::MQuaternion::FromAxisAngle(SilouetteSphereToPlayerDir, math::M_DEG90);
-            math::MQuaternion SecondDegreeRotation = math::MQuaternion::FromAxisAngle(SilouetteSphereToPlayerDir, math::M_DEG45);
-            math::MQuaternion ThirdDegreeRotation = math::MQuaternion::FromAxisAngle(SilouetteSphereToPlayerDir, math::M_DEG45 / 2.0f);
+            math::MQuaternion FirstDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToPlayerDir, math::M_DEG90);
+            math::MQuaternion SecondDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToPlayerDir, math::M_DEG45);
+            math::MQuaternion ThirdDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToPlayerDir, math::M_DEG45 / 2.0f);
             for (int Idx1 = 0; Idx1 < 4; Idx1++)
             {
-                math::MVector3 SilouetteCoordFirstDegreeB = SilouetteCoordFirstDegreeA.GetRotatedBy(FirstDegreeRotation);
+                math::MVector3 SilhouetteCoordFirstDegreeB = SilhouetteCoordFirstDegreeA.GetRotatedBy(FirstDegreeRotation);
                 for (int Idx2 = 0; Idx2 < 1; Idx2++)
                 {
-                    math::MVector3 SilouetteCoordSecondDegreeA = SilouetteCoordFirstDegreeA.GetRotatedBy(SecondDegreeRotation);
+                    math::MVector3 SilhouetteCoordSecondDegreeA = SilhouetteCoordFirstDegreeA.GetRotatedBy(SecondDegreeRotation);
 
-                    SilouetteNodeTree.Nodes[Idx1].Nodes[Idx2].TrianglePointA = SphereCenter + SilouetteCoordFirstDegreeA;
-                    SilouetteNodeTree.Nodes[Idx1].Nodes[Idx2].TrianglePointB = SphereCenter + SilouetteCoordFirstDegreeB;
-                    SilouetteNodeTree.Nodes[Idx1].Nodes[Idx2].TrianglePointC = SphereCenter + SilouetteCoordSecondDegreeA;
+                    SilhouetteNodeTree.Nodes[Idx1].Nodes[Idx2].TrianglePointA = SphereCenter + SilhouetteCoordFirstDegreeA;
+                    SilhouetteNodeTree.Nodes[Idx1].Nodes[Idx2].TrianglePointB = SphereCenter + SilhouetteCoordFirstDegreeB;
+                    SilhouetteNodeTree.Nodes[Idx1].Nodes[Idx2].TrianglePointC = SphereCenter + SilhouetteCoordSecondDegreeA;
 
-                    SilouetteNodeTree.Nodes[Idx1].Nodes[Idx2].SetTriangleScreenPoints();
-                    SilouetteNodeTree.Nodes[Idx1].Nodes[Idx2].SetBoundsFromTriangle();
+                    SilhouetteNodeTree.Nodes[Idx1].Nodes[Idx2].SetTriangleScreenPoints();
+                    SilhouetteNodeTree.Nodes[Idx1].Nodes[Idx2].SetBoundsFromTriangle();
                 }
 
-                SilouetteNodeTree.Nodes[Idx1].TrianglePointA = SphereCenter + SilouetteCoordFirstDegreeA;
-                SilouetteNodeTree.Nodes[Idx1].TrianglePointB = SphereCenter + SilouetteCoordFirstDegreeB;
-                SilouetteNodeTree.Nodes[Idx1].TrianglePointC = SphereCenter;
+                SilhouetteNodeTree.Nodes[Idx1].TrianglePointA = SphereCenter + SilhouetteCoordFirstDegreeA;
+                SilhouetteNodeTree.Nodes[Idx1].TrianglePointB = SphereCenter + SilhouetteCoordFirstDegreeB;
+                SilhouetteNodeTree.Nodes[Idx1].TrianglePointC = SphereCenter;
 
-                SilouetteNodeTree.Nodes[Idx1].SetTriangleScreenPoints();
-                SilouetteNodeTree.Nodes[Idx1].SetBoundsFromTriangle();
+                SilhouetteNodeTree.Nodes[Idx1].SetTriangleScreenPoints();
+                SilhouetteNodeTree.Nodes[Idx1].SetBoundsFromTriangle();
 
-                SilouetteCoordFirstDegreeA = SilouetteCoordFirstDegreeB;
+                SilhouetteCoordFirstDegreeA = SilhouetteCoordFirstDegreeB;
             }
             
-            //std::vector<math::MVector3> SilouetteTriangle;
+            //std::vector<math::MVector3> SilhouetteTriangle;
 
-            //SilouetteTriangles.push_back(SilouetteTriangle);
+            //SilhouetteTriangles.push_back(SilhouetteTriangle);
         }
 
 
@@ -258,45 +256,52 @@ namespace ge
         ScreenSphereCenter.Y = Vertex1ScreenY;
         ScreenSphereCenter.Z = SphereZValue;
 
-        for (int StrandIdx = 0; StrandIdx < LongitudeSliceCount; StrandIdx++)
+        if (bIsWireFrame)
         {
-            math::MVector3 LineColor = Color;
-
-            BuildSphereLineRenderDataBuffer(
-                GlobalNorthPole, 
-                SphereCenter + DisplacementGrid[StrandIdx][0],
-                (GlobalNorthPoleDotProduct + DotProductGrid[StrandIdx][0]) / 2.0f,
-                true
-            );
-
-            for (int DegreeIdx = 0; DegreeIdx < LatitudeSliceCount - 1; DegreeIdx++)
+            for (int StrandIdx = 0; StrandIdx < LongitudeSliceCount; StrandIdx++)
             {
+                math::MVector3 LineColor = Color;
+
                 BuildSphereLineRenderDataBuffer(
-                    SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx], 
-                    SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx + 1],
-                    (DotProductGrid[StrandIdx][DegreeIdx] + DotProductGrid[StrandIdx][DegreeIdx + 1]) / 2.0f,
-                    false
+                    GlobalNorthPole,
+                    SphereCenter + DisplacementGrid[StrandIdx][0],
+                    (GlobalNorthPoleDotProduct + DotProductGrid[StrandIdx][0]) / 2.0f,
+                    true
+                );
+
+                for (int DegreeIdx = 0; DegreeIdx < LatitudeSliceCount - 1; DegreeIdx++)
+                {
+                    BuildSphereLineRenderDataBuffer(
+                        SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx],
+                        SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx + 1],
+                        (DotProductGrid[StrandIdx][DegreeIdx] + DotProductGrid[StrandIdx][DegreeIdx + 1]) / 2.0f,
+                        false
                     );
+                    BuildSphereLineRenderDataBuffer(
+                        SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx],
+                        SphereCenter + DisplacementGrid[(StrandIdx + 1) % LongitudeSliceCount][DegreeIdx],
+                        (DotProductGrid[StrandIdx][DegreeIdx] + DotProductGrid[StrandIdx][DegreeIdx + 1]) / 2.0f,
+                        false
+                    );
+                }
+
                 BuildSphereLineRenderDataBuffer(
-                    SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx], 
-                    SphereCenter + DisplacementGrid[(StrandIdx + 1) % LongitudeSliceCount][DegreeIdx],
-                    (DotProductGrid[StrandIdx][DegreeIdx] + DotProductGrid[StrandIdx][DegreeIdx + 1]) / 2.0f,
+                    SphereCenter + DisplacementGrid[StrandIdx][LatitudeSliceCount - 1],
+                    SphereCenter + DisplacementGrid[(StrandIdx + 1) % LongitudeSliceCount][LatitudeSliceCount - 1],
+                    (DotProductGrid[StrandIdx][LatitudeSliceCount - 1] + DotProductGrid[(StrandIdx + 1) % LongitudeSliceCount][LatitudeSliceCount - 1]) / 2.0f,
                     false
                 );
+                BuildSphereLineRenderDataBuffer(
+                    SphereCenter + DisplacementGrid[StrandIdx][LatitudeSliceCount - 1],
+                    GlobalSouthPole,
+                    (DotProductGrid[StrandIdx][LatitudeSliceCount - 1] + GlobalSouthPoleDotProduct) / 2.0f,
+                    true
+                );
             }
+        }
+        else
+        {
 
-            BuildSphereLineRenderDataBuffer(
-                SphereCenter + DisplacementGrid[StrandIdx][LatitudeSliceCount - 1],
-                SphereCenter + DisplacementGrid[(StrandIdx + 1) % LongitudeSliceCount][LatitudeSliceCount - 1],
-                (DotProductGrid[StrandIdx][LatitudeSliceCount - 1] + DotProductGrid[(StrandIdx + 1) % LongitudeSliceCount][LatitudeSliceCount - 1]) / 2.0f,
-                false
-            );
-            BuildSphereLineRenderDataBuffer(
-                SphereCenter + DisplacementGrid[StrandIdx][LatitudeSliceCount - 1], 
-                GlobalSouthPole,
-                (DotProductGrid[StrandIdx][LatitudeSliceCount - 1] + GlobalSouthPoleDotProduct) / 2.0f,
-                true
-            );
         }
 
 
@@ -322,6 +327,7 @@ namespace ge
 
 
     }
+
     void GSphereMeshComp::BuildSphereLineRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, float DotProduct, bool bIsPole)
     {
         if (DotProduct < 0.0f)

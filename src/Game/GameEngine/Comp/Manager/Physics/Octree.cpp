@@ -4,7 +4,7 @@
 
 namespace ge {
 
-    static int MAX_OBJECTS_PER_NODE = 1;
+    static int MAX_OBJECTS_PER_NODE = 10000;
     static float MIN_NODE_SIZE = 5.0f;
 
     void GOctreeNode::Destroy()

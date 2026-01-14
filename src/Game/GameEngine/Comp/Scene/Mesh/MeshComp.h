@@ -26,7 +26,45 @@ namespace ge
 		}
 	};
 
-	class FSilouetteNode
+	class FRenderDataVertex
+	{
+	public:
+		math::MVector3 Point = math::MVector3::ZeroVector();
+		float W = 0.0f;
+		math::MVector3 Color = math::MVector3::ZeroVector();
+
+		FRenderDataVertex::FRenderDataVertex(
+			math::MVector3 Point,
+			float W,
+			math::MVector3 Color)
+			:
+			Point(Point),
+			W(W),
+			Color(Color)
+		{
+		}
+	};
+
+	class FRenderDataTri
+	{
+	public:
+		FRenderDataVertex Point1;
+		FRenderDataVertex Point2;
+		FRenderDataVertex Point3;
+
+		FRenderDataTri::FRenderDataTri(
+			FRenderDataVertex Point1,
+			FRenderDataVertex Point2,
+			FRenderDataVertex Point3)
+			:
+			Point1(Point1),
+			Point2(Point2),
+			Point3(Point3)
+			{
+		}
+	};
+
+	class FSilhouetteNode
 	{
 	public:
 		// Bounds
@@ -44,7 +82,7 @@ namespace ge
 		math::MVector3 TriangleScreenPointC = math::MVector3::ZeroVector();
 
 		// Sub Nodes
-		std::vector<FSilouetteNode> Nodes;
+		std::vector<FSilhouetteNode> Nodes;
 
 		void SetBoundsFromTriangle()
 		{
@@ -63,9 +101,11 @@ namespace ge
 	protected:
 		bool bIsVisible = true;
 		bool bIsOcclusionPermitted = false;
+		bool bIsWireFrame = true;
 
 	protected:
 		std::vector<FRenderDataLine> RenderDataLines;
+		std::vector<FRenderDataTri> RenderDataTris;
 
 	public:
 		GMeshComp(const std::string& Name)
@@ -87,7 +127,7 @@ namespace ge
 		void SetIsVisible(bool bIsVisible);
 		void SetIsOcclusionPermitted(bool bIsOcclusionPermitted);
 		std::vector<FRenderDataLine> GetRenderDataLines() const;
-	
+		std::vector<FRenderDataTri> GetRenderDataTris() const;
 	};
 };
 
