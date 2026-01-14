@@ -52,7 +52,4 @@ namespace ge
         math::MVector3 LocalPosition = math::MVector3::UpVector().GetRotatedBy(RadialCoord) * (PlanetRadius);
         SetLocalTransformData(math::MTransformData(LocalPosition, RadialCoord, math::MVector3::OneVector()));
     }
-    void AGolfHole::DebugFunc2020()
-    {
-    }
 };
