@@ -19,7 +19,7 @@ namespace ge
 		TextComp->Initialize(
 			math::MVector2(APP_INIT_WINDOW_WIDTH - Width - Spacing , Spacing), // Position
 			math::MVector2(Width, Height), // Size
-			((void*)0x0008), 6, 16, 5, // Text
+			GLUT_BITMAP_HELVETICA_18, 6, 16, 5, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 

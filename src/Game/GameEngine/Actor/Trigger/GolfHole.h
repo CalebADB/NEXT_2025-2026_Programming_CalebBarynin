@@ -37,6 +37,8 @@ namespace ge
 
 	private:
 		void BuildPlanetOffset(float PlanetRadius);
+
+		void DebugFunc2020();
 	};
 };
 

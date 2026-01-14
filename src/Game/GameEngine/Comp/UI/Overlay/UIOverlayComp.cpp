@@ -67,9 +67,9 @@ namespace ge
 	{
 		BoxComp1->Initialize(math::MVector2(100.0f, 100.0f), math::MVector2(100.0f, 100.0f), false, 3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f));
 		BoxComp2->Initialize(math::MVector2(100.0f, 400.0f), math::MVector2(100.0f, 100.0f), false, 3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f));
-		TextComp1->Initialize(math::MVector2(250.0f, 400.0f), math::MVector2(100.0f, 100.0f), ((void*)0x0008), 5, 15, 3, 3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f));
+		TextComp1->Initialize(math::MVector2(250.0f, 400.0f), math::MVector2(100.0f, 100.0f), GLUT_BITMAP_HELVETICA_18, 5, 15, 3, 3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f));
 		ScalarComp1->Initialize(math::MVector2(400.0f, 400.0f), math::MVector2(100.0f, 100.0f), false, math::MVector3(0.8f, 0.4f, 0.0f), 3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f));
-		ButtonComp1->Initialize(math::MVector2(550.0f, 400.0f), math::MVector2(100.0f, 100.0f), CursorComp, ((void*)0x0008), 5, 15, 3, 3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f));
+		ButtonComp1->Initialize(math::MVector2(550.0f, 400.0f), math::MVector2(100.0f, 100.0f), CursorComp, GLUT_BITMAP_HELVETICA_18, 5, 15, 3, 3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f));
 		ScalarComp1->SetScalar(0.5f);
 	}
 }

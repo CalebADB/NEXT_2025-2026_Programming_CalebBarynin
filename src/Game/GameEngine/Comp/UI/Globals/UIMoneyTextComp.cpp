@@ -11,7 +11,7 @@ namespace ge
 		GUITextComp::Initialize(
 			math::MVector2(APP_INIT_WINDOW_WIDTH - 20.0f - Length, APP_INIT_WINDOW_HEIGHT - 20.0f - Height), // Position
 			math::MVector2(Length, Height), // Size
-			((void*) 0x0008), 6, 16, 3, // Text
+			GLUT_BITMAP_HELVETICA_18, 6, 16, 3, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 

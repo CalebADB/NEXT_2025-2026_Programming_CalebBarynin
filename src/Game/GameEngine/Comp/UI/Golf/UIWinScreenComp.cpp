@@ -40,14 +40,14 @@ namespace ge
 		WinTextComp->Initialize(
 			math::MVector2(BackgroundX + FrameSpacing, BackgroundY + (BackgroundHeight - FrameSpacing - 60)),
 			math::MVector2(BackgroundWidth - (FrameSpacing * 2), 60),
-			((void*)0x0008), 20, 16, 3, // Text
+			GLUT_BITMAP_HELVETICA_18, 20, 16, 3, // Text
 			9, math::MVector3::GetColorWinBackgroundBorder(), true, math::MVector3::GetColorWinBackground()
 		);
 
 		CalculationTextComp->Initialize(
 			math::MVector2(BackgroundX + FrameSpacing, BackgroundY + (BackgroundHeight - FrameSpacing - 60 - FrameSpacing - 160)),
 			math::MVector2(BackgroundWidth - (FrameSpacing * 2), 160),
-			((void*)0x0007), 20, 16, 3, // Text
+			GLUT_BITMAP_HELVETICA_12, 20, 16, 3, // Text
 			9, math::MVector3::GetColorWinBackgroundBorder(), true, math::MVector3::GetColorWinBackground()
 		);
 
@@ -56,7 +56,7 @@ namespace ge
 			math::MVector2(BackgroundX + FrameSpacing, BackgroundY + FrameSpacing),
 			math::MVector2(BackgroundWidth - (FrameSpacing * 2), 60),
 			CursorComp,
-			((void*)0x0008), 20, 16, 3, // Text
+			GLUT_BITMAP_HELVETICA_18, 20, 16, 3, // Text
 			9, math::MVector3::GetColorWinBackgroundBorder(), true, math::MVector3::GetColorWinBackground()
 		);
 

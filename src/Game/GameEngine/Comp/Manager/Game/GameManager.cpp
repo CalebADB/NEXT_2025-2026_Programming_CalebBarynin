@@ -53,15 +53,12 @@ namespace ge
 		{
 		case EGameInputType::Free:
 		{
-			ReleaseCursor();
 			UIManagerComp->SetInteractiveState(EUIInteractiveState::Interactive_Paused);
 
 			break;
 		}
 		case EGameInputType::UI:
 		{
-			ContainCursor();
-
 			UIManagerComp->SetInteractiveState(EUIInteractiveState::Interactive);
 
 			break;
@@ -77,21 +74,7 @@ namespace ge
 
 	void GGameManagerComp::HandleKeyboard()
 	{
-		if (bIsSwitchLevelsPressed)
-		{
-			if (!App::IsKeyPressed(App::KEY_1))
-			{
-				bIsSwitchLevelsPressed = false;
-				bShouldSwitchLevels = true;
-			}
-		}
-		else
-		{
-			if (App::IsKeyPressed(App::KEY_1))
-			{
-				bIsSwitchLevelsPressed = true;
-			}
-		}
+		int debug1023 = 67;
 
 		if (App::IsKeyPressed(App::KEY_TAB) && App::IsKeyPressed(App::KEY_2))
 		{
@@ -166,29 +149,22 @@ namespace ge
 
 	void GGameManagerComp::HandleCursor(float deltaTime)
 	{
-		ShowCursor(false);
-
-		POINT MousePos;
-		if (GetCursorPos(&MousePos))
-		{
-			CursorPosition = math::MVector2(
-				static_cast<float>(MousePos.x),
-				static_cast<float>(MousePos.y)
-			);
-
-			CursorDelta = CursorPosition - LastCursorPosition;
-		}
+		float MouseX = 0.0f;
+		float MouseY = 0.0f;
+		App::GetMousePos(MouseX, MouseY);
+		CursorPosition = math::MVector2(MouseX, MouseY);
+		CursorDelta = CursorPosition - LastCursorPosition;
 
 		switch (GameInputType)
 		{
 		case EGameInputType::Free:
 		{
-			AttemptCaptureCursor();
 
 			break;
 		}
 		case EGameInputType::UI:
 		{
+
 			break;
 		}
 		case EGameInputType::PlayerCamera:
@@ -198,8 +174,6 @@ namespace ge
 			{
 				Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromCursor(deltaTime, CursorDelta);
 			}
-
-			CenterCursor();
 
 			break;
 		}
@@ -235,45 +209,9 @@ namespace ge
 
 	void GGameManagerComp::ReleaseCursor()
 	{
-		ClipCursor(NULL);
+
 	}
 
-	void GGameManagerComp::AttemptCaptureCursor()
-	{
-		if (0 < CursorPosition.X && CursorPosition.X < APP_INIT_WINDOW_WIDTH
-			&&
-			0 < CursorPosition.Y && CursorPosition.Y < APP_INIT_WINDOW_HEIGHT)
-		{
-			if (App::IsMousePressed(GLUT_LEFT_BUTTON) || App::IsMousePressed(GLUT_RIGHT_BUTTON))
-			{
-				SetGameInputType(EGameInputType::UI);
-			}
-		}
-	}
-
-	void GGameManagerComp::ContainCursor()
-	{
-		HWND hwnd = GetForegroundWindow();
-		RECT rect;
-		GetClientRect(hwnd, &rect);
-		POINT topLeft = { rect.left, rect.top };
-		POINT bottomRight = { rect.right, rect.bottom };
-		ClientToScreen(hwnd, &topLeft);
-		ClientToScreen(hwnd, &bottomRight);
-		rect.left = topLeft.x;
-		rect.top = topLeft.y;
-		rect.right = bottomRight.x;
-		rect.bottom = bottomRight.y;
-		ClipCursor(&rect);
-	}
-
-	void GGameManagerComp::CenterCursor()
-	{
-		int centerX = APP_INIT_WINDOW_WIDTH / 2;
-		int centerY = APP_INIT_WINDOW_HEIGHT / 2;
-		SetCursorPos(centerX, centerY);
-		LastCursorPosition = math::MVector2(centerX, centerY);
-	}
 
 	void GGameManagerComp::HandleLevel()
 	{

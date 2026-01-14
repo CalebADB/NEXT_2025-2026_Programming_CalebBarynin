@@ -28,7 +28,7 @@ namespace ge
 		BoxComp->RenderUI();
 
 		BuildFormattedText();
-		DrawText();
+		DrawFormattedText();
 
 		GUIComp::RenderUI();
 	}
@@ -70,7 +70,7 @@ namespace ge
 			FormattedStrings.push_back(FormattedString);
 		}
 	}
-	void GUITextComp::DrawText()
+	void GUITextComp::DrawFormattedText()
 	{		
 		BuildFormattedText();
 

@@ -63,9 +63,6 @@ namespace ge
 		void HandleCursor(float deltaTime);
 		void HandleUI();
 		void ReleaseCursor();
-		void AttemptCaptureCursor();
-		void ContainCursor();
-		void CenterCursor();
 
 		void HandleLevel();
 		void LoadLevel(EGameLevelType GameLevelTitle);

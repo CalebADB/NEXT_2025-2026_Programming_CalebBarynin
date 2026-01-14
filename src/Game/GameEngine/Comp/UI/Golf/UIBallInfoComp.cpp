@@ -28,7 +28,7 @@ namespace ge
 		CarryingBallTextComp->Initialize(
 			math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - Height - 20.0f), // Position
 			math::MVector2(120, Height), // Size
-			((void*)0x0007), 3, 12, 3, // Text
+			GLUT_BITMAP_HELVETICA_18, 3, 12, 3, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 
@@ -36,14 +36,14 @@ namespace ge
 		ValidLaunchPlanetTextComp->Initialize(
 			math::MVector2(20.0f + 120.0f + Spacing, APP_INIT_WINDOW_HEIGHT - Height - 20.0f), // Position
 			math::MVector2(180, Height), // Size
-			((void*)0x0007), 3, 12, 3, // Text
+			GLUT_BITMAP_HELVETICA_12, 3, 12, 3, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 
 		ThrowMagnitudeTextComp->Initialize(
 			math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - Height - Spacing - Height - 20.0f), // Position
 			math::MVector2(120, Height), // Size
-			((void*)0x0007), 3, 12, 3, // Text
+			GLUT_BITMAP_HELVETICA_12, 3, 12, 3, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 

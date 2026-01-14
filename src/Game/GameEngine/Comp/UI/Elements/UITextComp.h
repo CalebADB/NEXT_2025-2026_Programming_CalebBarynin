@@ -23,7 +23,7 @@ namespace ge
 		std::vector<std::vector<math::MVector3>> ParamColors = {};
 		std::vector<std::string> FormattedStrings = {};
 
-		void* Font = ((void*)0x0008);
+		void* Font = GLUT_BITMAP_HELVETICA_18;
 		float TextBorderSpacing = 0;
 		float TextHeight = 0;
 		float TextSpacing = 0;
@@ -51,7 +51,7 @@ namespace ge
 
 	private:
 		void BuildFormattedText();
-		void DrawText();
+		void DrawFormattedText();
 	};
 };
 
