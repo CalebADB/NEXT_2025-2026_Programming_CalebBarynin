@@ -10,6 +10,8 @@
 
 #include "GameEngine/Actor/Actor.h"
 
+#include "GameEngine/Comp/Manager/Game/GameManager.h"
+#include "GameEngine/Comp/Manager/UI/UIManager.h"
 #include "GameEngine/Comp/Manager/Render/RenderManager.h"
 #include "GameEngine/Comp/Manager/Physics/PhysicsManager.h"
 
@@ -18,9 +20,16 @@ namespace ge
 	class AWorld : public AActor
 	{
 	public:
+		// World Managers
+		GGameManagerComp* GameManagerComp = nullptr;
+
+		GUIManagerComp* UIManagerComp = nullptr;
+
 		GRenderManagerComp* RenderManagerComp = nullptr;
 
 		GPhysicsManagerComp* PhysicsManagerComp = nullptr;
+		bool bIsPhysicsPausedPressed = false;
+		bool bIsPhysicsPaused = false;
 
 	protected:
 		int frame = 0;
@@ -33,6 +42,7 @@ namespace ge
 			AActor(Name)
 		{
 		}
+
 		void BeginWorld();
 
 		void UpdateWorld(float deltaTime);
@@ -115,7 +125,6 @@ namespace ge
 		}
 
 		void HandleGarbage();
-
 	};
 };
 
