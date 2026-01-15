@@ -29,6 +29,7 @@ namespace ge
 		float TextSpacing = 0;
 		math::MVector3 TextColor = math::MVector3::GetColorText();
 
+		bool bIsBackgroundVisible = true;
 
 	public:
 		GUITextComp(const std::string& Name)
@@ -48,6 +49,8 @@ namespace ge
 		void SetBaseText(std::vector<std::vector<std::string>> BaseStrings);
 		void SetParamText(std::vector<std::vector<std::string>> ParamStrings);
 		void SetParamColor(std::vector<std::vector<math::MVector3>> ParamColors);
+
+		virtual void SetIsBackgroundVisible(bool bIsBackgroundVisible);
 
 	private:
 		void BuildFormattedText();

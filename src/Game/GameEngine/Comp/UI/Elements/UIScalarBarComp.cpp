@@ -13,7 +13,7 @@ namespace ge
 		BoxBorderComp = GAMEWORLD->NewComp<GUIBoxComp>("UIBoxBorderComp");
 		AttachComp(this, BoxBorderComp);
 	}
-	void GUIScalarBarComp::Initialize(math::MVector2 Position, math::MVector2 Size, bool FlipX, math::MVector3 ScalarColor, int BorderThickness, math::MVector3 BorderColor, bool bIsFilled, math::MVector3 FillColor)
+	void GUIScalarBarComp::Initialize(math::MVector2 Position, math::MVector2 Size, bool FlipX, math::MVector3 ScalarColor, int BorderThickness, math::MVector3 BorderColor, bool bIsFilled, math::MVector3 FillColor, bool bShouldNotchCorner)
 	{
 		GUIComp::Initialize(Position);
 
@@ -21,8 +21,8 @@ namespace ge
 		this->FlipX = FlipX;
 		this->ScalarColor = ScalarColor;
 
-		BoxBaseComp->Initialize(Position, Size, FlipX, BorderThickness, BorderColor, bIsFilled, FillColor);
-		BoxBorderComp->Initialize(Position, Size, FlipX, BorderThickness, BorderColor, false, FillColor);
+		BoxBaseComp->Initialize(Position, Size, FlipX, BorderThickness, BorderColor, bIsFilled, FillColor, bShouldNotchCorner);
+		BoxBorderComp->Initialize(Position, Size, FlipX, BorderThickness, BorderColor, false, FillColor, bShouldNotchCorner);
 	}
 	void GUIScalarBarComp::RenderUI()
 	{

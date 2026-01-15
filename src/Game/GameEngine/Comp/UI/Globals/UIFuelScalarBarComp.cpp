@@ -21,7 +21,7 @@ namespace ge
 			math::MVector2(APP_INIT_WINDOW_WIDTH - 20.0f, APP_INIT_WINDOW_HEIGHT - BarHeight - 60.0f), // Position
 			math::MVector2(BarLength, BarHeight), // Size
 			true, math::MVector3(0.8f, 0.4f, 0.0f), // Bar
-			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
+			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f), false // Box
 		);
 
 		FuelTitleTextComp->Initialize(

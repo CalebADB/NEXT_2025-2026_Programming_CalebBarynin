@@ -7,7 +7,7 @@
 
 #include "GameEngine/Comp/UI/UIComp.h"
 #include "GameEngine/Comp/UI/Cursor/UICursorComp.h"
-
+#include "GameEngine/Comp/UI/Debug/UIDebugLogComp.h"
 #include "GameEngine/Comp/UI/Elements/UIBoxComp.h"
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
 #include "GameEngine/Comp/UI/Elements/UIScalarBarComp.h"
@@ -22,6 +22,7 @@ namespace ge
 	protected:
 		std::list<GUIComp*> UIComps;
 		GUICursorComp* CursorComp = nullptr;
+		GUIDebugLogComp* DebugLogComp = nullptr;
 
 	public:
 		GUIOverlayComp(const std::string& Name)
@@ -32,7 +33,7 @@ namespace ge
 
 		virtual void Begin();
 
-		virtual void UpdateOverlay();
+		virtual void UpdateOverlay(float deltaTime);
 		virtual void RenderOverlay();
 	};
 

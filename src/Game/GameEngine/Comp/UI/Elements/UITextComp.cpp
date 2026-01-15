@@ -25,7 +25,10 @@ namespace ge
 	}
 	void GUITextComp::RenderUI()
 	{
-		BoxComp->RenderUI();
+		if (bIsBackgroundVisible)
+		{
+			BoxComp->RenderUI();
+		}
 
 		BuildFormattedText();
 		DrawFormattedText();
@@ -52,6 +55,11 @@ namespace ge
 	{
 		this->ParamColors.clear();
 		this->ParamColors = ParamColors;
+	}
+
+	void GUITextComp::SetIsBackgroundVisible(bool bIsBackgroundVisible)
+	{
+		this->bIsBackgroundVisible = bIsBackgroundVisible;
 	}
 
 	void GUITextComp::BuildFormattedText()

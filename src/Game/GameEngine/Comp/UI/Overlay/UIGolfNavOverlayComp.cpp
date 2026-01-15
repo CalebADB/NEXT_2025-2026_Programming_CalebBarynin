@@ -8,6 +8,12 @@ namespace ge
 	{
 		GUIOverlayComp::Begin();
 
+		// Debug
+		DebugLogComp = GAMEWORLD->NewComp<GUIDebugLogComp>("DebugLogComp");
+		AttachComp(this, DebugLogComp);
+		UIComps.push_back(DebugLogComp);
+
+		// Global Elements
 		MoneyTextComp = GAMEWORLD->NewComp<GUIMoneyTextComp>("MoneyTextComp");
 		AttachComp(this, MoneyTextComp);
 		UIComps.push_back(MoneyTextComp);

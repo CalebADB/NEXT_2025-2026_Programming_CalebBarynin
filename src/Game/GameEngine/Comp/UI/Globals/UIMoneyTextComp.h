@@ -4,7 +4,6 @@
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
 
 #include "GameEngine/Actor/Player/Wheatley.h"
-#include "GameEngine/Comp/UI/Cursor/UICursorComp.h"
 
 namespace ge
 {

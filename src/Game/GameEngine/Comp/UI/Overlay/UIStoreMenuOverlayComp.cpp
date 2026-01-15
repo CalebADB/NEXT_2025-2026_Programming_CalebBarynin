@@ -28,6 +28,11 @@ namespace ge
 		AttachComp(this, BackgroundUpgradeBoxComp);
 		UIComps.push_back(BackgroundUpgradeBoxComp);
 
+		// Debug
+		DebugLogComp = GAMEWORLD->NewComp<GUIDebugLogComp>("DebugLogComp");
+		AttachComp(this, DebugLogComp);
+		UIComps.push_back(DebugLogComp);
+
 		// Global Elements
 		MoneyTextComp = GAMEWORLD->NewComp<GUIMoneyTextComp>("MoneyTextComp");
 		AttachComp(this, MoneyTextComp);
@@ -37,6 +42,7 @@ namespace ge
 		AttachComp(this, FuelScalarBarComp);
 		UIComps.push_back(FuelScalarBarComp);
 
+		// Store Menu Elements
 		TitleMenuLevelSelectButtonComp = GAMEWORLD->NewComp<GUITitleMenuSelectButtonComp>("TitleMenuLevelSelectButtonComp");
 		AttachComp(this, TitleMenuLevelSelectButtonComp);
 		UIComps.push_back(TitleMenuLevelSelectButtonComp);

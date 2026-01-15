@@ -2,7 +2,7 @@
 
 namespace ge
 {
-	void GUIManagerComp::UpdateUI()
+	void GUIManagerComp::HandleUI(float deltaTime)
 	{
 		switch (InteractiveState)
 		{
@@ -11,7 +11,7 @@ namespace ge
 		{
 			if (InteractiveOverlayComp != nullptr)
 			{
-				InteractiveOverlayComp->UpdateOverlay();
+				InteractiveOverlayComp->UpdateOverlay(deltaTime);
 			}
 			break;
 		}
@@ -19,12 +19,13 @@ namespace ge
 		{
 			if (PassiveOverlayComp != nullptr)
 			{
-				PassiveOverlayComp->UpdateOverlay();
+				PassiveOverlayComp->UpdateOverlay(deltaTime);
 			}
 			break;
 		}
 		}
 	}
+
 	void GUIManagerComp::RenderUI()
 	{
 		switch (InteractiveState)
@@ -58,7 +59,16 @@ namespace ge
 
 	void GUIManagerComp::UnloadOverlay()
 	{
+		if (InteractiveOverlayComp != nullptr)
+		{
+			InteractiveOverlayComp->Destroy();
+		}
 		InteractiveOverlayComp = nullptr;
+
+		if (PassiveOverlayComp != nullptr)
+		{
+			PassiveOverlayComp->Destroy();
+		}
 		PassiveOverlayComp = nullptr;
 	}
 

@@ -70,7 +70,7 @@ void Init()
 //------------------------------------------------------------------------
 void Update(const float deltaTime)
 {
-	float throttledDeltaTime = min(0.01f, deltaTime / 1000.0f);
+	float throttledDeltaTime = (((0.01f) < (1000.0f)) ? (0.01f) : (1000.0f)); //(((a) < (b)) ? (a) : (b))
 	ge::GAMEWORLD->UpdateWorld(throttledDeltaTime);
 	
 	{

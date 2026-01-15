@@ -7,15 +7,18 @@ namespace ge
 	void GUIOverlayComp::Begin()
 	{
 		GComp::Begin();
-
-
 	}
 
-	void GUIOverlayComp::UpdateOverlay()
+	void GUIOverlayComp::UpdateOverlay(float deltaTime)
 	{
 		if (CursorComp != nullptr)
 		{
 			CursorComp->UpdateUI();
+		}
+
+		if (DebugLogComp != nullptr)
+		{
+			DebugLogComp->UpdateTime(deltaTime);
 		}
 
 		for (GUIComp* UIComp : UIComps)
@@ -36,6 +39,7 @@ namespace ge
 			CursorComp->RenderUI();
 		}
 	}
+
 	void GUIDebugOverlayComp::Begin()
 	{
 		GUIOverlayComp::Begin();

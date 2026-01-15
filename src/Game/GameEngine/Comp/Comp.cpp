@@ -47,7 +47,7 @@ namespace ge
 
 		Comp->Root = RootComp;
 	}
-
+	
 	GComp* GComp::GetActorRoot()
 	{
 		if (Root != nullptr)

@@ -29,7 +29,7 @@ namespace ge
 
 		virtual void Begin();
 
-		void Initialize(math::MVector2 Position, math::MVector2 Size, bool Flip, math::MVector3 ScalarColor, int BorderThickness, math::MVector3 BorderColor, bool bIsFilled, math::MVector3 FillColor);
+		void Initialize(math::MVector2 Position, math::MVector2 Size, bool Flip, math::MVector3 ScalarColor, int BorderThickness, math::MVector3 BorderColor, bool bIsFilled, math::MVector3 FillColor, bool bShouldNotchCorner = true);
 
 		virtual void RenderUI();
 

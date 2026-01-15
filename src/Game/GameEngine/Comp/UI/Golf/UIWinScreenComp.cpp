@@ -121,7 +121,7 @@ namespace ge
 	void GUIWinScreenComp::SetValues()
 	{
 		float LevelReward = Wheatley->GetLevelReward();
-		int UnderPar = std::max<int>(0, Wheatley->GetPar() - Wheatley->GetThrowCount());
+		int UnderPar = (((0) < (Wheatley->GetPar() - Wheatley->GetThrowCount())) ? (0) : (Wheatley->GetPar() - Wheatley->GetThrowCount())); // (((a) < (b)) ? (a) : (b))
 		float ParBonus = Wheatley->GetParBonus();
 		float ParTotal = (float)UnderPar * ParBonus;
 		float UnderTime = std::fmaxf(0, Wheatley->GetGoalTime() - Wheatley->GetLevelTime());

@@ -33,8 +33,8 @@ namespace ge
 		{
 		}
 
-		virtual void UpdateUI();
-		virtual void RenderUI();
+		void HandleUI(float deltaTime);
+		void RenderUI();
 
 	public:
 		void LoadOverlay(GUIOverlayComp* InteractiveOverlayComp, GUIOverlayComp* PassiveOverlayComp);

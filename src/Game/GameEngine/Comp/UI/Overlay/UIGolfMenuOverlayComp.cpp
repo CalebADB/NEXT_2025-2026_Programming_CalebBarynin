@@ -16,6 +16,12 @@ namespace ge
 		AttachComp(this, BackgroundBoxComp);
 		UIComps.push_back(BackgroundBoxComp);
 
+		// Debug
+		DebugLogComp = GAMEWORLD->NewComp<GUIDebugLogComp>("DebugLogComp");
+		AttachComp(this, DebugLogComp);
+		UIComps.push_back(DebugLogComp);
+
+		// Global Elements
 		MoneyTextComp = GAMEWORLD->NewComp<GUIMoneyTextComp>("MoneyTextComp");
 		AttachComp(this, MoneyTextComp);
 		UIComps.push_back(MoneyTextComp);

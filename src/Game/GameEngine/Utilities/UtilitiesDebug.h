@@ -6,6 +6,7 @@
 
 #include "../ContestAPI/app.h"
 
+#include <vector>
 #include <string>
 #include <map>
 
@@ -19,6 +20,7 @@ namespace ge
             Update,
             Physics,
             Render,
+            ToScreen,
             Always // Used primarily for ERROR calls
         };
         static bool PRINT_DEBUG_INITIALIZE = false;
@@ -29,58 +31,15 @@ namespace ge
 
         static bool PRINT_OUTPUT_LOG = false;
 
+
         class FOutputLog
         {
-        private:
-            std::map<int, float> OutputLogMessageTime;
-            std::map<int, std::string> OutputLogMessageString;
-            float OldestMessageIdx = 0;
-            float NextMessageIdx = 0;
-            float MaxOutputLogMessages = 10;
-
-            void UpdateLog(float deltaTime)
-            {
-                int MessageIdx = OldestMessageIdx;
-
-                while (MessageIdx < NextMessageIdx)
-                {
-                    auto it = OutputLogMessageTime.find(MessageIdx);
-
-                    if (it != OutputLogMessageTime.end())
-                    {
-                        float NewOutputLogMessageTime = OutputLogMessageTime[MessageIdx] - deltaTime;
-                        if (NewOutputLogMessageTime < 0)
-                        {
-                            OutputLogMessageTime.erase(MessageIdx);
-                            OutputLogMessageString.erase(MessageIdx);
-
-                            if (OldestMessageIdx == MessageIdx)
-                            {
-                                OldestMessageIdx++;
-                            }
-                        }
-                    }
-
-                    MessageIdx++;
-                }
-            }
-
-            void RenderLog()
-            {
-                //if (!PRINT_OUTPUT_LOG) return;
-                //int OutputLogIdx = 1;
-                //for (const auto& [_, MessageString] : OutputLogMessageString)
-                //{
-                //    if (OutputLogIdx > MaxOutputLogMessages)
-                //    {
-                //        break;
-                //    }
-                //    App::Print(10, 10, MessageString, 1.0f, 1.0f, 1.0f, GLUT_BITMAP_TIMES_ROMAN_10);
-
-                //    OutputLogIdx++;
-                //}
-            }
+        public:
+            std::vector<std::string> Log = std::vector<std::string>();
         };
+       
+
+        inline FOutputLog OutputLog;
 
         template<typename... Args>
         void Output(EOutputType Type, const char* InString, Args... args)
@@ -117,7 +76,11 @@ namespace ge
 
             // Use OutputDebugStringW for wide strings
             OutputDebugStringW(WideString.c_str());
-            //App::Print(10, 10, Buffer, 1.0f, 1.0f, 1.0f, GLUT_BITMAP_TIMES_ROMAN_10);
+
+            if (Type == EOutputType::ToScreen)
+            {
+                OutputLog.Log.push_back(Buffer);
+            }
         }
     }
 };

@@ -37,6 +37,7 @@ namespace ge
             {
                 bIsPhysicsPausedPressed = false;
                 bIsPhysicsPaused = !bIsPhysicsPaused;
+                debug::Output(debug::EOutputType::ToScreen, "Physics Paused: %d", bIsPhysicsPaused);
             }
         }
         else
@@ -60,7 +61,7 @@ namespace ge
         UpdateGlobalTransform();
         PhysicsManagerComp->CheckCollisions();
 
-        UIManagerComp->UpdateUI();
+        UIManagerComp->HandleUI(deltaTime);
 
         if ((frame % 10) == 0)
         {

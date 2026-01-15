@@ -18,6 +18,7 @@ namespace ge
 		math::MVector2 Size = math::MVector2(100.0f, 50.0f);
 		int BorderThickness = 1;
 		bool FlipX = false;
+		bool bShouldNotchCorner = true;
 		 
 	public:
 		GUIBoxComp(const std::string& Name)
@@ -26,7 +27,7 @@ namespace ge
 		{
 		}
 
-		void Initialize(math::MVector2 Position, math::MVector2 Size, bool FlipX, int BorderThickness, math::MVector3 BorderColor, bool bIsFilled, math::MVector3 FillColor);
+		void Initialize(math::MVector2 Position, math::MVector2 Size, bool FlipX, int BorderThickness, math::MVector3 BorderColor, bool bIsFilled, math::MVector3 FillColor, bool bShouldNotchCorner = true);
 
 		virtual void RenderUI();
 

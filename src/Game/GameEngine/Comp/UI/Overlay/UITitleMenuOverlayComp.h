@@ -28,7 +28,7 @@ namespace ge
 
 		GUIMoneyTextComp* MoneyTextComp = nullptr;
 		GUIFuelScalarBarComp* FuelScalarBarComp = nullptr;
-
+		
 		GUIStoreMenuSelectButtonComp* StoreMenuLevelSelectButtonComp = nullptr;
 		GUIGolfCourseSelectButtonComp* GolfCourse1LevelSelectButtonComp = nullptr;
 		GUIGolfCourseSelectButtonComp* GolfCourse2LevelSelectButtonComp = nullptr;
