@@ -5,13 +5,23 @@ namespace ge
     void GCameraComp::Begin()
     {
         GSceneComp::Begin();
+
+        float MouseX = 0.0f;
+        float MouseY = 0.0f;
+        App::GetMousePos(MouseX, MouseY);
+        LastCursorPosition = math::MVector2(MouseX, MouseY);
     }
 
     void GCameraComp::Update(float deltaTime)
     {
         GSceneComp::Update(deltaTime);
 
-        UpdateCameraOrientation();
+        HandleInput(deltaTime);
+    }
+
+    void GCameraComp::SetCameraInputType(EGameInputType GameInputType)
+    {
+        this->GameInputType = GameInputType;
     }
 
     void GCameraComp::RotateCameraPitchAndYaw(float PitchRotation, float YawRotation)
@@ -37,21 +47,44 @@ namespace ge
         }
     }
    
-
-    void GCameraComp::RotateCameraPitchAndYawFromCursor(float deltaTime, math::MVector2 CursorDelta)
+    void GCameraComp::HandleInput(float deltaTime)
     {
-        CameraYaw -= CursorDelta.X * deltaTime * CursorSensitivity;
-        CameraPitch += CursorDelta.Y * deltaTime * CursorSensitivity;
+        float MouseX = 0.0f;
+        float MouseY = 0.0f;
+        App::GetMousePos(MouseX, MouseY);
+        CursorPosition = math::MVector2(MouseX, MouseY);
+        CursorDelta = CursorPosition - LastCursorPosition;
+        LastCursorPosition = CursorPosition;
+
+        ControllerDelta = math::MVector2(App::GetController().GetRightThumbStickX(), App::GetController().GetRightThumbStickY());
+
+        switch (GameInputType)
+        {
+        case EGameInputType::Cursor:
+        {
+            RotateCameraPitchAndYawFromCursor(deltaTime);
+            break;
+        }
+        case EGameInputType::Controller:
+        {
+            RotateCameraPitchAndYawFromController(deltaTime);
+            break;
+        }
+        }
 
         UpdateCameraOrientation();
     }
 
-    void GCameraComp::RotateCameraPitchAndYawFromController(float deltaTime, math::MVector2 ControllerDeltaX)
+    void GCameraComp::RotateCameraPitchAndYawFromCursor(float deltaTime)
     {
-        CameraYaw -= ControllerDeltaX.X * deltaTime * ControllerSensitivity;
-        CameraPitch -= ControllerDeltaX.Y * deltaTime * ControllerSensitivity;
+        CameraYaw -= CursorDelta.X * deltaTime * CursorSensitivity;
+        CameraPitch += CursorDelta.Y * deltaTime * CursorSensitivity;
+    }
 
-        UpdateCameraOrientation();
+    void GCameraComp::RotateCameraPitchAndYawFromController(float deltaTime)
+    {
+        CameraYaw -= ControllerDelta.X * deltaTime * ControllerSensitivity;
+        CameraPitch -= ControllerDelta.Y * deltaTime * ControllerSensitivity;
     }
 
     void GCameraComp::UpdateCameraOrientation()
@@ -67,7 +100,14 @@ namespace ge
             * math::MQuaternion::FromAxisAngle(math::MVector3::RightVector(), CameraPitch);
 
         math::MTransformData TransformData = GetLocalTransformData();
+
+        if (GameCameraType == EGameCameraType::ThirdPerson)
+        {
+            //Do something to TransformData
+        }
+
         TransformData.Rotation = CameraOrientation;
+
         SetLocalTransformData(TransformData);
     }
 };

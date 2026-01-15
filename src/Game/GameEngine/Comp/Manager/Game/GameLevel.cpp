@@ -12,42 +12,7 @@
 
 namespace ge
 {
-    APlayer* GGameLevel::GetPlayer()
-    {
-        if (Player == nullptr)
-        {
-            debug::Output(debug::EOutputType::Always, "Error: GameLevel_%s has player nullptr", this->GetCharName());
-        }
 
-        return Player;
-    }
-
-    bool GGameLevel::GetShouldDisplayWinScreen()
-    {
-        if (!bIsGolfLevel)
-        {
-            return false;
-        }
-
-        AWheatley* Wheatley = (AWheatley*)Player;
-
-        if (Wheatley == nullptr)
-        {
-            return false;
-        }
-
-        if (bIsGolfLevelFinished)
-        {
-            return false;
-        }
-
-        if (Wheatley->GetIsGameWon())
-        {
-            bIsGolfLevelFinished = true;
-        }
-
-        return Wheatley->GetIsGameWon();
-    }
 
     void GGameLevel::Begin()
     {
@@ -98,11 +63,48 @@ namespace ge
             GameData,
             GolfRuleData,
             GolfHole,
-            1.0f, math::MVector3(0, 0.3f, 0), math::MVector3(0, 0, 0)
+            1.0f, math::MVector3(0, 0.3f, 0), math::MVector3::GetColorDarkGold()
         );
         Player = Wheatley;
 
         return Wheatley;
+    }
+
+    APlayer* GGameLevel::GetPlayer()
+    {
+        if (Player == nullptr)
+        {
+            debug::Output(debug::EOutputType::Always, "Error: GameLevel_%s has player nullptr", this->GetCharName());
+        }
+
+        return Player;
+    }
+
+    bool GGameLevel::GetShouldDisplayWinScreen()
+    {
+        if (!bIsGolfLevel)
+        {
+            return false;
+        }
+
+        AWheatley* Wheatley = (AWheatley*)Player;
+
+        if (Wheatley == nullptr)
+        {
+            return false;
+        }
+
+        if (bIsGolfLevelFinished)
+        {
+            return false;
+        }
+
+        if (Wheatley->GetIsGameWon())
+        {
+            bIsGolfLevelFinished = true;
+        }
+
+        return Wheatley->GetIsGameWon();
     }
 
     void GDebug1GameLevel::Initialize(GGameData* GameData)
@@ -248,10 +250,10 @@ namespace ge
         
 
         ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0, 20.0f), math::MQuaternion::Identity());
-        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 5, 50, math::MVector3(0, 0, 1));
+        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 1, 50, math::MVector3(0, 0, 1));
 
         ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0, 90.0f), math::MQuaternion::Identity());
-        SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 5, 50, math::MVector3(0, 0, 1));
+        SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 1, 50, math::MVector3(0, 0, 1));
 
 
         AGolfBall* GolfBall = GAMEWORLD->SpawnActor<AGolfBall>(std::string("GolfBall"), GAMEWORLD, math::MVector3(-10, 0, 20.0f), math::MQuaternion::Identity());
@@ -282,36 +284,72 @@ namespace ge
         GolfRuleData.GoalTime = 30.0f;
 
 
+        ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0, 20.0f), math::MQuaternion::Identity());
+        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 5, 50, math::MVector3(0, 0, 1));
+
+        ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0, 90.0f), math::MQuaternion::Identity());
+        SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 5, 50, math::MVector3(0, 0, 1));
+
+
+        AGolfBall* GolfBall = GAMEWORLD->SpawnActor<AGolfBall>(std::string("GolfBall"), GAMEWORLD, math::MVector3(-10, 0, 20.0f), math::MQuaternion::Identity());
+        GolfBall->Initialize(math::MVector3::ZeroVector());
+
+        AGolfHole* GolfHole = GAMEWORLD->SpawnActor<AGolfHole>(std::string("GolfHole"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
+        GolfHole->Initialize(GolfBall, SpherePlanet2, math::MVector3::ZeroVector());
+
+        AWheatley* Wheatley = BuildWheatley(GameData, GolfHole);
+
+        GUIGolfNavOverlayComp* UIGolfNavOverlayComp = GAMEWORLD->NewComp<GUIGolfNavOverlayComp>("GolfNavOverlayComp");
+        UIGolfNavOverlayComp->Initialize(Wheatley);
+        UIPassiveOverlayComp = UIGolfNavOverlayComp;
+
+        GUIGolfMenuOverlayComp* UIGolfMenuOverlayComp = GAMEWORLD->NewComp<GUIGolfMenuOverlayComp>("UIGolfMenuOverlayComp");
+        UIGolfMenuOverlayComp->Initialize(
+            Wheatley,
+            LevelSelectButtonCompMap[EGameLevelType::TitleMenu],
+            LevelSelectButtonCompMap[EGameLevelType::StoreMenu],
+            LevelSelectButtonCompMap[EGameLevelType::GolfCourse1]
+        );
+        UIInteractiveOverlayComp = UIGolfMenuOverlayComp;
+    }    
+    
+    void GGolfCourse3GameLevel::Initialize(GGameData* GameData)
+    {
+        bIsGolfLevel = true;
+        GolfRuleData.Par = 2;
+        GolfRuleData.GoalTime = 30.0f;
+
+
         ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(
-            std::string("SpherePlanet1"), GAMEWORLD, 
+            std::string("SpherePlanet1"), GAMEWORLD,
             math::MVector3(0.0f, 0, 20.0f), math::MQuaternion::Identity());
         SpherePlanet1->Initialize(
-            1.0f, math::MVector3::ZeroVector(), 
+            1.0f, math::MVector3::ZeroVector(),
             7, 5, 50, math::MVector3(0, 0, 1));
 
         ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(
-            std::string("SpherePlanet2"), GAMEWORLD, 
+            std::string("SpherePlanet2"), GAMEWORLD,
             math::MVector3(30.0f, 10.0, 90.0f), math::MQuaternion::Identity());
         SpherePlanet2->Initialize(
-            1.0f, math::MVector3::ZeroVector(), 
+            1.0f, math::MVector3::ZeroVector(),
             5, 5, 50, math::MVector3(0, 0, 1));
 
         ASpherePlanet* SpherePlanet3 = GAMEWORLD->SpawnActor<ASpherePlanet>(
-            std::string("SpherePlanet3"), GAMEWORLD, 
+            std::string("SpherePlanet3"), GAMEWORLD,
             math::MVector3(0.0f, 20.0, 160.0f), math::MQuaternion::Identity());
         SpherePlanet3->Initialize(
-            1.0f, math::MVector3::ZeroVector(), 
+            1.0f, math::MVector3::ZeroVector(),
             15, 5, 50, math::MVector3(0, 0, 1));
 
         ASpherePlanet* SpherePlanet4 = GAMEWORLD->SpawnActor<ASpherePlanet>(
-            std::string("SpherePlanet4"), GAMEWORLD, 
+            std::string("SpherePlanet4"), GAMEWORLD,
             math::MVector3(-20.0f, 10.0, 220.0f), math::MQuaternion::Identity());
         SpherePlanet4->Initialize(
-            1.0f, math::MVector3::ZeroVector(), 
+            1.0f, math::MVector3::ZeroVector(),
             10, 5, 50, math::MVector3(0, 0, 1));
 
         AOrbitingSpherePlanet* OrbitingSpherePlanet1 = GAMEWORLD->SpawnActor<AOrbitingSpherePlanet>(
-            std::string("OrbitingSpherePlanet1"), GAMEWORLD, 
+            std::string("OrbitingSpherePlanet1"), GAMEWORLD,
             math::MVector3(-20.0f, 0.0, 190.0f), math::MQuaternion::Identity());
         OrbitingSpherePlanet1->Initialize(
             5, 5, 50, math::MVector3(0, 0, 1),
@@ -337,42 +375,6 @@ namespace ge
             LevelSelectButtonCompMap[EGameLevelType::TitleMenu],
             LevelSelectButtonCompMap[EGameLevelType::StoreMenu],
             LevelSelectButtonCompMap[EGameLevelType::GolfCourse2]
-        );
-        UIInteractiveOverlayComp = UIGolfMenuOverlayComp;
-    }    
-    
-    void GGolfCourse3GameLevel::Initialize(GGameData* GameData)
-    {
-        bIsGolfLevel = true;
-        GolfRuleData.Par = 2;
-        GolfRuleData.GoalTime = 30.0f;
-
-
-        ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0, 20.0f), math::MQuaternion::Identity());
-        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 5, 50, math::MVector3(0, 0, 1));
-
-        ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0, 90.0f), math::MQuaternion::Identity());
-        SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 5, 50, math::MVector3(0, 0, 1));
-
-
-        AGolfBall* GolfBall = GAMEWORLD->SpawnActor<AGolfBall>(std::string("GolfBall"), GAMEWORLD, math::MVector3(-10, 0, 20.0f), math::MQuaternion::Identity());
-        GolfBall->Initialize(math::MVector3::ZeroVector());
-
-        AGolfHole* GolfHole = GAMEWORLD->SpawnActor<AGolfHole>(std::string("GolfHole"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
-        GolfHole->Initialize(GolfBall, SpherePlanet2, math::MVector3::ZeroVector());
-
-        AWheatley* Wheatley = BuildWheatley(GameData, GolfHole);
-
-        GUIGolfNavOverlayComp* UIGolfNavOverlayComp = GAMEWORLD->NewComp<GUIGolfNavOverlayComp>("GolfNavOverlayComp");
-        UIGolfNavOverlayComp->Initialize(Wheatley);
-        UIPassiveOverlayComp = UIGolfNavOverlayComp;
-
-        GUIGolfMenuOverlayComp* UIGolfMenuOverlayComp = GAMEWORLD->NewComp<GUIGolfMenuOverlayComp>("UIGolfMenuOverlayComp");
-        UIGolfMenuOverlayComp->Initialize(
-            Wheatley,
-            LevelSelectButtonCompMap[EGameLevelType::TitleMenu],
-            LevelSelectButtonCompMap[EGameLevelType::StoreMenu],
-            LevelSelectButtonCompMap[EGameLevelType::GolfCourse3]
         );
         UIInteractiveOverlayComp = UIGolfMenuOverlayComp;
     }    

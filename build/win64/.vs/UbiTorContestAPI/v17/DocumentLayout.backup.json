@@ -3,31 +3,61 @@
   "WorkspaceRootPath": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -37,17 +67,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 20,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 12,
               "Title": "World.h",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.h",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\World\\World.h",
               "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.h",
               "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\World\\World.h",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAmwD8AAAALAAAAAAAAAA==",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAADoAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-01-13T03:06:57.138Z",
               "IsPinned": true,
@@ -55,15 +85,71 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 13,
               "Title": "World.cpp",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.cpp",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\World\\World.cpp",
               "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.cpp",
               "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\World\\World.cpp",
-              "ViewState": "AgIAADUAAAAAAAAAAAAswEkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADQAAAAAAAAAAAAEwEUAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-01-12T03:57:32.681Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GameManager.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
+              "ViewState": "AgIAACQAAAAAAAAAAAAnwDoAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-01-15T06:16:59.547Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "GameManager.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAAAEcAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-15T06:17:00.291Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "RenderManager.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.h",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADAAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-01-15T18:05:12.96Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "RenderManager.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Render\\RenderManager.cpp",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-15T16:54:31.432Z",
               "IsPinned": true,
               "EditorCaption": ""
             },
@@ -97,93 +183,171 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "GameManager.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-15T06:16:59.547Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "GameManager.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp*",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp*",
-              "ViewState": "AgIAAJQAAAAAAAAAAAAUwLAAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-15T06:17:00.291Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 15,
               "Title": "UIManager.h",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.h",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.h",
               "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.h",
               "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.h",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAmwA0AAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAIwCQAAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-15T06:39:42.671Z",
+              "WhenOpened": "2026-01-15T20:04:13.09Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 14,
               "Title": "UIManager.cpp",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.cpp",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.cpp",
               "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.cpp",
               "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\UI\\UIManager.cpp",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAUwCMAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEMAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-01-15T06:22:44.477Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GameLevel.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.h",
+              "ViewState": "AgIAADYAAAAAAAAAAAAnwEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-01-15T20:53:29.612Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "GameLevel.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameLevel.cpp",
+              "ViewState": "AgIAADcAAAAAAAAAAAAAAEgAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-15T16:52:20.498Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Player.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Player.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Player.h",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAADUAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-01-15T17:44:42.977Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Player.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADcAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-15T17:44:53.312Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PlayerControllerComp.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.h",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAnwBoAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-01-15T17:43:29.501Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PlayerControllerComp.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Input\\PlayerControllerComp.cpp",
+              "ViewState": "AgIAANIAAAAAAAAAAAAnwOwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-15T17:44:34.2Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "ShapeComp.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-01-15T18:54:56.746Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ShapeComp.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Shape\\ShapeComp.cpp",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAADoAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-15T18:20:00.064Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "CameraComp.h",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.h",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.h",
               "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.h",
               "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADgAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-01-15T06:58:33.681Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "CameraComp.cpp",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp",
               "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp",
               "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp",
-              "ViewState": "AgIAABcAAAAAAAAAAAAEwC0AAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAAABUAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-01-15T06:53:09.682Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "SphereMeshComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp*",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp*",
-              "ViewState": "AgIAABoAAAAAAAAAAAAAACUAAAApAAAAAAAAAA==",
+              "DocumentIndex": 18,
+              "Title": "PlanetNavigationComp.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAhwIUAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-15T07:22:15.548Z",
+              "WhenOpened": "2026-01-15T19:57:57.955Z",
               "EditorCaption": ""
             }
           ]

@@ -5,6 +5,18 @@
 
 namespace ge
 {
+	enum struct EGameInputType
+	{
+		Cursor,
+		Controller
+	};
+
+	enum struct EGameCameraType
+	{
+		FirstPerson,
+		ThirdPerson
+	};
+
 	class GGameData : public GObject
 	{
 	public:

@@ -5,20 +5,16 @@
 
 #include "GameEngine/Comp/Manager/Manager.h"
 
+#include "GameEngine/Comp/Input/PlayerControllerComp.h"
 #include "GameEngine/Comp/UI/Overlay/UIOverlayComp.h"
 
 namespace ge
 {
-	enum struct EGameInputType
-	{
-		Cursor,
-		Controller
-	};
-
 	enum struct EUIInteractiveState
 	{
 		Interactive,
-		Passive
+		Passive,
+		Null
 	};
 
 	class GUIManagerComp : public GManagerComp
@@ -42,9 +38,10 @@ namespace ge
 		void RenderUI();
 
 	public:
-		void LoadOverlay(GUIOverlayComp* InteractiveOverlayComp, GUIOverlayComp* PassiveOverlayComp);
+		void LoadOverlay(GUIOverlayComp* InteractiveOverlayComp, GUIOverlayComp* PassiveOverlayComp, EUIInteractiveState UIInteractiveState = EUIInteractiveState::Interactive);
 		void UnloadOverlay();
 		void SetInteractiveState(EUIInteractiveState InteractiveState);
+		bool GetIsValidInteractiveState(EUIInteractiveState InteractiveState);
 	};
 };
 

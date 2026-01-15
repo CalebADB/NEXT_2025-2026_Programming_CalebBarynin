@@ -16,8 +16,8 @@ namespace ge
         PlanetNavigationComp = GAMEWORLD->NewComp<GPlanetNavigationComp>(std::string("PlanetNavigationComp"));
         AttachComp(this, PlanetNavigationComp);
 
-        FirstPersonCameraComp = GAMEWORLD->NewComp<GCameraComp>(std::string("CameraComp"));
-        AttachComp(this, FirstPersonCameraComp);
+        CameraComp = GAMEWORLD->NewComp<GCameraComp>(std::string("CameraComp"));
+        AttachComp(this, CameraComp);
 
         ControllerComp = GAMEWORLD->NewComp<GPlayerControllerComp>(std::string("PlayerControllerComp"));
         AttachComp(this, ControllerComp);
@@ -34,9 +34,9 @@ namespace ge
     {
         PhysicalComp->Initialize(Mass, Velocity);
         PlanetNavigationComp->Initialize(PhysicalComp, PlayerRadius);
-        ControllerComp->Initialize(FirstPersonCameraComp, PhysicalComp, PlanetNavigationComp, ParticleEffect);
-        ShapeComp->Initialize(PlayerRadius, false, Color, false);
-        PlayerArmComp->Initialize(FirstPersonCameraComp, PlanetNavigationComp);
+        ControllerComp->Initialize(CameraComp, PhysicalComp, PlanetNavigationComp, ParticleEffect);
+        ShapeComp->Initialize(PlayerRadius, true, Color, true);
+        PlayerArmComp->Initialize(CameraComp, PlanetNavigationComp);
     }
     void APlayer::Update(float deltaTime)
     {
@@ -49,6 +49,41 @@ namespace ge
         AActor::Render();
 
         debug::Output(debug::EOutputType::Render, "Rendering APlayer_%s ", GetCharName());
+    }
+
+    void APlayer::SetInputType(EGameInputType GameInputType)
+    {
+        ControllerComp->SetInputType(GameInputType);
+        GetActiveCamera()->SetCameraInputType(GameInputType);
+    }
+
+    void APlayer::SetActiveCamera(EGameCameraType GameCameraType)
+    {
+        this->GameCameraType = GameCameraType;
+        HandleActiveCamera();
+    }
+
+    GCameraComp* APlayer::GetActiveCamera()
+    {
+        debug::Output(debug::EOutputType::Always, "Handle camera local coords");
+        return CameraComp;
+    }
+
+    void APlayer::HandleActiveCamera()
+    {
+        switch (GameCameraType)
+        {
+        case EGameCameraType::FirstPerson:
+        {
+            break;
+        }
+        case EGameCameraType::ThirdPerson:
+        {
+            break;
+        }
+        }
+
+        debug::Output(debug::EOutputType::Always, "Error: GameCameraType unrecognized");
     }
 
 };

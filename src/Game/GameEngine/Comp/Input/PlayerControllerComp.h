@@ -9,6 +9,7 @@
 #include "GameEngine/Comp/Physics/PhysicalComp.h"
 #include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
 #include "GameEngine/Actor/Effect/ParticleEffect.h"
+#include "GameEngine/Comp/Manager/Game/GameData.h"
 
 namespace ge
 {
@@ -20,9 +21,16 @@ namespace ge
         GPlanetNavigationComp* PlanetNavigationComp = nullptr;
         AParticleEffect* ParticleEffect = nullptr;
 
+        EGameInputType GameInputType = EGameInputType::Cursor;
+
+        float ControllerStickDeadZone = 0.3;
+        float ControllerTriggerDeadZone = 0.01;
+
         float SurfaceForce = 600;
         float SpaceForce = 0;
         bool bIsSpaceForceApplied = true;
+
+        
 
         math::MVector3 FrameAcceleration = math::MVector3::ZeroVector();
         math::MVector3 LocalUp = math::MVector3::ZeroVector();
@@ -44,6 +52,8 @@ namespace ge
         virtual void Update(float deltaTime);
 
     public:
+        void SetInputType(EGameInputType GameInputType);
+
         bool IsJumpQueued() const { return bIsJumpQueued; }
         void SetLocalUp(math::MVector3 LocalUp);
         void ApplyInputAcceleration();
@@ -58,6 +68,12 @@ namespace ge
 
     private:
         void UpdateFrameAcceleration();
+        void GetFrameAccelerationFromCursor(math::MQuaternion ForwardRotation);
+        void GetSpaceFrameAccelerationFromCursor(math::MQuaternion ForwardRotation);
+        void GetPlanetSurfaceFrameAccelerationFromCursor(math::MQuaternion ForwardRotation);
+        void GetFrameAccelerationFromController(math::MQuaternion ForwardRotation);
+        void GetSpaceFrameAccelerationFromController(math::MQuaternion ForwardRotation);
+        void GetPlanetSurfaceFrameAccelerationFromController(math::MQuaternion ForwardRotation);
     };
 }
 

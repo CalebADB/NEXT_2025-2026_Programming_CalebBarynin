@@ -30,7 +30,7 @@ namespace ge
 
 	void AParticleEffect::DriveEffect(float QueuedParticleCount, math::MVector3 EmissionVelocity)
 	{
-		//this->QueuedParticleCount += QueuedParticleCount / 10.0f;
+		this->QueuedParticleCount += QueuedParticleCount / 30.0f;
 		this->EmissionDirection = EmissionVelocity;
 	}
 }

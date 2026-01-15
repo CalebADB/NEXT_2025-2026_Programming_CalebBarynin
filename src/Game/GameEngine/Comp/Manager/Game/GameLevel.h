@@ -68,9 +68,9 @@ namespace ge
 
 	public:
 		APlayer* GetPlayer();
+		std::map<EGameLevelType, GUILevelSelectButtonComp*> GetLevelSelectButtonCompMap() { return LevelSelectButtonCompMap; };
 		bool GetIsGolfLevel() { return bIsGolfLevel; };
 		bool GetShouldDisplayWinScreen();
-		std::map<EGameLevelType, GUILevelSelectButtonComp*> GetLevelSelectButtonCompMap() { return LevelSelectButtonCompMap; };
 
 	};
 

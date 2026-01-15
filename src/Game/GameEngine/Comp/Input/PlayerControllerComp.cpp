@@ -28,6 +28,11 @@ namespace ge
 		GComp::Destroy();
 	}
 
+	void GPlayerControllerComp::SetInputType(EGameInputType GameInputType)
+	{
+		this->GameInputType = GameInputType;
+	}
+
 	void GPlayerControllerComp::SetLocalUp(math::MVector3 LocalUp)
 	{
 		this->LocalUp = LocalUp;
@@ -89,10 +94,86 @@ namespace ge
 			return;
 		}
 
-
+		debug::Output(debug::EOutputType::Always, "Handle UpdateFrameAcceleration camera accessing");
 		math::MQuaternion ForwardRotation = CameraComp->GetGlobalTransformData().Rotation;
+
+
+		switch (GameInputType)
+		{
+		case EGameInputType::Cursor:
+		{
+			GetFrameAccelerationFromCursor(ForwardRotation);
+
+			switch (PhysicalComp->GetPhysicsType())
+			{
+			case EPhysicsType::Space:
+			{
+				GetSpaceFrameAccelerationFromCursor(ForwardRotation);
+
+				break;
+			}
+			case EPhysicsType::PlanetSurface:
+			{
+				GetPlanetSurfaceFrameAccelerationFromCursor(ForwardRotation);
+
+				break;
+			}
+			}
+
+			break;
+		}
+		case ge::EGameInputType::Controller:
+		{
+			GetFrameAccelerationFromController(ForwardRotation);
+
+			switch (PhysicalComp->GetPhysicsType())
+			{
+			case EPhysicsType::Space:
+			{
+				GetSpaceFrameAccelerationFromController(ForwardRotation);
+
+				break;
+			}
+			case EPhysicsType::PlanetSurface:
+			{
+				GetPlanetSurfaceFrameAccelerationFromController(ForwardRotation);
+
+				break;
+			}
+			}
+		}
+		}
+
+		switch (PhysicalComp->GetPhysicsType())
+		{
+		case EPhysicsType::Space:
+		{
+			if (bIsSpaceForceApplied)
+			{
+				FrameAcceleration = FrameAcceleration * SpaceForce;
+			}
+			else
+			{
+				FrameAcceleration = math::MVector3::ZeroVector();
+			}
+
+			break;
+		}
+		case EPhysicsType::PlanetSurface:
+		{
+			FrameAcceleration = FrameAcceleration * SurfaceForce;
+
+			break;
+		}
+		}
+
+		//PhysicalComp->AddLinearImpulse(nullptr, FrameAcceleration);
+	}
+
+	void GPlayerControllerComp::GetFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
+	{
 		if (App::IsKeyPressed(App::KEY_A)) // A Key
-		{			 
+		{
 			FrameAcceleration = FrameAcceleration - math::MVector3::LeftVector().GetRotatedBy(ForwardRotation);
 		}
 		if (App::IsKeyPressed(App::KEY_W)) // W Key
@@ -107,43 +188,66 @@ namespace ge
 		{
 			FrameAcceleration = FrameAcceleration - math::MVector3::ForwardVector().GetRotatedBy(ForwardRotation);
 		}
-
-		switch (PhysicalComp->GetPhysicsType())
-		{
-		case EPhysicsType::Space:
-		{
-			if (App::IsKeyPressed(App::KEY_Q)) // Q Key
-			{
-				FrameAcceleration = FrameAcceleration - math::MVector3::UpVector().GetRotatedBy(ForwardRotation);
-			}
-			if (App::IsKeyPressed(App::KEY_E)) // E Key
-			{
-				FrameAcceleration = FrameAcceleration - math::MVector3::DownVector().GetRotatedBy(ForwardRotation);
-			}
-
-			if (bIsSpaceForceApplied)
-			{
-				FrameAcceleration = FrameAcceleration * SpaceForce;
-			}
-			else
-			{
-				FrameAcceleration = math::MVector3::ZeroVector();
-			}
-
-			break;
-		}
-		case EPhysicsType::PlanetSurface:
-		{
-			if (App::IsKeyPressed(App::KEY_SPACE)) // Space Key
-			{
-				bIsJumpQueued = true;
-			}
-
-			FrameAcceleration = FrameAcceleration * SurfaceForce;
-			break;
-		}
-		}
-
-		//PhysicalComp->AddLinearImpulse(nullptr, FrameAcceleration);
 	}
+
+	void GPlayerControllerComp::GetSpaceFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
+	{
+		if (App::IsKeyPressed(App::KEY_Q)) // Q Key
+		{
+			FrameAcceleration = FrameAcceleration - math::MVector3::UpVector().GetRotatedBy(ForwardRotation);
+		}
+		if (App::IsKeyPressed(App::KEY_E)) // E Key
+		{
+			FrameAcceleration = FrameAcceleration - math::MVector3::DownVector().GetRotatedBy(ForwardRotation);
+		}
+	}
+
+	void GPlayerControllerComp::GetPlanetSurfaceFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
+	{
+		if (App::IsKeyPressed(App::KEY_SPACE)) // Space Key
+		{
+			bIsJumpQueued = true;
+		}
+	}
+
+	void GPlayerControllerComp::GetFrameAccelerationFromController(math::MQuaternion ForwardRotation)
+	{
+		if (App::GetController().GetLeftThumbStickX() > ControllerStickDeadZone) // A Key
+		{
+			FrameAcceleration = FrameAcceleration - math::MVector3(-App::GetController().GetLeftThumbStickX(), 0, 0).GetRotatedBy(ForwardRotation);
+		}
+		if (App::GetController().GetLeftThumbStickY() > ControllerStickDeadZone) // W Key
+		{
+			FrameAcceleration = FrameAcceleration - math::MVector3(0, 0, -App::GetController().GetLeftThumbStickY()).GetRotatedBy(ForwardRotation);
+		}
+		if (App::GetController().GetLeftThumbStickX() < -ControllerStickDeadZone) // D Key
+		{
+			FrameAcceleration = FrameAcceleration - math::MVector3(-App::GetController().GetLeftThumbStickX(), 0, 0).GetRotatedBy(ForwardRotation);
+		}
+		if (App::GetController().GetLeftThumbStickY() < -ControllerStickDeadZone) // S Key
+		{
+			FrameAcceleration = FrameAcceleration - math::MVector3(0, 0, -App::GetController().GetLeftThumbStickY()).GetRotatedBy(ForwardRotation);
+		}
+	}
+
+	void GPlayerControllerComp::GetSpaceFrameAccelerationFromController(math::MQuaternion ForwardRotation)
+	{
+		if (App::GetController().GetLeftTrigger() > ControllerTriggerDeadZone) // Q Key
+		{
+			FrameAcceleration = FrameAcceleration - math::MVector3(0, App::GetController().GetLeftTrigger(), 0).GetRotatedBy(ForwardRotation);
+		}
+		if (App::GetController().GetRightTrigger() > ControllerTriggerDeadZone) // E Key
+		{
+			FrameAcceleration = FrameAcceleration - math::MVector3(0, -App::GetController().GetRightTrigger(), 0).GetRotatedBy(ForwardRotation);
+		}
+	}
+
+	void GPlayerControllerComp::GetPlanetSurfaceFrameAccelerationFromController(math::MQuaternion ForwardRotation)
+	{
+		if (App::GetController().CheckButton(App::BTN_A))
+		{
+			bIsJumpQueued = true;
+		}
+	}
+
 };

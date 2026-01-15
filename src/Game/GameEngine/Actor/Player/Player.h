@@ -17,6 +17,12 @@ namespace ge
 {
 	class APlayer : public AActor
 	{
+	private:
+		EGameCameraType GameCameraType = EGameCameraType::ThirdPerson;
+		GCameraComp* CameraComp = nullptr;
+		
+
+
 	protected:
 		AParticleEffect* ParticleEffect = nullptr;
 
@@ -24,12 +30,12 @@ namespace ge
 		GSphereShapeComp* ShapeComp = nullptr;
 
 	public:
-		GCameraComp* FirstPersonCameraComp = nullptr;
 		GPlayerControllerComp* ControllerComp = nullptr;
 
 		GPlanetNavigationComp* PlanetNavigationComp = nullptr;
 
 		GPlayerArmComp* PlayerArmComp = nullptr;
+
 
 	public:
 		APlayer(const std::string& Name) 
@@ -43,6 +49,14 @@ namespace ge
 	protected:
 		virtual void Update(float deltaTime);
 		virtual void Render();
+
+	public:
+		void SetInputType(EGameInputType GameInputType);
+		void SetActiveCamera(EGameCameraType GameCameraType);
+		GCameraComp* GetActiveCamera();
+
+	private:
+		void HandleActiveCamera();
 	};
 };
 

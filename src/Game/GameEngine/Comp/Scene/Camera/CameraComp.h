@@ -1,7 +1,11 @@
 #ifndef _GCAMERACOMP_H
 #define _GCAMERACOMP_H
 
+#include "GameEngine/Utilities/UtilitiesMath.h"
+
 #include "GameEngine/Comp/Scene/SceneComp.h"
+
+#include "GameEngine/Comp/Manager/Game/GameData.h"
 
 namespace ge
 {
@@ -10,12 +14,24 @@ namespace ge
 	private:
 		math::MVector3 CameraUp = math::MVector3::UpVector();
 
+		EGameInputType GameInputType = EGameInputType::Cursor;
+		EGameCameraType GameCameraType = EGameCameraType::ThirdPerson;
+
 		float CursorSensitivity = 0.25;
+		math::MVector2 CursorPosition = math::MVector2::ZeroVector();
+		math::MVector2 LastCursorPosition = math::MVector2::ZeroVector();
+		math::MVector2 CursorDelta = math::MVector2::ZeroVector();
+
 		float ControllerSensitivity = 10.0f;
+		math::MVector2 ControllerDelta = math::MVector2::ZeroVector();
 
 		float CameraPitch = 0.1;
 		float CameraYaw = 0;
+
 		math::MQuaternion CameraOrientation = math::MQuaternion::Identity();
+
+		float FirstPersonCameraDistanceMax = 0.1f;
+		float ThirdPersonCameraDistanceMax = 5.0f;
 
 		bool bIsMouseCaptured = false;
 
@@ -32,12 +48,14 @@ namespace ge
 		virtual void Update(float deltaTime);
 
 	public:
+		void SetCameraInputType(EGameInputType GameInputType);
 		math::MQuaternion GetCameraOrientation() const { return CameraOrientation; }
 		void RotateCameraPitchAndYaw(float PitchRotation, float YawRotation);
-		void RotateCameraPitchAndYawFromCursor(float deltaTime, math::MVector2 CursorDelta);
-		void RotateCameraPitchAndYawFromController(float deltaTime, math::MVector2 ControllerDeltaX);
 
 	private:
+		void HandleInput(float deltaTime);
+		void RotateCameraPitchAndYawFromCursor(float deltaTime);
+		void RotateCameraPitchAndYawFromController(float deltaTime);
 		void UpdateCameraOrientation();
 
 	};

@@ -8,6 +8,7 @@
 #include "GameEngine/Comp/Manager/Game/GameData.h"
 #include "GameEngine/Comp/Manager/UI/UIManager.h"
 #include "GameEngine/Comp/Manager/Render/RenderManager.h"
+#include "GameEngine/Comp/Input/PlayerControllerComp.h"
 #include "GameEngine/Comp/Manager/Game/GameLevel.h"
 
 namespace ge
@@ -21,10 +22,9 @@ namespace ge
 		GRenderManagerComp* RenderManagerComp = nullptr;
 
 		EGameInputType GameInputType = EGameInputType::Cursor;
+		bool bShouldSwitchGameInputTypePressed = false;
 		EUIInteractiveState UIInteractiveState = EUIInteractiveState::Interactive;
-		math::MVector2 CursorPosition = math::MVector2::ZeroVector();
-		math::MVector2 LastCursorPosition = math::MVector2::ZeroVector();
-		math::MVector2 CursorDelta = math::MVector2::ZeroVector();
+		bool bShouldSwitchUIInteractiveStatePressed = false;
 
 		bool bIsSwitchLevelsPressed = false;
 		bool bShouldSwitchLevels = false;
@@ -50,11 +50,14 @@ namespace ge
 
 	private:
 		void HandleGameInput(float deltaTime);
-		void DetermineInputType();
+		void HandleInputType();
+		void HandleUIType();
 		void HandleKeyboard();
-		void HandleCursor(float deltaTime);
-		void HandleController(float deltaTime);
 		void HandleUI();
+		bool CheckControllerInput();
+		bool CheckCursorInput();
+		bool CheckKeyboardInput();
+
 
 		void HandleLevel();
 		void LoadLevel(EGameLevelType GameLevelTitle);

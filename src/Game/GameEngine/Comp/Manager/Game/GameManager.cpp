@@ -39,30 +39,75 @@ namespace ge
 
 	void GGameManagerComp::HandleGameInput(float deltaTime)
 	{
-		DetermineInputType();
+		HandleInputType();
+		HandleUIType();
 		HandleKeyboard();
-		HandleCursor(deltaTime);
-		HandleController(deltaTime);
 		HandleUI();
 	}
 
-	void GGameManagerComp::DetermineInputType()
+	void GGameManagerComp::HandleUIType()
+	{
+		switch (UIInteractiveState)
+		{
+		case EUIInteractiveState::Interactive:
+		{
+			if (!bShouldSwitchGameInputTypePressed && App::IsKeyPressed(App::KEY_V))
+			{
+				if (UIManagerComp->GetIsValidInteractiveState(EUIInteractiveState::Passive))
+				{
+					UIInteractiveState = EUIInteractiveState::Passive;
+					UIManagerComp->SetInteractiveState(UIInteractiveState);
+				}
+
+				bShouldSwitchGameInputTypePressed = true;
+			}
+			else if (bShouldSwitchGameInputTypePressed && !App::IsKeyPressed(App::KEY_V))
+			{
+				bShouldSwitchGameInputTypePressed = false;
+			}
+			break;
+		}
+		case EUIInteractiveState::Passive:
+		{
+			if (!bShouldSwitchGameInputTypePressed && App::IsKeyPressed(App::KEY_V))
+			{
+				if (UIManagerComp->GetIsValidInteractiveState(EUIInteractiveState::Interactive))
+				{
+					UIInteractiveState = EUIInteractiveState::Interactive;
+					UIManagerComp->SetInteractiveState(UIInteractiveState);
+				}
+				
+				bShouldSwitchGameInputTypePressed = true;
+			}
+			else if (bShouldSwitchGameInputTypePressed && !App::IsKeyPressed(App::KEY_V))
+			{
+				bShouldSwitchGameInputTypePressed = false;
+			}
+			break;
+		}
+		}
+	}
+
+	void GGameManagerComp::HandleInputType()
 	{
 		switch (GameInputType)
 		{
 		case EGameInputType::Cursor:
 		{
-			if (App::GetController().CheckButton(App::BTN_Y))
+			if (CheckControllerInput())
 			{
 				GameInputType = EGameInputType::Controller;
+				GetPlayer()->SetInputType(GameInputType);
 			}
+
 			break;
 		}
 		case EGameInputType::Controller:
 		{
-			if (App::IsMousePressed(GLUT_LEFT_BUTTON))
+			if (CheckCursorInput() || CheckKeyboardInput())
 			{
 				GameInputType = EGameInputType::Cursor;
+				GetPlayer()->SetInputType(GameInputType);
 			}
 			break;
 		}
@@ -118,42 +163,6 @@ namespace ge
 		}
 	}
 
-	void GGameManagerComp::HandleCursor(float deltaTime)
-	{
-		if (GameInputType != EGameInputType::Cursor)
-		{
-			return;
-		}
-
-		float MouseX = 0.0f;
-		float MouseY = 0.0f;
-		App::GetMousePos(MouseX, MouseY);
-		CursorPosition = math::MVector2(MouseX, MouseY);
-		CursorDelta = CursorPosition - LastCursorPosition;
-		LastCursorPosition = CursorPosition;
-
-		APlayer* Player = GetPlayer();
-		if (Player != nullptr)
-		{
-			Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromCursor(deltaTime, CursorDelta);
-		}
-	}
-
-	void GGameManagerComp::HandleController(float deltaTime)
-	{
-		if (GameInputType != EGameInputType::Controller)
-		{
-			return;
-		}
-
-		APlayer* Player = GetPlayer();
-		if (Player != nullptr)
-		{
-			CursorDelta = math::MVector2(App::GetController().GetRightThumbStickX(), App::GetController().GetRightThumbStickY());
-			Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromController(deltaTime, CursorDelta);
-		}
-	}
-
 	void GGameManagerComp::HandleUI()
 	{
 		if (GameLevel == nullptr)
@@ -174,6 +183,36 @@ namespace ge
 				NextGameLevelType = LevelSelectButtonCompPair.first;
 			}
 		}
+	}
+
+	bool GGameManagerComp::CheckControllerInput()
+	{
+		if (App::GetController().CheckButton(App::BTN_Y))
+		{
+			return true;
+		}
+
+		return false;
+	}
+
+	bool GGameManagerComp::CheckCursorInput()
+	{
+		if (App::IsMousePressed(GLUT_LEFT_BUTTON))
+		{
+			return true;
+		}
+		
+		return false;
+	}
+
+	bool GGameManagerComp::CheckKeyboardInput()
+	{
+		if (App::IsKeyPressed(App::KEY_X))
+		{
+			return true;
+		}
+
+		return false;
 	}
 
 	void GGameManagerComp::HandleLevel()
@@ -216,11 +255,12 @@ namespace ge
 		}
 
 		GameLevel->Initialize(GameData);
+
 		UIManagerComp->LoadOverlay(GameLevel->UIInteractiveOverlayComp, GameLevel->UIPassiveOverlayComp);
 
 		if (GameLevel->GetIsGolfLevel())
 		{
-			RenderManagerComp->AssignGameCamera(GameLevel->GetPlayer()->FirstPersonCameraComp);
+			RenderManagerComp->AssignGameCamera(GameLevel->GetPlayer()->GetActiveCamera());
 		}
 	}
 

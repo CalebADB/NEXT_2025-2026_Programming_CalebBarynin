@@ -55,7 +55,7 @@ namespace ge
 		
 		math::MVector3 EmbarkerToPlanetGlobal = Planet->GetGlobalTransformData().Position - this->GetGlobalTransformData().Position;
 
-		math::MVector3 CameraForward = math::MVector3::RightVector().GetRotatedBy(GAMEWORLD->GameManagerComp->GetPlayer()->FirstPersonCameraComp->GetCameraOrientation());
+		math::MVector3 CameraForward = math::MVector3::RightVector().GetRotatedBy(GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->GetCameraOrientation());
 		
 		float DotProduct = math::MVector3::CalcDotProduct(NavigatorVelocity, EmbarkerToPlanetGlobal);
 		math::MVector3 NavigatorVelocityDirection = NavigatorVelocity.GetNormalized();
@@ -131,7 +131,7 @@ namespace ge
 			//debug::Output(debug::EOutputType::Always, "NavigatorYawRotationEuler: (%.2f, %.2f, %.2f)", NavigatorYawRotationEuler.X, NavigatorYawRotationEuler.Y, NavigatorYawRotationEuler.Z);
 
 
-			GAMEWORLD->GameManagerComp->GetPlayer()->FirstPersonCameraComp->RotateCameraPitchAndYaw(PitchRotation, 0.0f);
+			GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->RotateCameraPitchAndYaw(PitchRotation, 0.0f);
 		}
 
 		PlanetRadius = SpherePlanet->GetRadius();
