@@ -113,16 +113,15 @@ namespace ge
         math::MQuaternion SphereRotation = GetGlobalTransformData().Rotation;
         math::MVector3 Scale = GetGlobalTransformData().Scale;
 
-        math::MVector3 PlayerPosition = GAMEWORLD->GameManagerComp->GetPlayer()->GetGlobalTransformData().Position;
-        PlayerPosition = math::MVector3::ZeroVector();
+        math::MVector3 CameraPosition = GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->GetGlobalTransformData().Position;
         math::MVector3 RotatedNorthPole = LocalNorthPole.GetRotatedBy(SphereRotation) * Radius;//math::MVector3(LocalNorthPole.X * Scale.X, LocalNorthPole.Y * Scale.Y, LocalNorthPole.Z * Scale.Z).RotatedBy(SphereRotation);
         math::MVector3 RotatedSouthPole = math::MVector3::GetInverse(RotatedNorthPole);
 
-        math::MVector3 SphereToPlayer = PlayerPosition - SphereCenter;
-        math::MVector3 SphereToPlayerDir = (SphereToPlayer).GetNormalized();
+        math::MVector3 SphereToCamera = CameraPosition - SphereCenter;
+        math::MVector3 SphereToCameraDir = (SphereToCamera).GetNormalized();
 
-        float GlobalNorthPoleDotProduct = math::MVector3::CalcDotProduct(RotatedNorthPole, SphereToPlayerDir);
-        float GlobalSouthPoleDotProduct = math::MVector3::CalcDotProduct(RotatedSouthPole, SphereToPlayerDir);
+        float GlobalNorthPoleDotProduct = math::MVector3::CalcDotProduct(RotatedNorthPole, SphereToCameraDir);
+        float GlobalSouthPoleDotProduct = math::MVector3::CalcDotProduct(RotatedSouthPole, SphereToCameraDir);
 
         if (bShouldDrawSilhouette)
         {
@@ -137,31 +136,31 @@ namespace ge
 
             if (!bIsSilhouetteFrozen)
             {
-                SilhouetteSphereToPlayer = SphereToPlayer;
-                SilhouetteSphereToPlayerDir = SphereToPlayerDir;
+                SilhouetteSphereToCamera = SphereToCamera;
+                SilhouetteSphereToCameraDir = SphereToCameraDir;
             }
 
-            float SphereToPlayerDistance = SilhouetteSphereToPlayer.GetMagnitude();
-            float SilhouetteEdgeRotationAngle = acosf(Radius / SphereToPlayerDistance);
-            //debug::Output(debug::EOutputType::Always, "SilhouetteEdgeRotationAngle: %.2f, Radius: %.2f, SphereToPlayerDistance: %.2f", (SilhouetteEdgeRotationAngle / math::M_DEG_TO_RAD), Radius, SphereToPlayerDistance);
+            float SphereToCameraDistance = SilhouetteSphereToCamera.GetMagnitude();
+            float SilhouetteEdgeRotationAngle = acosf(Radius / SphereToCameraDistance);
+            //debug::Output(debug::EOutputType::Always, "SilhouetteEdgeRotationAngle: %.2f, Radius: %.2f, SphereToCameraDistance: %.2f", (SilhouetteEdgeRotationAngle / math::M_DEG_TO_RAD), Radius, SphereToCameraDistance);
             math::MVector3 ArbitraryVector = math::MVector3::ForwardVector();
-            if (SphereToPlayer.X <= SphereToPlayer.Y 
+            if (SphereToCamera.X <= SphereToCamera.Y 
                 && 
-                SphereToPlayer.X <= SphereToPlayer.Z)
+                SphereToCamera.X <= SphereToCamera.Z)
             {
                 ArbitraryVector = math::MVector3::ForwardVector();
             }
-            else if (SphereToPlayer.Y <= SphereToPlayer.Z)
+            else if (SphereToCamera.Y <= SphereToCamera.Z)
             {
                 ArbitraryVector = math::MVector3::UpVector();
             }
 
-            math::MVector3 SilhouetteEdgeRotationAxis = SilhouetteSphereToPlayerDir.GetCrossProduct(ArbitraryVector).GetNormalized();
+            math::MVector3 SilhouetteEdgeRotationAxis = SilhouetteSphereToCameraDir.GetCrossProduct(ArbitraryVector).GetNormalized();
             
 
             math::MQuaternion SilhouetteEdgeRotation = math::MQuaternion::FromAxisAngle(SilhouetteEdgeRotationAxis, SilhouetteEdgeRotationAngle);
 
-            math::MVector3 SilhouetteCoordBase = SilhouetteSphereToPlayerDir * (Radius);
+            math::MVector3 SilhouetteCoordBase = SilhouetteSphereToCameraDir * (Radius);
             math::MVector3 SilhouetteCoordFirstDegreeA = SilhouetteCoordBase.GetRotatedBy(SilhouetteEdgeRotation);
 
 
@@ -176,9 +175,9 @@ namespace ge
             //        1.0f,
             //        true);
             //}
-            math::MQuaternion FirstDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToPlayerDir, math::M_DEG90);
-            math::MQuaternion SecondDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToPlayerDir, math::M_DEG45);
-            math::MQuaternion ThirdDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToPlayerDir, math::M_DEG45 / 2.0f);
+            math::MQuaternion FirstDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToCameraDir, math::M_DEG90);
+            math::MQuaternion SecondDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToCameraDir, math::M_DEG45);
+            math::MQuaternion ThirdDegreeRotation = math::MQuaternion::FromAxisAngle(SilhouetteSphereToCameraDir, math::M_DEG45 / 2.0f);
             for (int Idx1 = 0; Idx1 < 4; Idx1++)
             {
                 math::MVector3 SilhouetteCoordFirstDegreeB = SilhouetteCoordFirstDegreeA.GetRotatedBy(FirstDegreeRotation);
@@ -222,8 +221,8 @@ namespace ge
                 // Compute the global direction of this lat-lon
                 math::MVector3 SphereCoord = LocalNorthPole.GetRotatedBy(RadialGrid[StrandIdx][DegreeIdx]).GetRotatedBy(SphereRotation) * Radius;
 
-                // Dot with the sphere->player direction
-                float DotProduct = -math::MVector3::CalcDotProduct(SphereCoord - SphereToPlayer, SphereCoord);
+                // Dot with the sphere->camera direction
+                float DotProduct = -math::MVector3::CalcDotProduct(SphereCoord - SphereToCamera, SphereCoord);
 
                 DisplacementGrid[StrandIdx].push_back(SphereCoord);
                 DotProductGrid[StrandIdx].push_back(DotProduct);

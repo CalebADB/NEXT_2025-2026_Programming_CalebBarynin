@@ -250,10 +250,10 @@ namespace ge
         
 
         ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0, 20.0f), math::MQuaternion::Identity());
-        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 1, 50, math::MVector3(0, 0, 1));
+        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 0.2, 50, math::MVector3(0, 0, 1));
 
         ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0, 90.0f), math::MQuaternion::Identity());
-        SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 1, 50, math::MVector3(0, 0, 1));
+        SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 0.2, 50, math::MVector3(0, 0, 1));
 
 
         AGolfBall* GolfBall = GAMEWORLD->SpawnActor<AGolfBall>(std::string("GolfBall"), GAMEWORLD, math::MVector3(-10, 0, 20.0f), math::MQuaternion::Identity());

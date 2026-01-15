@@ -31,7 +31,7 @@ namespace ge
 		math::MQuaternion CameraOrientation = math::MQuaternion::Identity();
 
 		float FirstPersonCameraDistanceMax = 0.1f;
-		float ThirdPersonCameraDistanceMax = 5.0f;
+		float ThirdPersonCameraDistanceMax = 10.0f;
 
 		bool bIsMouseCaptured = false;
 
@@ -49,6 +49,7 @@ namespace ge
 
 	public:
 		void SetCameraInputType(EGameInputType GameInputType);
+		void SetCameraType(EGameCameraType GameCameraType);
 		math::MQuaternion GetCameraOrientation() const { return CameraOrientation; }
 		void RotateCameraPitchAndYaw(float PitchRotation, float YawRotation);
 

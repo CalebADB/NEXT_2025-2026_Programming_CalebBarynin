@@ -24,6 +24,11 @@ namespace ge
         this->GameInputType = GameInputType;
     }
 
+    void GCameraComp::SetCameraType(EGameCameraType GameCameraType)
+    {
+        this->GameCameraType = GameCameraType;
+    }
+
     void GCameraComp::RotateCameraPitchAndYaw(float PitchRotation, float YawRotation)
     {
         if (CameraPitch + PitchRotation < math::M_DEG90
@@ -101,9 +106,18 @@ namespace ge
 
         math::MTransformData TransformData = GetLocalTransformData();
 
-        if (GameCameraType == EGameCameraType::ThirdPerson)
+        switch (GameCameraType)
         {
-            //Do something to TransformData
+        case EGameCameraType::FirstPerson:
+        {
+            TransformData.Position = (math::MVector3::BackwardVector() * FirstPersonCameraDistanceMax).GetRotatedBy(CameraOrientation);
+            break;
+        }
+        case EGameCameraType::ThirdPerson:
+        {
+            TransformData.Position = (math::MVector3(0.0f, 0.1f, -1.0f).GetNormalized() * ThirdPersonCameraDistanceMax).GetRotatedBy(CameraOrientation);
+            break;
+        }
         }
 
         TransformData.Rotation = CameraOrientation;

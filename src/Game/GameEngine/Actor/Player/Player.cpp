@@ -51,16 +51,21 @@ namespace ge
         debug::Output(debug::EOutputType::Render, "Rendering APlayer_%s ", GetCharName());
     }
 
+    void APlayer::SetActiveCamera(EGameCameraType GameCameraType)
+    {
+        this->GameCameraType = GameCameraType;
+        HandleActiveCamera();
+    }
+
     void APlayer::SetInputType(EGameInputType GameInputType)
     {
         ControllerComp->SetInputType(GameInputType);
         GetActiveCamera()->SetCameraInputType(GameInputType);
     }
 
-    void APlayer::SetActiveCamera(EGameCameraType GameCameraType)
+    void APlayer::SetCameraType(EGameCameraType GameCameraType)
     {
-        this->GameCameraType = GameCameraType;
-        HandleActiveCamera();
+        GetActiveCamera()->SetCameraType(GameCameraType);
     }
 
     GCameraComp* APlayer::GetActiveCamera()

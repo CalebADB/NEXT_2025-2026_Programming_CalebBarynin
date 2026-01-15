@@ -39,8 +39,8 @@ namespace ge
 
 		bool bShouldDrawSilhouette = false;
 		bool bIsSilhouetteFrozen = false;
-		math::MVector3 SilhouetteSphereToPlayer = math::MVector3::ZeroVector();
-		math::MVector3 SilhouetteSphereToPlayerDir = math::MVector3::ZeroVector();
+		math::MVector3 SilhouetteSphereToCamera = math::MVector3::ZeroVector();
+		math::MVector3 SilhouetteSphereToCameraDir = math::MVector3::ZeroVector();
 
 	public:
 		math::MVector3 ScreenSphereCenter = math::MVector3::ZeroVector();

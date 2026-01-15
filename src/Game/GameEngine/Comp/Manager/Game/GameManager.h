@@ -23,8 +23,11 @@ namespace ge
 
 		EGameInputType GameInputType = EGameInputType::Cursor;
 		bool bShouldSwitchGameInputTypePressed = false;
+		EGameCameraType GameCameraType = EGameCameraType::ThirdPerson;
+		bool bShouldSwitchGameCameraTypePressed = false;
 		EUIInteractiveState UIInteractiveState = EUIInteractiveState::Interactive;
 		bool bShouldSwitchUIInteractiveStatePressed = false;
+		
 
 		bool bIsSwitchLevelsPressed = false;
 		bool bShouldSwitchLevels = false;
@@ -51,12 +54,13 @@ namespace ge
 	private:
 		void HandleGameInput(float deltaTime);
 		void HandleInputType();
+		void HandleCameraType();
 		void HandleUIType();
 		void HandleKeyboard();
 		void HandleUI();
-		bool CheckControllerInput();
-		bool CheckCursorInput();
-		bool CheckKeyboardInput();
+		bool CheckActiveControllerInput();
+		bool CheckActiveCursorInput();
+		bool CheckActiveKeyboardInput();
 
 
 		void HandleLevel();

@@ -51,8 +51,9 @@ namespace ge
 		virtual void Render();
 
 	public:
-		void SetInputType(EGameInputType GameInputType);
 		void SetActiveCamera(EGameCameraType GameCameraType);
+		void SetInputType(EGameInputType GameInputType);
+		void SetCameraType(EGameCameraType GameCameraType);
 		GCameraComp* GetActiveCamera();
 
 	private:

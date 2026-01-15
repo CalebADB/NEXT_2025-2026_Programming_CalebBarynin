@@ -40,6 +40,7 @@ namespace ge
 	void GGameManagerComp::HandleGameInput(float deltaTime)
 	{
 		HandleInputType();
+		HandleCameraType();
 		HandleUIType();
 		HandleKeyboard();
 		HandleUI();
@@ -94,7 +95,7 @@ namespace ge
 		{
 		case EGameInputType::Cursor:
 		{
-			if (CheckControllerInput())
+			if (CheckActiveControllerInput())
 			{
 				GameInputType = EGameInputType::Controller;
 				GetPlayer()->SetInputType(GameInputType);
@@ -104,7 +105,7 @@ namespace ge
 		}
 		case EGameInputType::Controller:
 		{
-			if (CheckCursorInput() || CheckKeyboardInput())
+			if (CheckActiveCursorInput() || CheckActiveKeyboardInput())
 			{
 				GameInputType = EGameInputType::Cursor;
 				GetPlayer()->SetInputType(GameInputType);
@@ -112,6 +113,42 @@ namespace ge
 			break;
 		}
 		}
+	}
+
+	void GGameManagerComp::HandleCameraType()
+	{
+		switch (GameCameraType)
+		{
+		case EGameCameraType::FirstPerson:
+		{
+			if (!bShouldSwitchGameCameraTypePressed && App::IsKeyPressed(App::KEY_X))
+			{
+				GameCameraType = EGameCameraType::ThirdPerson;
+				GetPlayer()->SetCameraType(GameCameraType);
+				bShouldSwitchGameCameraTypePressed = true;
+			}
+			else if (bShouldSwitchGameCameraTypePressed && !App::IsKeyPressed(App::KEY_X))
+			{
+				bShouldSwitchGameCameraTypePressed = false;
+			}
+			break;
+		}
+		case EGameCameraType::ThirdPerson:
+		{
+			if (!bShouldSwitchGameCameraTypePressed && App::IsKeyPressed(App::KEY_X))
+			{
+				GameCameraType = EGameCameraType::FirstPerson;
+				GetPlayer()->SetCameraType(GameCameraType);
+				bShouldSwitchGameCameraTypePressed = true;
+			}
+			else if (bShouldSwitchGameCameraTypePressed && !App::IsKeyPressed(App::KEY_X))
+			{
+				bShouldSwitchGameCameraTypePressed = false;
+			}
+			break;
+		}
+		}
+
 	}
 
 	void GGameManagerComp::HandleKeyboard()
@@ -185,7 +222,7 @@ namespace ge
 		}
 	}
 
-	bool GGameManagerComp::CheckControllerInput()
+	bool GGameManagerComp::CheckActiveControllerInput()
 	{
 		if (App::GetController().CheckButton(App::BTN_Y))
 		{
@@ -195,7 +232,7 @@ namespace ge
 		return false;
 	}
 
-	bool GGameManagerComp::CheckCursorInput()
+	bool GGameManagerComp::CheckActiveCursorInput()
 	{
 		if (App::IsMousePressed(GLUT_LEFT_BUTTON))
 		{
@@ -205,7 +242,7 @@ namespace ge
 		return false;
 	}
 
-	bool GGameManagerComp::CheckKeyboardInput()
+	bool GGameManagerComp::CheckActiveKeyboardInput()
 	{
 		if (App::IsKeyPressed(App::KEY_X))
 		{
