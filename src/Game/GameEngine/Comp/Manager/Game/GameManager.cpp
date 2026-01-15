@@ -74,8 +74,6 @@ namespace ge
 
 	void GGameManagerComp::HandleKeyboard()
 	{
-		int debug1023 = 67;
-
 		if (App::IsKeyPressed(App::KEY_TAB) && App::IsKeyPressed(App::KEY_2))
 		{
 			SetGameInputType(EGameInputType::Free);
@@ -154,6 +152,13 @@ namespace ge
 		//App::GetMousePos(MouseX, MouseY);
 		//CursorPosition = math::MVector2(MouseX, MouseY);
 		//CursorDelta = CursorPosition - LastCursorPosition;
+
+		APlayer* Player = GetPlayer();
+		if (Player != nullptr)
+		{
+			CursorDelta = math::MVector2(50.0f * App::GetController().GetRightThumbStickX(), -50.0f * App::GetController().GetRightThumbStickX());
+			Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromCursor(deltaTime, CursorDelta);
+		}
 
 		switch (GameInputType)
 		{

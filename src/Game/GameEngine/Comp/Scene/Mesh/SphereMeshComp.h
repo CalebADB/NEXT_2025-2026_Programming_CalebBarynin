@@ -72,6 +72,7 @@ namespace ge
 
 		void BuildGridRenderDataBuffer();
 		void BuildSphereLineRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, float DotProduct, bool bIsPole);
+		void BuildSphereTriRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, math::MVector3 Vertex3, float DotProduct);
 	};
 };
 

@@ -48,18 +48,18 @@ namespace ge
 	class FRenderDataTri
 	{
 	public:
-		FRenderDataVertex Point1;
-		FRenderDataVertex Point2;
-		FRenderDataVertex Point3;
+		FRenderDataVertex Vertex1;
+		FRenderDataVertex Vertex2;
+		FRenderDataVertex Vertex3;
 
 		FRenderDataTri::FRenderDataTri(
-			FRenderDataVertex Point1,
-			FRenderDataVertex Point2,
-			FRenderDataVertex Point3)
+			FRenderDataVertex Vertex1,
+			FRenderDataVertex Vertex2,
+			FRenderDataVertex Vertex3)
 			:
-			Point1(Point1),
-			Point2(Point2),
-			Point3(Point3)
+			Vertex1(Vertex1),
+			Vertex2(Vertex2),
+			Vertex3(Vertex3)
 			{
 		}
 	};
@@ -101,7 +101,7 @@ namespace ge
 	protected:
 		bool bIsVisible = true;
 		bool bIsOcclusionPermitted = false;
-		bool bIsWireFrame = true;
+		bool bIsWireFrame = false;
 
 	protected:
 		std::vector<FRenderDataLine> RenderDataLines;

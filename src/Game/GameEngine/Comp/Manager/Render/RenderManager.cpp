@@ -90,6 +90,20 @@ namespace ge
                     RenderDataLines[LineIdx].Color.Z);
 
             }
+
+            std::vector<FRenderDataTri> RenderDataTris = MeshComp->GetRenderDataTris();
+
+            for (int TriIdx = 0; TriIdx < RenderDataTris.size(); TriIdx++)
+            {
+                App::DrawTriangle(
+                    RenderDataTris[TriIdx].Vertex1.Point.X, RenderDataTris[TriIdx].Vertex1.Point.Y, RenderDataTris[TriIdx].Vertex1.Point.Z, RenderDataTris[TriIdx].Vertex1.W,
+                    RenderDataTris[TriIdx].Vertex2.Point.X, RenderDataTris[TriIdx].Vertex2.Point.Y, RenderDataTris[TriIdx].Vertex2.Point.Z, RenderDataTris[TriIdx].Vertex2.W,
+                    RenderDataTris[TriIdx].Vertex3.Point.X, RenderDataTris[TriIdx].Vertex3.Point.Y, RenderDataTris[TriIdx].Vertex3.Point.Z, RenderDataTris[TriIdx].Vertex3.W,
+                    RenderDataTris[TriIdx].Vertex1.Color.X, RenderDataTris[TriIdx].Vertex1.Color.Y, RenderDataTris[TriIdx].Vertex1.Color.Z,
+                    RenderDataTris[TriIdx].Vertex2.Color.X, RenderDataTris[TriIdx].Vertex2.Color.Y, RenderDataTris[TriIdx].Vertex2.Color.Z,
+                    RenderDataTris[TriIdx].Vertex3.Color.X, RenderDataTris[TriIdx].Vertex3.Color.Y, RenderDataTris[TriIdx].Vertex3.Color.Z);
+
+            }
         }
 
         for (FOccludedMeshData OccludedMeshData : FrameOccludedMeshDatas)
@@ -109,6 +123,19 @@ namespace ge
 
             }
 
+            std::vector<FRenderDataTri> RenderDataTris = OccludedMeshData.MeshComp->GetRenderDataTris();
+
+            for (int TriIdx = 0; TriIdx < RenderDataTris.size(); TriIdx++)
+            {
+                App::DrawTriangle(
+                    RenderDataTris[TriIdx].Vertex1.Point.X, RenderDataTris[TriIdx].Vertex1.Point.Y, RenderDataTris[TriIdx].Vertex1.Point.Z, RenderDataTris[TriIdx].Vertex1.W,
+                    RenderDataTris[TriIdx].Vertex2.Point.X, RenderDataTris[TriIdx].Vertex2.Point.Y, RenderDataTris[TriIdx].Vertex2.Point.Z, RenderDataTris[TriIdx].Vertex2.W,
+                    RenderDataTris[TriIdx].Vertex3.Point.X, RenderDataTris[TriIdx].Vertex3.Point.Y, RenderDataTris[TriIdx].Vertex3.Point.Z, RenderDataTris[TriIdx].Vertex3.W,
+                    RenderDataTris[TriIdx].Vertex1.Color.X, RenderDataTris[TriIdx].Vertex1.Color.Y, RenderDataTris[TriIdx].Vertex1.Color.Z,
+                    RenderDataTris[TriIdx].Vertex2.Color.X, RenderDataTris[TriIdx].Vertex2.Color.Y, RenderDataTris[TriIdx].Vertex2.Color.Z,
+                    RenderDataTris[TriIdx].Vertex3.Color.X, RenderDataTris[TriIdx].Vertex3.Color.Y, RenderDataTris[TriIdx].Vertex3.Color.Z - 0.2f);
+
+            }
             GSphereMeshComp* SphereMeshComp = (GSphereMeshComp*)OccludedMeshData.MeshComp;
 
             bool bShouldDrawBounds = true;

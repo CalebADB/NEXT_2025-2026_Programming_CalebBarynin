@@ -301,7 +301,50 @@ namespace ge
         }
         else
         {
+            for (int StrandIdx = 0; StrandIdx < LongitudeSliceCount; StrandIdx++)
+            {
+                math::MVector3 LineColor = Color;
 
+                BuildSphereLineRenderDataBuffer(
+                    GlobalNorthPole,
+                    SphereCenter + DisplacementGrid[StrandIdx][0],
+                    (GlobalNorthPoleDotProduct + DotProductGrid[StrandIdx][0]) / 2.0f,
+                    true
+                );
+
+                for (int DegreeIdx = 0; DegreeIdx < LatitudeSliceCount - 1; DegreeIdx++)
+                {
+                    BuildSphereTriRenderDataBuffer(
+                        SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx],
+                        SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx + 1],
+                        SphereCenter + DisplacementGrid[(StrandIdx + 1) % LongitudeSliceCount][DegreeIdx],
+                        (DotProductGrid[StrandIdx][DegreeIdx] 
+                       + DotProductGrid[StrandIdx][DegreeIdx + 1]
+                       + DotProductGrid[(StrandIdx + 1) % LongitudeSliceCount][DegreeIdx]) / 3.0f
+                    );
+                    BuildSphereTriRenderDataBuffer(
+                        SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx + 1],
+                        SphereCenter + DisplacementGrid[(StrandIdx + 1) % LongitudeSliceCount][DegreeIdx],
+                        SphereCenter + DisplacementGrid[(StrandIdx + 1) % LongitudeSliceCount][DegreeIdx + 1],
+                        (DotProductGrid[StrandIdx][DegreeIdx + 1]
+                       + DotProductGrid[(StrandIdx + 1) % LongitudeSliceCount][DegreeIdx]
+                       + DotProductGrid[(StrandIdx + 1) % LongitudeSliceCount][DegreeIdx + 1]) / 3.0f
+                    );
+                }
+
+                BuildSphereLineRenderDataBuffer(
+                    SphereCenter + DisplacementGrid[StrandIdx][LatitudeSliceCount - 1],
+                    SphereCenter + DisplacementGrid[(StrandIdx + 1) % LongitudeSliceCount][LatitudeSliceCount - 1],
+                    (DotProductGrid[StrandIdx][LatitudeSliceCount - 1] + DotProductGrid[(StrandIdx + 1) % LongitudeSliceCount][LatitudeSliceCount - 1]) / 2.0f,
+                    false
+                );
+                BuildSphereLineRenderDataBuffer(
+                    SphereCenter + DisplacementGrid[StrandIdx][LatitudeSliceCount - 1],
+                    GlobalSouthPole,
+                    (DotProductGrid[StrandIdx][LatitudeSliceCount - 1] + GlobalSouthPoleDotProduct) / 2.0f,
+                    true
+                );
+            }
         }
 
 
@@ -438,5 +481,52 @@ namespace ge
             math::MVector3(Vertex1ScreenX, Vertex1ScreenY, 0.0f),
             math::MVector3(Vertex2ScreenX, Vertex2ScreenY, 0.0f),
             bIsPole ? math::MVector3::GetColorMagenta() : LineColor));
+    }
+    void GSphereMeshComp::BuildSphereTriRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, math::MVector3 Vertex3, float DotProduct)
+    {
+        if (DotProduct < 0.0f)
+        {
+            return;
+        }
+
+        math::MMatrix4x4 ViewMatrix = GAMEWORLD->RenderManagerComp->GetViewMatrix();
+        math::MMatrix4x4 ProjectionMatrix = GAMEWORLD->RenderManagerComp->GetProjectionMatrix();
+
+        Vertex1.TransformPosition(ViewMatrix);
+        Vertex2.TransformPosition(ViewMatrix);
+        Vertex3.TransformPosition(ViewMatrix);
+        Vertex1.TransformPosition(ProjectionMatrix);
+        Vertex2.TransformPosition(ProjectionMatrix);
+        Vertex3.TransformPosition(ProjectionMatrix);
+
+        if (Vertex1.Z >= 0.0f
+            ||
+            Vertex2.Z >= 0.0f
+            ||
+            Vertex3.Z >= 0.0f
+            )
+        {
+            return;
+        }
+
+        Vertex1.X /= Vertex1.Z;
+        Vertex1.Y /= Vertex1.Z;
+        Vertex2.X /= Vertex2.Z;
+        Vertex2.Y /= Vertex2.Z;
+        Vertex3.X /= Vertex3.Z;
+        Vertex3.Y /= Vertex3.Z;
+
+        float Vertex1ScreenX = (Vertex1.X + 1) * APP_VIRTUAL_WIDTH * 0.5f;
+        float Vertex1ScreenY = (1 - Vertex1.Y) * APP_VIRTUAL_HEIGHT * 0.5f;
+        float Vertex2ScreenX = (Vertex2.X + 1) * APP_VIRTUAL_WIDTH * 0.5f;
+        float Vertex2ScreenY = (1 - Vertex2.Y) * APP_VIRTUAL_HEIGHT * 0.5f;
+        float Vertex3ScreenX = (Vertex3.X + 1) * APP_VIRTUAL_WIDTH * 0.5f;
+        float Vertex3ScreenY = (1 - Vertex3.Y) * APP_VIRTUAL_HEIGHT * 0.5f;
+
+        RenderDataTris.push_back(FRenderDataTri(
+            FRenderDataVertex(math::MVector3(Vertex1ScreenX, Vertex1ScreenY, Vertex1.Z / -1000.0f), 1.0f, Color),
+            FRenderDataVertex(math::MVector3(Vertex2ScreenX, Vertex2ScreenY, Vertex2.Z / -1000.0f), 1.0f, Color),
+            FRenderDataVertex(math::MVector3(Vertex3ScreenX, Vertex3ScreenY, Vertex3.Z / -1000.0f), 1.0f, Color)
+            ));
     }
 }
