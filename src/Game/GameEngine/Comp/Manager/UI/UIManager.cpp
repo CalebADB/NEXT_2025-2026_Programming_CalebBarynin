@@ -6,7 +6,6 @@ namespace ge
 	{
 		switch (InteractiveState)
 		{
-		case EUIInteractiveState::Interactive_Paused:
 		case EUIInteractiveState::Interactive:
 		{
 			if (InteractiveOverlayComp != nullptr)
@@ -30,7 +29,6 @@ namespace ge
 	{
 		switch (InteractiveState)
 		{
-		case EUIInteractiveState::Interactive_Paused:
 		case EUIInteractiveState::Interactive:
 		{
 			if (InteractiveOverlayComp != nullptr)

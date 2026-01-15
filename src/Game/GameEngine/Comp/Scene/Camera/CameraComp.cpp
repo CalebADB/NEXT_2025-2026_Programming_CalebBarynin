@@ -38,10 +38,18 @@ namespace ge
     }
    
 
-    void GCameraComp::RotateCameraPitchAndYawFromCursor(float deltaTime, math::MVector2 MouseDelta)
+    void GCameraComp::RotateCameraPitchAndYawFromCursor(float deltaTime, math::MVector2 CursorDelta)
     {
-        CameraYaw += -MouseDelta.X * deltaTime * Sensitivity;
-        CameraPitch += MouseDelta.Y * deltaTime * Sensitivity;
+        CameraYaw -= CursorDelta.X * deltaTime * CursorSensitivity;
+        CameraPitch += CursorDelta.Y * deltaTime * CursorSensitivity;
+
+        UpdateCameraOrientation();
+    }
+
+    void GCameraComp::RotateCameraPitchAndYawFromController(float deltaTime, math::MVector2 ControllerDeltaX)
+    {
+        CameraYaw -= ControllerDeltaX.X * deltaTime * ControllerSensitivity;
+        CameraPitch -= ControllerDeltaX.Y * deltaTime * ControllerSensitivity;
 
         UpdateCameraOrientation();
     }

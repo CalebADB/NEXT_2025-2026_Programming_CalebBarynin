@@ -10,7 +10,8 @@ namespace ge
 	private:
 		math::MVector3 CameraUp = math::MVector3::UpVector();
 
-		float Sensitivity = 0.25;
+		float CursorSensitivity = 0.25;
+		float ControllerSensitivity = 10.0f;
 
 		float CameraPitch = 0.1;
 		float CameraYaw = 0;
@@ -33,7 +34,8 @@ namespace ge
 	public:
 		math::MQuaternion GetCameraOrientation() const { return CameraOrientation; }
 		void RotateCameraPitchAndYaw(float PitchRotation, float YawRotation);
-		void RotateCameraPitchAndYawFromCursor(float deltaTime, math::MVector2 MouseDeltaX);
+		void RotateCameraPitchAndYawFromCursor(float deltaTime, math::MVector2 CursorDelta);
+		void RotateCameraPitchAndYawFromController(float deltaTime, math::MVector2 ControllerDeltaX);
 
 	private:
 		void UpdateCameraOrientation();

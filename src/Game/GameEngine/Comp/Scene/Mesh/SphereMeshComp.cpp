@@ -39,7 +39,6 @@ namespace ge
         MaxScreenYDotProductLimit = -10.0f;
         MaxScreenRadius = 0.0f;
 
-        debug::Output(debug::Always, "BuildSphereRenderDataBuffer");
         BuildGridRenderDataBuffer();
     }
 

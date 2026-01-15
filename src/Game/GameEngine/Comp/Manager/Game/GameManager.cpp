@@ -15,7 +15,6 @@ namespace ge
 	{
 		this->UIManagerComp = UIManagerComp;
 		this->RenderManagerComp = RenderManagerComp;
-		this->PhysicsManagerComp = PhysicsManagerComp;
 
 		LoadLevel(NextGameLevelType);
 	}
@@ -30,7 +29,7 @@ namespace ge
 	{
 		if (GameLevel == nullptr)
 		{
-			debug::Output(debug::EOutputType::Always, "Error: GameLevel_%s is nullptr");
+			debug::Output(debug::EOutputType::Always, "Error: GameLevel is nullptr");
 
 			return nullptr;
 		}
@@ -40,33 +39,31 @@ namespace ge
 
 	void GGameManagerComp::HandleGameInput(float deltaTime)
 	{
+		DetermineInputType();
 		HandleKeyboard();
 		HandleCursor(deltaTime);
+		HandleController(deltaTime);
 		HandleUI();
 	}
 
-	void GGameManagerComp::SetGameInputType(EGameInputType GameInputType)
-	{		
-		this->GameInputType = GameInputType;
-
+	void GGameManagerComp::DetermineInputType()
+	{
 		switch (GameInputType)
 		{
-		case EGameInputType::Free:
+		case EGameInputType::Cursor:
 		{
-			UIManagerComp->SetInteractiveState(EUIInteractiveState::Interactive_Paused);
-
+			if (App::GetController().CheckButton(App::BTN_Y))
+			{
+				GameInputType = EGameInputType::Controller;
+			}
 			break;
 		}
-		case EGameInputType::UI:
+		case EGameInputType::Controller:
 		{
-			UIManagerComp->SetInteractiveState(EUIInteractiveState::Interactive);
-
-			break;
-		}
-		case EGameInputType::PlayerCamera:
-		{
-			UIManagerComp->SetInteractiveState(EUIInteractiveState::Passive);
-
+			if (App::IsMousePressed(GLUT_LEFT_BUTTON))
+			{
+				GameInputType = EGameInputType::Cursor;
+			}
 			break;
 		}
 		}
@@ -74,30 +71,6 @@ namespace ge
 
 	void GGameManagerComp::HandleKeyboard()
 	{
-		if (App::IsKeyPressed(App::KEY_TAB) && App::IsKeyPressed(App::KEY_2))
-		{
-			SetGameInputType(EGameInputType::Free);
-		}
-		else if (App::IsKeyPressed(App::KEY_TAB) && App::IsKeyPressed(App::KEY_2))
-		{
-			switch (GameInputType)
-			{
-			case EGameInputType::UI:
-			{
-				if (GameLevel->GetIsGolfLevel())
-				{
-					SetGameInputType(EGameInputType::PlayerCamera);
-				}				
-				break;
-			}
-			case EGameInputType::PlayerCamera:
-			{
-				SetGameInputType(EGameInputType::UI);
-				break;
-			}
-			}
-		}
-
 		if (App::IsKeyPressed(App::KEY_K) && App::IsKeyPressed(App::KEY_1))
 		{
 			bShouldSwitchLevels = true;
@@ -147,41 +120,37 @@ namespace ge
 
 	void GGameManagerComp::HandleCursor(float deltaTime)
 	{
-		//float MouseX = 0.0f;
-		//float MouseY = 0.0f;
-		//App::GetMousePos(MouseX, MouseY);
-		//CursorPosition = math::MVector2(MouseX, MouseY);
-		//CursorDelta = CursorPosition - LastCursorPosition;
+		if (GameInputType != EGameInputType::Cursor)
+		{
+			return;
+		}
+
+		float MouseX = 0.0f;
+		float MouseY = 0.0f;
+		App::GetMousePos(MouseX, MouseY);
+		CursorPosition = math::MVector2(MouseX, MouseY);
+		CursorDelta = CursorPosition - LastCursorPosition;
+		LastCursorPosition = CursorPosition;
 
 		APlayer* Player = GetPlayer();
 		if (Player != nullptr)
 		{
-			CursorDelta = math::MVector2(50.0f * App::GetController().GetRightThumbStickX(), -50.0f * App::GetController().GetRightThumbStickX());
 			Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromCursor(deltaTime, CursorDelta);
 		}
+	}
 
-		switch (GameInputType)
+	void GGameManagerComp::HandleController(float deltaTime)
+	{
+		if (GameInputType != EGameInputType::Controller)
 		{
-		case EGameInputType::Free:
-		{
-
-			break;
+			return;
 		}
-		case EGameInputType::UI:
-		{
 
-			break;
-		}
-		case EGameInputType::PlayerCamera:
+		APlayer* Player = GetPlayer();
+		if (Player != nullptr)
 		{
-			//APlayer* Player = GetPlayer();
-			//if (Player != nullptr)
-			//{
-			//	Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromCursor(deltaTime, CursorDelta);
-			//}
-
-			break;
-		}
+			CursorDelta = math::MVector2(App::GetController().GetRightThumbStickX(), App::GetController().GetRightThumbStickY());
+			Player->FirstPersonCameraComp->RotateCameraPitchAndYawFromController(deltaTime, CursorDelta);
 		}
 	}
 
@@ -203,11 +172,6 @@ namespace ge
 			{
 				bShouldSwitchLevels = true;
 				NextGameLevelType = LevelSelectButtonCompPair.first;
-			}
-
-			if (GameLevel->GetShouldDisplayWinScreen())
-			{
-				SetGameInputType(EGameInputType::UI);
 			}
 		}
 	}
@@ -267,8 +231,6 @@ namespace ge
 			debug::Output(debug::EOutputType::Always, "Warning: No level to unload");
 			return;
 		}
-
-		SetGameInputType(EGameInputType::UI);
 
 		CollectLevelData();
 

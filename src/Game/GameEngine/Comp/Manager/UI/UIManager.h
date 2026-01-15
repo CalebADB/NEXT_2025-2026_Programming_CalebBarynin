@@ -9,9 +9,14 @@
 
 namespace ge
 {
+	enum struct EGameInputType
+	{
+		Cursor,
+		Controller
+	};
+
 	enum struct EUIInteractiveState
 	{
-		Interactive_Paused,
 		Interactive,
 		Passive
 	};
@@ -19,7 +24,7 @@ namespace ge
 	class GUIManagerComp : public GManagerComp
 	{
 	private:
-		EUIInteractiveState InteractiveState = EUIInteractiveState::Interactive_Paused;
+		EUIInteractiveState InteractiveState = EUIInteractiveState::Interactive;
 
 		GUIOverlayComp* InteractiveOverlayComp = nullptr;
 		GUIOverlayComp* PassiveOverlayComp = nullptr;

@@ -16,7 +16,7 @@ namespace ge
     {
         if (Player == nullptr)
         {
-            debug::Output(debug::EOutputType::Always, "Error: GameLevel_%s has player nullptr");
+            debug::Output(debug::EOutputType::Always, "Error: GameLevel_%s has player nullptr", this->GetCharName());
         }
 
         return Player;

@@ -71,7 +71,6 @@ namespace ge
     void AWorld::RenderWorld()
     {        
         UpdateGlobalTransform();
-        debug::Output(debug::Always, "RenderWorld()");
         RenderManagerComp->BuildMatrices();
         AActor::Render();
         RenderManagerComp->PostProcess();
