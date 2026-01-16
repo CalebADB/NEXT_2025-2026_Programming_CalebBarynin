@@ -2,6 +2,7 @@
 #define _GUIDEBUGLOGCOMP_h
 
 #include <vector>
+#include <string>
 
 #include "GameEngine/Comp/UI/UIComp.h"
 
@@ -10,11 +11,21 @@
 
 namespace ge
 {
+	class GUIDebugLogLine
+	{
+	public:
+		std::string Text = "";
+		float RemainingLifeTime = 0.0f;
+		bool bIsFrameLife = false;
+		bool bShouldDie = false;
+	};
+
 	class GUIDebugLogComp : public GUIComp
 	{
 	private:
-		std::vector<GUIDebugLogTextComp*> DebugLog;
+		GUIDebugLogTextComp* LogTextComp = nullptr;
 
+		std::vector<GUIDebugLogLine> LogLines;
 		int MaxDebugLogLines = 10;
 
 	public:
@@ -23,6 +34,8 @@ namespace ge
 			GUIComp(Name)
 		{
 		};
+
+		virtual void Begin();
 
 		void Initialize();
 

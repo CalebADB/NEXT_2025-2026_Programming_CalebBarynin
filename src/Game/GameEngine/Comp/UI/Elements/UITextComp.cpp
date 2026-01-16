@@ -51,10 +51,9 @@ namespace ge
 		this->ParamStrings.clear();
 		this->ParamStrings = ParamStrings;
 	}
-	void GUITextComp::SetParamColor(std::vector<std::vector<math::MVector3>> ParamColors)
+	void GUITextComp::SetFormattedTextColor(math::MVector3 TextColor)
 	{
-		this->ParamColors.clear();
-		this->ParamColors = ParamColors;
+		this->TextColor = TextColor;
 	}
 
 	void GUITextComp::SetIsBackgroundVisible(bool bIsBackgroundVisible)

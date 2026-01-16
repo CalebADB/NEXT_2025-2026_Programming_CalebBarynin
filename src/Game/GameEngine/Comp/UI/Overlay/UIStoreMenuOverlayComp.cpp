@@ -83,6 +83,8 @@ namespace ge
 	}
 	void GUIStoreMenuOverlayComp::Initialize(AWheatley* Wheatley, GUILevelSelectButtonComp*& TitleMenuLevelSelectButtonCompPtr, GGameData* GameData)
 	{
+		DebugLogComp->Initialize();
+
 		MoneyTextComp->Initialize(Wheatley);
 		FuelScalarBarComp->Initialize(Wheatley);
 		TitleMenuLevelSelectButtonComp->Initialize(math::MVector2(60.0f, APP_INIT_WINDOW_HEIGHT - 100.0f), CursorComp);

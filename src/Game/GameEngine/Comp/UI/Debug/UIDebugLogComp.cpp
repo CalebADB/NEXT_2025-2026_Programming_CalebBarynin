@@ -4,16 +4,30 @@
 
 namespace ge
 {
+	void GUIDebugLogComp::Begin()
+	{
+		GUIComp::Begin();
+
+		LogTextComp = GAMEWORLD->NewComp<GUIDebugLogTextComp>("DebugLogTextComp");
+		AttachComp(this, LogTextComp);
+	}
+
 	void GUIDebugLogComp::Initialize()
 	{
-		GUIComp::Initialize(Position);
+		math::MVector2 DebugPosition = math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - 90.0f);
+		GUIComp::Initialize(DebugPosition);
+
+		LogTextComp->Initialize(DebugPosition, MaxDebugLogLines);
 	}
 
 	void GUIDebugLogComp::UpdateTime(float deltaTime)
 	{
-		for (GUIDebugLogTextComp* LogTextComp : DebugLog)
+		for (GUIDebugLogLine& LogLine : LogLines)
 		{
-			LogTextComp->UpdateTime(deltaTime);
+			if (!LogLine.bIsFrameLife)
+			{
+				LogLine.RemainingLifeTime -= deltaTime;
+			}			
 		}
 	}
 
@@ -35,25 +49,46 @@ namespace ge
 	void GUIDebugLogComp::CaptureDebugLog()
 	{
 		for (std::string LogText : debug::OutputLog.Log)
+		{			
+			GUIDebugLogLine LogLine = GUIDebugLogLine();
+
+			LogLine.Text = LogText;
+			LogLine.RemainingLifeTime = 1.0f;
+
+			LogLines.push_back(LogLine);
+		}
+
+		for (std::string LogText : debug::OutputLogFrameLife.Log)
 		{
-			GUIDebugLogTextComp* LogTextComp = GAMEWORLD->NewComp<GUIDebugLogTextComp>("DebugLogTextComp");
-			AttachComp(this, LogTextComp);
+			GUIDebugLogLine LogLine = GUIDebugLogLine();
 
-			DebugLog.push_back(LogTextComp);
+			LogLine.Text = LogText;
+			LogLine.bIsFrameLife = true;
 
-			LogTextComp->Initialize(LogText, 5.0f);
+			LogLines.push_back(LogLine);
 		}
 
 		debug::OutputLog.Log.clear();
+		debug::OutputLogFrameLife.Log.clear();
 	}
 
 	void GUIDebugLogComp::HandleDebugLogLife()
 	{
-		for (auto it = DebugLog.begin(); it != DebugLog.end(); )
+		for (GUIDebugLogLine& LogLine : LogLines)
 		{
-			if ((*it)->GetRemainingLifeTime() < 0.0f)
+			if (!LogLine.bIsFrameLife
+				&&
+				LogLine.RemainingLifeTime <= 0.0f)
 			{
-				it = DebugLog.erase(it);
+				LogLine.bShouldDie = true;
+			}
+		}
+
+		for (auto it = LogLines.begin(); it != LogLines.end(); )
+		{
+			if ((*it).bShouldDie)
+			{
+				it = LogLines.erase(it);
 			}
 			else
 			{
@@ -64,11 +99,22 @@ namespace ge
 
 	void GUIDebugLogComp::DrawDebugLog()
 	{
-		int DebugLogLines = (((MaxDebugLogLines) < (DebugLog.size())) ? (MaxDebugLogLines) : (DebugLog.size()));
-		for (int Idx = 0; Idx < DebugLogLines; Idx++)
+		std::vector<std::vector<std::string>> ParamStrings;
+		for (int Idx = 0; Idx < LogLines.size(); Idx++)
 		{
-			DebugLog[Idx]->SetPosition(math::MVector2(200, 200 + (Idx * 30)));
-			DebugLog[Idx]->RenderUI();
+			if (Idx < MaxDebugLogLines)
+			{
+				ParamStrings.push_back({ LogLines[Idx].Text });
+			}
+
+			if (LogLines[Idx].bIsFrameLife)
+			{
+				LogLines[Idx].bShouldDie = true;
+			}
 		}
+
+		LogTextComp->SetParamText(ParamStrings);
+
+		LogTextComp->RenderUI();
 	}
 }

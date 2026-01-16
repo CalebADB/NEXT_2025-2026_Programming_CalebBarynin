@@ -56,6 +56,8 @@ namespace ge
 		GUILevelSelectButtonComp*& RestartButtonCompPtr
 	)
 	{
+		DebugLogComp->Initialize();
+
 		MoneyTextComp->Initialize(Wheatley);
 		FuelScalarBarComp->Initialize(Wheatley);
 

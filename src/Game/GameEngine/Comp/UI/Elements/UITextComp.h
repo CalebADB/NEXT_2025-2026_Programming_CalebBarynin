@@ -48,7 +48,7 @@ namespace ge
 		virtual void SetPosition(math::MVector2 Position);
 		void SetBaseText(std::vector<std::vector<std::string>> BaseStrings);
 		void SetParamText(std::vector<std::vector<std::string>> ParamStrings);
-		void SetParamColor(std::vector<std::vector<math::MVector3>> ParamColors);
+		void SetFormattedTextColor(math::MVector3 TextColor);
 
 		virtual void SetIsBackgroundVisible(bool bIsBackgroundVisible);
 

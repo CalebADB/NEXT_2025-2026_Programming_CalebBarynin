@@ -100,6 +100,8 @@ namespace ge
 		int CourseUnlockedCount
 		)
 	{
+		DebugLogComp->Initialize();
+
 		MoneyTextComp->Initialize(Wheatley);
 		FuelScalarBarComp->Initialize(Wheatley);
 

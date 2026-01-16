@@ -1,16 +1,15 @@
 #ifndef _GUIDEBUGLOGTEXTCOMP_h
 #define _GUIDEBUGLOGTEXTCOMP_h
 
-#include <string>
-
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
 
 namespace ge
 {
+
 	class GUIDebugLogTextComp : public GUITextComp
 	{
 	private:
-		float RemainingLifeTime = 0.0f;
+		int MaxDebugLogLines = 0;
 
 	public:
 		GUIDebugLogTextComp(const std::string& Name)
@@ -19,11 +18,7 @@ namespace ge
 		{
 		};
 
-		void Initialize(std::string LogText, float LifeTime);
-
-	public:
-		void UpdateTime(float deltaTime);
-		float GetRemainingLifeTime();
+		void Initialize(math::MVector2 Position, int MaxDebugLogLines);
 	};
 };
 

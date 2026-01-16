@@ -21,6 +21,7 @@ namespace ge
             Physics,
             Render,
             ToScreen,
+            ToScreenFrameLife,
             Always // Used primarily for ERROR calls
         };
         static bool PRINT_DEBUG_INITIALIZE = false;
@@ -40,6 +41,7 @@ namespace ge
        
 
         inline FOutputLog OutputLog;
+        inline FOutputLog OutputLogFrameLife;
 
         template<typename... Args>
         void Output(EOutputType Type, const char* InString, Args... args)
@@ -80,6 +82,10 @@ namespace ge
             if (Type == EOutputType::ToScreen)
             {
                 OutputLog.Log.push_back(Buffer);
+            }
+            if (Type == EOutputType::ToScreenFrameLife)
+            {
+                OutputLogFrameLife.Log.push_back(Buffer);
             }
         }
     }

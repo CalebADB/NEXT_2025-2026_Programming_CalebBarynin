@@ -54,6 +54,8 @@ namespace ge
    
     void GCameraComp::HandleInput(float deltaTime)
     {
+        debug::Output(debug::EOutputType::ToScreenFrameLife, "HandleInput()");
+
         float MouseX = 0.0f;
         float MouseY = 0.0f;
         App::GetMousePos(MouseX, MouseY);

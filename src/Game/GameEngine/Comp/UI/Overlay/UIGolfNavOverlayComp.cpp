@@ -32,12 +32,12 @@ namespace ge
 	}
 	void GUIGolfNavOverlayComp::Initialize(AWheatley* Wheatley)
 	{
-		MoneyTextComp->Initialize(Wheatley);
+		DebugLogComp->Initialize();
 
+		MoneyTextComp->Initialize(Wheatley);
 		FuelScalarBarComp->Initialize(Wheatley);
 
 		BallInfoComp->Initialize(Wheatley);
-
 		LevelInfoComp->Initialize(Wheatley);
 	}
 }

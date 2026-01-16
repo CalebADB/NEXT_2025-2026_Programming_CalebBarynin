@@ -2,32 +2,29 @@
 
 namespace ge
 {
-	void GUIDebugLogTextComp::Initialize(std::string LogText, float LifeTime)
+	void GUIDebugLogTextComp::Initialize(math::MVector2 Position, int MaxDebugLogLines)
 	{
-		this->RemainingLifeTime = LifeTime;
+		this->MaxDebugLogLines = MaxDebugLogLines;
 
 		float Length = 175.0f;
 		float Height = 30.0f;
+
 		GUITextComp::Initialize(
-			math::MVector2(APP_INIT_WINDOW_WIDTH - 20.0f - Length, APP_INIT_WINDOW_HEIGHT - 20.0f - Height), // Position
+			Position, // Position
 			math::MVector2(Length, Height), // Size
 			GLUT_BITMAP_HELVETICA_10, 6, 16, 3, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
-		
-		SetIsBackgroundVisible(true);
-		
-		SetBaseText({ {LogText} });
-		SetParamText({ {""} });
-	}
 
-	void GUIDebugLogTextComp::UpdateTime(float deltaTime)
-	{
-		RemainingLifeTime -= deltaTime;
-	}
+		SetIsBackgroundVisible(false);
 
-	float GUIDebugLogTextComp::GetRemainingLifeTime()
-	{
-		return RemainingLifeTime;
+		std::vector<std::vector<std::string>> BaseStrings = { };
+		for (int Idx = 0; Idx < MaxDebugLogLines; Idx++)
+		{
+			BaseStrings.push_back({ "" });
+		}
+
+		SetBaseText(BaseStrings);
+		SetFormattedTextColor(math::MVector3::GetColorMagenta());
 	}
 }
