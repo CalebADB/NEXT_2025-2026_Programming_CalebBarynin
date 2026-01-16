@@ -33,7 +33,7 @@ namespace ge
             MeshCompIter++;
         }
 
-        debug::Output(debug::EOutputType::Always, "ERROR: PhysicalComp_%s was not in PhysicalComps", MeshComp->GetCharName());
+        debug::Output(debug::EOutputType::Always, "ERROR: MeshComp_%s was not in MeshComps", MeshComp->GetCharName());
     }
 
     void GRenderManagerComp::Update(float deltaTime)
@@ -74,7 +74,7 @@ namespace ge
                 continue;
             }
 
-            std::vector<FRenderDataLine> RenderDataLines = MeshComp->GetRenderDataLines();
+            const std::vector<FRenderDataLine>& RenderDataLines = MeshComp->GetRenderDataLines();
 
             for (int LineIdx = 0; LineIdx < RenderDataLines.size(); LineIdx++)
             {
@@ -89,7 +89,7 @@ namespace ge
 
             }
 
-            std::vector<FRenderDataTri> RenderDataTris = MeshComp->GetRenderDataTris();
+            const std::vector<FRenderDataTri>& RenderDataTris = MeshComp->GetRenderDataTris();
 
             for (int TriIdx = 0; TriIdx < RenderDataTris.size(); TriIdx++)
             {
@@ -99,7 +99,7 @@ namespace ge
                     RenderDataTris[TriIdx].Vertex3.Point.X, RenderDataTris[TriIdx].Vertex3.Point.Y, RenderDataTris[TriIdx].Vertex3.Point.Z, RenderDataTris[TriIdx].Vertex3.W,
                     RenderDataTris[TriIdx].Vertex1.Color.X, RenderDataTris[TriIdx].Vertex1.Color.Y, RenderDataTris[TriIdx].Vertex1.Color.Z,
                     RenderDataTris[TriIdx].Vertex2.Color.X, RenderDataTris[TriIdx].Vertex2.Color.Y, RenderDataTris[TriIdx].Vertex2.Color.Z,
-                    RenderDataTris[TriIdx].Vertex3.Color.X, RenderDataTris[TriIdx].Vertex3.Color.Y, RenderDataTris[TriIdx].Vertex3.Color.Z);
+                    RenderDataTris[TriIdx].Vertex3.Color.X, RenderDataTris[TriIdx].Vertex3.Color.Y, RenderDataTris[TriIdx].Vertex3.Color.Z - 0.2f);
 
             }
         }

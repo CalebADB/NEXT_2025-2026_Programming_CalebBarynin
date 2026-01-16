@@ -6,8 +6,6 @@ namespace ge
 {
     void GSphereMeshComp::Initialize(float Radius, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
     {
-        GMeshComp::SetIsOcclusionPermitted(bIsOcclusionPermitted);
-
         this->Radius = Radius;
 
         this->Color = Color;
@@ -16,7 +14,15 @@ namespace ge
         this->CustomLongitudeSliceCount = CustomLongitudeSliceCount;
         this->CustomLatitudeSliceCount = CustomLatitudeSliceCount;
         BuildRadialGrid();
-        BuildSilhouetteTree();
+        //BuildSilhouetteTree();
+    }
+
+    void GSphereMeshComp::Destroy()
+    {
+        FreeFrameRenderData();
+
+
+        GMeshComp::Destroy();
     }
 
     void GSphereMeshComp::RenderSceneData()
@@ -27,6 +33,15 @@ namespace ge
     void GSphereMeshComp::BuildRenderDataBuffer()
     {
         GMeshComp::BuildRenderDataBuffer();
+
+        for (int StrandIdx = 0; StrandIdx < DisplacementGrid.size(); StrandIdx++)
+        {
+            DisplacementGrid[StrandIdx].clear();
+        }
+        for (int StrandIdx = 0; StrandIdx < DotProductGrid.size(); StrandIdx++)
+        {
+            DotProductGrid[StrandIdx].clear();
+        }
 
         if (!bIsVisible)
         {
@@ -106,8 +121,11 @@ namespace ge
 
     void GSphereMeshComp::BuildGridRenderDataBuffer()
     {
-        DisplacementGrid.clear();
-        DotProductGrid.clear();
+        if (DisplacementGrid.size() != LongitudeSliceCount || DisplacementGrid[0].size() != LatitudeSliceCount) 
+        {
+            DisplacementGrid.resize(LongitudeSliceCount);
+            DotProductGrid.resize(LongitudeSliceCount);
+        }
 
         math::MVector3 SphereCenter = GetGlobalTransformData().Position;
         math::MQuaternion SphereRotation = GetGlobalTransformData().Rotation;
@@ -208,14 +226,8 @@ namespace ge
             //SilhouetteTriangles.push_back(SilhouetteTriangle);
         }
 
-
-        DisplacementGrid.resize(LongitudeSliceCount);
-        DotProductGrid.resize(LongitudeSliceCount);
         for (int StrandIdx = 0; StrandIdx < LongitudeSliceCount; StrandIdx++)
         {
-            DisplacementGrid[StrandIdx].reserve(LatitudeSliceCount);
-            DotProductGrid[StrandIdx].reserve(LatitudeSliceCount);
-
             for (int DegreeIdx = 0; DegreeIdx < LatitudeSliceCount; DegreeIdx++)
             {
                 // Compute the global direction of this lat-lon
@@ -526,5 +538,33 @@ namespace ge
             FRenderDataVertex(math::MVector3(Vertex2ScreenX, Vertex2ScreenY, Vertex2.Z / -1000.0f), 1.0f, Color),
             FRenderDataVertex(math::MVector3(Vertex3ScreenX, Vertex3ScreenY, Vertex3.Z / -1000.0f), 1.0f, Color)
             ));
+    }
+
+    void GSphereMeshComp::FreeFrameRenderData()
+    {
+        for (int StrandIdx = 0; StrandIdx < RadialGrid.size(); StrandIdx++)
+        {
+            RadialGrid[StrandIdx].clear();
+            RadialGrid[StrandIdx].shrink_to_fit();
+        }
+        RadialGrid.clear();
+        RadialGrid.shrink_to_fit();
+
+        for (int StrandIdx = 0; StrandIdx < DisplacementGrid.size(); StrandIdx++)
+        {
+            DisplacementGrid[StrandIdx].clear();
+            DisplacementGrid[StrandIdx].shrink_to_fit();
+        }
+        DisplacementGrid.clear();
+        DisplacementGrid.shrink_to_fit();
+
+        for (int StrandIdx = 0; StrandIdx < DotProductGrid.size(); StrandIdx++)
+        {
+            DotProductGrid[StrandIdx].clear();
+            DotProductGrid[StrandIdx].shrink_to_fit();
+        }
+        DotProductGrid.clear();
+        DotProductGrid.shrink_to_fit();
+
     }
 }

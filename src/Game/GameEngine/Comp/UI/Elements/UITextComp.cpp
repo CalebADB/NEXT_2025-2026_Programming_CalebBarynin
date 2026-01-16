@@ -9,6 +9,7 @@ namespace ge
 		GUIComp::Begin();
 
 		BoxComp = GAMEWORLD->NewComp<GUIBoxComp>("BoxComp");
+		AttachComp(this, BoxComp);
 	}
 	void GUITextComp::Initialize(math::MVector2 Position, math::MVector2 Size, void* Font, int TextBorderSpacing, int TextHeight, int TextSpacing, int BorderThickness, math::MVector3 BorderColor, bool bIsFilled, math::MVector3 FillColor)
 	{
@@ -35,21 +36,39 @@ namespace ge
 
 		GUIComp::RenderUI();
 	}
+
+	void GUITextComp::Destroy()
+	{
+		for (std::vector<std::string>& BaseLineStrings : BaseStrings)
+		{
+			BaseLineStrings.clear();
+			BaseLineStrings.shrink_to_fit();
+		}
+		for (std::vector<std::string>& ParamLineStrings : ParamStrings)
+		{
+			ParamLineStrings.clear();
+			ParamLineStrings.shrink_to_fit();
+		}
+		
+		FormattedStrings.clear();
+		FormattedStrings.shrink_to_fit();
+
+		GUIComp::Destroy();
+	}
+
 	void GUITextComp::SetPosition(math::MVector2 Position)
 	{
 		BoxComp->SetPosition(Position);
 
 		GUIComp::SetPosition(Position);
 	}
-	void GUITextComp::SetBaseText(std::vector<std::vector<std::string>> BaseStrings)
+	void GUITextComp::SetBaseText(const std::vector<std::vector<std::string>>& BaseStrings)
 	{
-		this->BaseStrings.clear();
-		this->BaseStrings = BaseStrings;
+		this->BaseStrings = std::move(BaseStrings);
 	}
-	void GUITextComp::SetParamText(std::vector<std::vector<std::string>> ParamStrings)
+	void GUITextComp::SetParamText(const std::vector<std::vector<std::string>>& ParamStrings)
 	{
-		this->ParamStrings.clear();
-		this->ParamStrings = ParamStrings;
+		this->ParamStrings = std::move(ParamStrings);
 	}
 	void GUITextComp::SetFormattedTextColor(math::MVector3 TextColor)
 	{

@@ -77,7 +77,7 @@ namespace ge
             WideString += static_cast<wchar_t>('\n');
 
             // Use OutputDebugStringW for wide strings
-            OutputDebugStringW(WideString.c_str());
+            //OutputDebugStringW(WideString.c_str());
 
             if (Type == EOutputType::ToScreen)
             {

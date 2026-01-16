@@ -25,6 +25,7 @@ namespace ge
 		}
 
 		SetBaseText(BaseStrings);
+
 		SetFormattedTextColor(math::MVector3::GetColorMagenta());
 	}
 }

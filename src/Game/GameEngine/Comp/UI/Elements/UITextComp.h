@@ -20,7 +20,6 @@ namespace ge
 
 		std::vector<std::vector<std::string>> BaseStrings = {};
 		std::vector<std::vector<std::string>> ParamStrings = {};
-		std::vector<std::vector<math::MVector3>> ParamColors = {};
 		std::vector<std::string> FormattedStrings = {};
 
 		void* Font = GLUT_BITMAP_HELVETICA_18;
@@ -44,10 +43,12 @@ namespace ge
 
 		virtual void RenderUI();
 
+		virtual void Destroy();
+
 	public:
 		virtual void SetPosition(math::MVector2 Position);
-		void SetBaseText(std::vector<std::vector<std::string>> BaseStrings);
-		void SetParamText(std::vector<std::vector<std::string>> ParamStrings);
+		void SetBaseText(const std::vector<std::vector<std::string>>& BaseStrings);
+		void SetParamText(const std::vector<std::vector<std::string>>& ParamStrings);
 		void SetFormattedTextColor(math::MVector3 TextColor);
 
 		virtual void SetIsBackgroundVisible(bool bIsBackgroundVisible);

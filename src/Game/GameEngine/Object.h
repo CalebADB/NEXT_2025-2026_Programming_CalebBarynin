@@ -32,6 +32,8 @@ namespace ge
 		virtual void Begin();
 		virtual void Destroy();
 
+		virtual ~GObject() = default;
+
 	protected:
 		virtual void SetIsEnabled(bool bInIsEnabled);
 

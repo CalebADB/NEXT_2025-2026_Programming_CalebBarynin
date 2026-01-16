@@ -26,7 +26,6 @@ namespace ge
 		std::vector<std::vector<math::MQuaternion>> RadialGrid;
 		std::vector<std::vector<math::MVector3>> DisplacementGrid;
 		std::vector<std::vector<float>> DotProductGrid;
-		std::vector<std::vector<math::MVector3>> SilhouetteTriangles;
 
 		math::MVector2 ScreenMin = math::MVector2::ZeroVector();
 		math::MVector2 ScreenMax = math::MVector2::ZeroVector();
@@ -56,6 +55,7 @@ namespace ge
 		};
 
 		void Initialize(float Radius, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
+		virtual void Destroy();
 
 	protected:
 		virtual void RenderSceneData();
@@ -73,6 +73,8 @@ namespace ge
 		void BuildGridRenderDataBuffer();
 		void BuildSphereLineRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, float DotProduct, bool bIsPole);
 		void BuildSphereTriRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, math::MVector3 Vertex3, float DotProduct);
+
+		void FreeFrameRenderData();
 	};
 };
 

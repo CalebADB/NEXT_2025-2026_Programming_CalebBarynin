@@ -126,8 +126,11 @@ namespace ge
 		bool GetIsOcclusionPermitted() const;
 		void SetIsVisible(bool bIsVisible);
 		void SetIsOcclusionPermitted(bool bIsOcclusionPermitted);
-		std::vector<FRenderDataLine> GetRenderDataLines() const;
-		std::vector<FRenderDataTri> GetRenderDataTris() const;
+		const std::vector<FRenderDataLine>& GetRenderDataLines() const;
+		const std::vector<FRenderDataTri>& GetRenderDataTris() const;
+
+	private:
+		void FreeFrameRenderData();
 	};
 };
 

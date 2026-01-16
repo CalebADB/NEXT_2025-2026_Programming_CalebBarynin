@@ -55,8 +55,17 @@ namespace ge
 		BuildRenderDataBuffer();
 	}
 
+	void GMeshComp::BuildRenderDataBuffer()
+	{
+		RenderDataLines.clear();
+		RenderDataTris.clear();
+	}
+
 	void GMeshComp::Destroy()
 	{
+		FreeFrameRenderData();
+
+
 		GAMEWORLD->RenderManagerComp->RemoveMeshComp(this);
 
 		GSceneComp::Destroy();
@@ -82,25 +91,22 @@ namespace ge
 		this->bIsOcclusionPermitted = bIsOcclusionPermitted;
 	}
 
-	std::vector <FRenderDataLine> GMeshComp::GetRenderDataLines() const
+	const std::vector <FRenderDataLine>& GMeshComp::GetRenderDataLines() const
 	{
 		return RenderDataLines;
 	}
 
-	std::vector <FRenderDataTri> GMeshComp::GetRenderDataTris() const
+	const std::vector <FRenderDataTri>& GMeshComp::GetRenderDataTris() const
 	{
 		return RenderDataTris;
 	}
 
-	void GMeshComp::BuildRenderDataBuffer()
+	void GMeshComp::FreeFrameRenderData()
 	{
-        RenderDataLines.clear();
+		RenderDataLines.clear();
+		RenderDataLines.shrink_to_fit();
+
 		RenderDataTris.clear();
-
-        if (!bIsVisible)
-        {
-            return;
-        }
+		RenderDataTris.shrink_to_fit();
 	}
-
 }
