@@ -41,6 +41,7 @@ namespace ge
 		{
 			debug::Output(debug::EOutputType::Always, "Error: SphericalLocation for GPlanetNavigationComp_%s is invalid", this->GetCharName());
 		}
+		PhysicalComp->SetPlanetSurfaceVelocity(NavigatorTangentialFrameAcceleration);
 
 		NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
 	}
@@ -65,7 +66,7 @@ namespace ge
 		
 		if (math::MVector3::IsZeroVector(NavigatorVelocity))
 		{
-			NavigatorVelocity = math::MVector3(0.001f, 0.001f, 0.001f);
+			NavigatorVelocity = EmbarkerToPlanetGlobal.GetRotatedBy(math::MQuaternion::FromEuler(math::MVector3(0.1f, 0.1f, 0.1f)).GetNormalized()) * 0.1f;
 		}
 
 		float DotProduct = math::MVector3::CalcDotProduct(NavigatorVelocity, EmbarkerToPlanetGlobal);
@@ -169,8 +170,18 @@ namespace ge
 		{
 			return;
 		}
+		if (math::MVector3::IsZeroVector(Impulse))
+		{
+			return;
+		}
 
 		math::MVector3 NavigatorUp = (EmbarkedPlanet->GetGlobalTransformData().Position - GetGlobalTransformData().Position);
+
+		if ((NavigatorUp + Impulse).GetMagnitude() > NavigatorUp.GetMagnitude())
+		{
+			debug::Output(debug::EOutputType::Physics, "%s 1 Still on the planet Disembark Canceled", this->GetActorRoot()->GetCharName());
+		}
+
 		math::MVector3 Impulse2 = Impulse;
 
 		math::MVector3 TangentDirection = math::MVector3::ZeroVector();

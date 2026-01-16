@@ -54,36 +54,50 @@ namespace ge
 	{
 		if (!PhysicalComp1 || !PhysicalComp2)
 		{
-			return math::MVector3::ZeroVector(); // Early exit on invalid input
+			return math::MVector3::ZeroVector(); 
 		}
 		// Calculate the collision normal
-		math::MVector3 collisionNormal = (PhysicalComp1->GetActorRoot()->GetGlobalTransformData().Position - PhysicalComp2->GetActorRoot()->GetGlobalTransformData().Position).GetNormalized();
-		if (!math::MVector3::IsValid(collisionNormal))
+		math::MVector3 CollisionNormal = (PhysicalComp1->GetActorRoot()->GetGlobalTransformData().Position - PhysicalComp2->GetActorRoot()->GetGlobalTransformData().Position).GetNormalized();
+		if (!math::MVector3::IsValid(CollisionNormal))
 		{
 			debug::Output(debug::EOutputType::Always, "Collision between PhysicalComp1_%s and PhysicalComp2_%s, created an invalid collision normal", PhysicalComp1->GetCharName(), PhysicalComp2->GetCharName());
-			collisionNormal = math::MVector3::ZeroVector();
+			CollisionNormal = math::MVector3::ZeroVector();
 		}
 
 		// Calculate relative velocity
-		math::MVector3 relativeVelocity = PhysicalComp1->Velocity - PhysicalComp2->Velocity;
+		math::MVector3 Velocity1 = math::MVector3::ZeroVector();
+		math::MVector3 Velocity2 = math::MVector3::ZeroVector();
+
+		switch (PhysicalComp1->GetPhysicsType())
+		{
+		case EPhysicsType::Space: Velocity1 = PhysicalComp1->Velocity; break;
+		case EPhysicsType::PlanetSurface: Velocity1 = PhysicalComp1->PlanetSurfaceVelocity; break;
+		}
+		switch (PhysicalComp2->GetPhysicsType())
+		{
+		case EPhysicsType::Space: Velocity2 = PhysicalComp2->Velocity; break;
+		case EPhysicsType::PlanetSurface: Velocity2 = PhysicalComp2->PlanetSurfaceVelocity; break;
+		}
+
+		math::MVector3 RelativeVelocity = Velocity1 - Velocity2;
 
 		// Calculate the velocity component along the normal
-		float velocityAlongNormal = math::MVector3::CalcDotProduct(relativeVelocity, collisionNormal);
+		float VelocityAlongNormal = math::MVector3::CalcDotProduct(RelativeVelocity, CollisionNormal);
 
-		if (velocityAlongNormal > 0)
+		if (VelocityAlongNormal > 0)
 			return math::MVector3::ZeroVector(); // Bodies are moving away from each other
 
 		// Calculate reduced mass
-		float reducedMass = (PhysicalComp1->Mass * PhysicalComp2->Mass) / (PhysicalComp1->Mass + PhysicalComp2->Mass);
+		float ReducedMass = (PhysicalComp1->Mass * PhysicalComp2->Mass) / (PhysicalComp1->Mass + PhysicalComp2->Mass);
 
 		// Coefficient of restitution
-		float elasticity = 1.0; // Perfectly elastic collision
+		float Elasticity = 1.0; // Perfectly elastic collision
 
 		// Calculate impulse scalar
-		float impulseMagnitude = (1 + elasticity) * velocityAlongNormal / (1 / PhysicalComp1->Mass + 1 / PhysicalComp2->Mass);
+		float ImpulseMagnitude = (1 + Elasticity) * VelocityAlongNormal / (1 / PhysicalComp1->Mass + 1 / PhysicalComp2->Mass);
 
 		// Return impulse vector
-		return collisionNormal * impulseMagnitude;
+		return CollisionNormal * ImpulseMagnitude;
 	}
 
 	void GPhysicalComp::Update(float deltaTime)
@@ -124,6 +138,7 @@ namespace ge
 		{
 		case EPhysicsType::Space:
 		{
+			PlanetSurfaceVelocity = math::MVector3::ZeroVector();
 			break;
 		}
 		case EPhysicsType::PlanetSurface:
@@ -134,6 +149,15 @@ namespace ge
 			break;
 		}
 		} 
+	}
+
+	void GPhysicalComp::SetPlanetSurfaceVelocity(math::MVector3 PlanetSurfaceVelocity)
+	{
+		if (PhysicsType == EPhysicsType::Space)
+		{
+			debug::Output(debug::EOutputType::Always, "Error: Actor_%s is setting PlanetSurfaceVelocity during EPhysicsType::Space", GetActorRoot()->GetCharName());
+		}
+		this->PlanetSurfaceVelocity = PlanetSurfaceVelocity;
 	}
 
 	void GPhysicalComp::AddShape(GShapeComp* Shape)
