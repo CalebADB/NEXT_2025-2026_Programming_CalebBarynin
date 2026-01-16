@@ -9,6 +9,7 @@
 
 #include "GameEngine/Actor/Planet/SpherePlanet/OrbitingSpherePlanet.h"
 #include "GameEngine/Actor/Prop/TimeContainerProp.h"
+#include "GameEngine/Actor/Prop/DebugProp.h"
 
 namespace ge
 {
@@ -63,7 +64,7 @@ namespace ge
             GameData,
             GolfRuleData,
             GolfHole,
-            1.0f, math::MVector3(0, 0.3f, 0), math::MVector3::GetColorDarkGold()
+            0.1f, math::MVector3(0, 0.0f, 0), math::MVector3::GetColorDarkGold()
         );
         Player = Wheatley;
 
@@ -119,6 +120,7 @@ namespace ge
 		ATimeContainerProp* Prop2 = GAMEWORLD->SpawnActor<ATimeContainerProp>(std::string("TimeContainerProp2"), GAMEWORLD, math::MVector3(61.0, -3.0, 0.0), math::MQuaternion::Identity());
         Prop2->Initialize(2.222f, math::MVector3(3, 2, 9), 2, math::MVector3(1, 1, 0));
 
+        
 		ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet1"), GAMEWORLD, math::MVector3(0, 0, 10.0f), math::MQuaternion::Identity());
 		SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 4, 10, 24, math::MVector3(0, 0, 1));
 
@@ -249,14 +251,17 @@ namespace ge
         GolfRuleData.GoalTime = 30.0f;
         
 
-        ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0, 20.0f), math::MQuaternion::Identity());
-        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 0.2, 50, math::MVector3(0, 0, 1));
+        ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 20.0f), math::MQuaternion::Identity());
+        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 0.2, 1, math::MVector3(0, 0, 1));
 
-        ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0, 90.0f), math::MQuaternion::Identity());
+        ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0f, 90.0f), math::MQuaternion::Identity());
         SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 0.2, 50, math::MVector3(0, 0, 1));
 
+        ADebugProp* DebugProp = GAMEWORLD->SpawnActor<ADebugProp>(std::string("DebugProp"), GAMEWORLD, math::MVector3(3.0f, 0.0f, 10.0f), math::MQuaternion::Identity());
+        DebugProp->Initialize();
 
-        AGolfBall* GolfBall = GAMEWORLD->SpawnActor<AGolfBall>(std::string("GolfBall"), GAMEWORLD, math::MVector3(-10, 0, 20.0f), math::MQuaternion::Identity());
+
+        AGolfBall* GolfBall = GAMEWORLD->SpawnActor<AGolfBall>(std::string("GolfBall"), GAMEWORLD, math::MVector3(-10.0f, 0, 2000.0f), math::MQuaternion::Identity());
         GolfBall->Initialize(math::MVector3::ZeroVector());
 
         AGolfHole* GolfHole = GAMEWORLD->SpawnActor<AGolfHole>(std::string("GolfHole"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());

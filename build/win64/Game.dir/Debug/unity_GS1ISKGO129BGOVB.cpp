@@ -1,4 +1,7 @@
 
+#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Physics\OrbitComp.cpp"
+
+
 #include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Physics\PhysicalComp.cpp"
 
 
@@ -24,7 +27,4 @@
 
 
 #include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Scene\Shape\ShapeComp.cpp"
-
-
-#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Cursor\UICursorComp.cpp"
 

@@ -23,8 +23,8 @@ namespace ge
 
         EGameInputType GameInputType = EGameInputType::Cursor;
 
-        float ControllerStickDeadZone = 0.3;
-        float ControllerTriggerDeadZone = 0.01;
+        float ControllerStickDeadZone = 0.4f;
+        float ControllerTriggerDeadZone = 0.02f;
 
         float SurfaceForce = 600;
         float SpaceForce = 0;

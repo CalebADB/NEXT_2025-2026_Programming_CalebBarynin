@@ -23,11 +23,11 @@ namespace ge
 		virtual void Destroy();
 
 	protected:
-		virtual void UpdateGlobalTransform();
 		virtual void Update(float deltaTime);
 		virtual void Render();
 
 	public:
+		virtual void UpdateGlobalTransform();
 		bool AttachActor(AActor* Actor);
 		void DestroyAttachedActors();
 		bool DettachActor(AActor* Actor);

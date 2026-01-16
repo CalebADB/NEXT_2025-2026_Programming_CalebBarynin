@@ -199,6 +199,10 @@ namespace ge
 
 	bool GPhysicalComp::CheckOngoingCollision(GPhysicalComp* InstigatingPhysicalComp)
 	{
+		if (OngoingCollidingPhysicalComps.size() > 0)
+		{
+			debug::Output(debug::EOutputType::Physics, "OngoingCollidingPhysicalComps");
+		}
 		return std::find(OngoingCollidingPhysicalComps.begin(), OngoingCollidingPhysicalComps.end(), InstigatingPhysicalComp) != OngoingCollidingPhysicalComps.end();
 	}
 

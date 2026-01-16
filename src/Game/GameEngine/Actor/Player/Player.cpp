@@ -42,6 +42,23 @@ namespace ge
     {
         AActor::Update(deltaTime);
 
+        math::MTransformData GTransformData = GetGlobalTransformData();
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s GPosition: (%.2f, %.2f, %.2f)", this->GetCharName(), GTransformData.Position.X, GTransformData.Position.Y, GTransformData.Position.Z);
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s GRotation: (%.2f, %.2f, %.2f)", this->GetCharName(), math::MQuaternion::ToEuler(GTransformData.Rotation).X, math::MQuaternion::ToEuler(GTransformData.Rotation).Y, math::MQuaternion::ToEuler(GTransformData.Rotation).Z);
+
+        math::MTransformData LTransformData = GetLocalTransformData();
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s LPosition: (%.2f, %.2f, %.2f)", this->GetCharName(), LTransformData.Position.X, LTransformData.Position.Y, LTransformData.Position.Z);
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s LRotation: (%.2f, %.2f, %.2f)", this->GetCharName(), math::MQuaternion::ToEuler(LTransformData.Rotation).X, math::MQuaternion::ToEuler(LTransformData.Rotation).Y, math::MQuaternion::ToEuler(LTransformData.Rotation).Z);
+
+
+
+        math::MTransformData CTransformData = GetActiveCamera()->GetGlobalTransformData();
+        math::MVector3 CtoPRotation1 = math::MQuaternion::ToEuler(CTransformData.Rotation) - math::MQuaternion::ToEuler(GTransformData.Rotation);
+        math::MVector3 CtoPRotation2 = math::MQuaternion::ToEuler(GTransformData.Rotation * CTransformData.Rotation);
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s CtoPRotation1: (%.2f, %.2f, %.2f)", this->GetCharName(), CtoPRotation1.X, CtoPRotation1.Y, CtoPRotation1.Z);
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s CtoPRotation2: (%.2f, %.2f, %.2f)", this->GetCharName(), CtoPRotation2.X, CtoPRotation2.Y, CtoPRotation2.Z);
+
+
         debug::Output(debug::EOutputType::Update, "Updating APlayer_%s ", GetCharName());
     }
     void APlayer::Render()
@@ -70,7 +87,6 @@ namespace ge
 
     GCameraComp* APlayer::GetActiveCamera()
     {
-        debug::Output(debug::EOutputType::Always, "Handle camera local coords");
         return CameraComp;
     }
 

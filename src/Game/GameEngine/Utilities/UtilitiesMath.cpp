@@ -47,8 +47,18 @@ namespace ge
         }
         MVector3 MVector3::GetRotatedBy(const MQuaternion& Quarternion2) const
         {
+            if (IsZeroVector(*this))
+            {
+                debug::Output(debug::EOutputType::Always, "Warning: should not be rotating. Waste of time");
+                return ZeroVector();
+            }
+
             MQuaternion Quarternion1(0, X, Y, Z);
             MQuaternion ResultQuaternion = Quarternion2 * Quarternion1 * Quarternion2.GetConjugate();
+            if (!MVector3::IsValid(MQuaternion::ToEuler(ResultQuaternion)))
+            {
+                debug::Output(debug::EOutputType::Always, "Error: ResultQuaternion is invalid");
+            }
             return MVector3(ResultQuaternion.X, ResultQuaternion.Y, ResultQuaternion.Z) * GetMagnitude();
         }
         MVector3 MVector3::GetCrossProduct(const MVector3& Vector2) const
@@ -168,7 +178,7 @@ namespace ge
                 ||
                 Axis.GetMagnitude() < 0.99f)
             {
-                debug::Output(debug::EOutputType::Render, "FromAxisAngle not normalized: (%.2f, %.2f, %.2f)", Axis.X, Axis.Y, Axis.Z);
+                debug::Output(debug::EOutputType::Always, "FromAxisAngle not normalized: (%.2f, %.2f, %.2f)", Axis.X, Axis.Y, Axis.Z);
 
             }
             float HalfAngle = Angle / 2;
@@ -358,15 +368,133 @@ namespace ge
             return MQuaternion(0, 0, 0, 0); // Return zero quaternion if norm is zero
         }
 
-
-        MTransformData MTransformData::TransformedBy(MTransformData TransformData)
+        MTransformData MTransformData::GetRelativeTransform(const MTransformData& ParentGlobal, const MTransformData& ChildGlobal)
         {
+            // 1. Handle Scale (Child Scale relative to Parent Scale)
+            // Avoid division by zero
+            MVector3 RelativeScale = MVector3(
+                (ParentGlobal.Scale.X != 0.0f) ? ChildGlobal.Scale.X / ParentGlobal.Scale.X : 1.0f,
+                (ParentGlobal.Scale.Y != 0.0f) ? ChildGlobal.Scale.Y / ParentGlobal.Scale.Y : 1.0f,
+                (ParentGlobal.Scale.Z != 0.0f) ? ChildGlobal.Scale.Z / ParentGlobal.Scale.Z : 1.0f
+            );
+
+            // 2. Handle Rotation (Un-rotate Child Rotation by Parent Rotation)
+            // LocalRot = ParentInverse * Child
+            MQuaternion InverseParentRot = ParentGlobal.Rotation.GetInverse();
+            MQuaternion RelativeRotation = InverseParentRot * ChildGlobal.Rotation;
+
+            // 3. Handle Position (The Vector from Parent to Child, un-rotated into Local Space)
+            MVector3 DistanceVector = ChildGlobal.Position - ParentGlobal.Position;
+
+            // Rotate the distance vector INTO the parent's local space
+            MVector3 UnrotatedDist = DistanceVector.GetRotatedBy(InverseParentRot);
+
+            // Apply Inverse Scale to position
+            MVector3 RelativePosition = MVector3(
+                (ParentGlobal.Scale.X != 0.0f) ? UnrotatedDist.X / ParentGlobal.Scale.X : UnrotatedDist.X,
+                (ParentGlobal.Scale.Y != 0.0f) ? UnrotatedDist.Y / ParentGlobal.Scale.Y : UnrotatedDist.Y,
+                (ParentGlobal.Scale.Z != 0.0f) ? UnrotatedDist.Z / ParentGlobal.Scale.Z : UnrotatedDist.Z
+            );
+
+            return MTransformData(RelativePosition, RelativeRotation, RelativeScale);
+        }
+
+        //// FIX THIS FUNCTION:
+        //MTransformData MTransformData::TransformedBy(const MTransformData& LocalTransformData) const
+        //{
+        //    // 1. Scale the local position by the Parent's (this) Scale
+        //    MVector3 ScaledLocalPos = MVector3(
+        //        LocalTransformData.Position.X * Scale.X,
+        //        LocalTransformData.Position.Y * Scale.Y,
+        //        LocalTransformData.Position.Z * Scale.Z
+        //    );
+
+        //    // 2. Rotate the result by the Parent's (this) Rotation
+        //    MVector3 RotatedLocalPos = ScaledLocalPos.GetRotatedBy(Rotation);
+
+        //    // 3. Add to Parent's (this) Position
+        //    MVector3 FinalPosition = Position + RotatedLocalPos;
+
+        //    // 4. Combine Rotations
+        //    MQuaternion FinalRotation = Rotation * LocalTransformData.Rotation;
+
+        //    // 5. Combine Scales
+        //    MVector3 FinalScale = MVector3(
+        //        Scale.X * LocalTransformData.Scale.X,
+        //        Scale.Y * LocalTransformData.Scale.Y,
+        //        Scale.Z * LocalTransformData.Scale.Z
+        //    );
+
+        //    return MTransformData(
+        //        FinalPosition,
+        //        FinalRotation,
+        //        FinalScale
+        //    );
+        //}
+
+        MTransformData MTransformData::TransformedBy(const MTransformData& TransformData) const
+        {
+            if (true)
+            {
+                // 1. Scale the local positiony the Parent's (this) Scale
+                MVector3 ScaledLocalPos = MVector3(
+                    TransformData.Position.X * Scale.X,
+                    TransformData.Position.Y * Scale.Y,
+                    TransformData.Position.Z * Scale.Z
+                );
+
+                if (!MVector3::IsValid(ScaledLocalPos))
+                {
+                    debug::Output(debug::EOutputType::Always, "Error: ScaledLocalPos is invalid");
+                }
+
+                MVector3 RotatedLocalPos = ScaledLocalPos;
+                if (!MVector3::IsZeroVector(TransformData.Position))
+                {
+                    RotatedLocalPos = ScaledLocalPos.GetRotatedBy(Rotation);
+                }
+                if (!MVector3::IsValid(RotatedLocalPos))
+                {
+                    debug::Output(debug::EOutputType::Always, "Error: RotatedLocalPos is invalid");
+                }
+
+                MVector3 FinalPosition = Position + RotatedLocalPos;
+                if (!MVector3::IsValid(FinalPosition))
+                {
+                    debug::Output(debug::EOutputType::Always, "Error: FinalPosition is invalid");
+                }
+
+                MQuaternion FinalRotation = Rotation * TransformData.Rotation;
+                if (!MVector3::IsValid(MQuaternion::ToEuler(FinalRotation)))
+                {
+                    debug::Output(debug::EOutputType::Always, "Error: FinalPosition is invalid");
+                }
+
+                MVector3 FinalScale = MVector3(
+                    Scale.X * TransformData.Scale.X,
+                    Scale.Y * TransformData.Scale.Y,
+                    Scale.Z * TransformData.Scale.Z
+                );
+                if (!MVector3::IsValid(FinalScale))
+                {
+                    debug::Output(debug::EOutputType::Always, "Error: FinalScale is invalid");
+                }
+
+                return MTransformData(
+                    FinalPosition,
+                    FinalRotation,
+                    FinalScale
+                );
+
+            }
+
             return MTransformData(
                 Position + TransformData.Position,
                 Rotation * TransformData.Rotation,
                 MVector3(Scale.X * TransformData.Scale.X, Scale.Y * TransformData.Scale.Y, Scale.Z * TransformData.Scale.Z)
             );
         }
+
         void MTransformData::Translate(MVector3 Displacement)
         {
             Position = Position + Displacement;

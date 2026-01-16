@@ -21,7 +21,9 @@ namespace ge
             Physics,
             Render,
             ToScreen,
-            ToScreenFrameLife,
+            ToScreenFrameLife_A,
+            ToScreenFrameLife_B,
+            ToScreenFrameLife_C,
             Always // Used primarily for ERROR calls
         };
         static bool PRINT_DEBUG_INITIALIZE = false;
@@ -68,24 +70,33 @@ namespace ge
             char Buffer[100];
             snprintf(Buffer, sizeof(Buffer), InString, args...);
 
-            // Convert to std::wstring
-            std::wstring WideString;
-            for (size_t i = 0; i < std::strlen(Buffer); ++i) {
-                WideString += static_cast<wchar_t>(Buffer[i]);
-            }
-
-            WideString += static_cast<wchar_t>('\n');
-
-            // Use OutputDebugStringW for wide strings
-            //OutputDebugStringW(WideString.c_str());
-
             if (Type == EOutputType::ToScreen)
             {
                 OutputLog.Log.push_back(Buffer);
             }
-            if (Type == EOutputType::ToScreenFrameLife)
+            else if (Type == EOutputType::ToScreenFrameLife_A)
+            {
+
+            }
+            else if (Type == EOutputType::ToScreenFrameLife_B)
             {
                 OutputLogFrameLife.Log.push_back(Buffer);
+            }
+            else if (Type == EOutputType::ToScreenFrameLife_C)
+            {
+                
+            }
+            else
+            {
+                // Convert to std::wstring
+                std::wstring WideString;
+                for (size_t i = 0; i < std::strlen(Buffer); ++i) {
+                    WideString += static_cast<wchar_t>(Buffer[i]);
+                }
+
+                WideString += static_cast<wchar_t>('\n');
+
+                OutputDebugStringW(WideString.c_str());
             }
         }
     }

@@ -24,10 +24,20 @@ namespace ge
 
     math::MTransformData GSceneComp::GetLocalTransformData() const
     {
+        if (!math::MVector3::IsValid(LocalTransformData.Position))
+        {
+            debug::Output(debug::EOutputType::Always, "Error: LocalTransformData is NaN");
+        }
+
         return LocalTransformData;
     }
     math::MTransformData GSceneComp::GetGlobalTransformData() const
     {
+        if (!math::MVector3::IsValid(LocalTransformData.Position))
+        {
+            debug::Output(debug::EOutputType::Always, "Error: GlobalTransformData is NaN");
+        }
+
         return GlobalTransformData;
     }
 

@@ -70,6 +70,7 @@ namespace ge
             static MVector3 GetColorWhite() { return MVector3::GetColorRGB(255, 255, 240); }
             static MVector3 GetColorRed() { return MVector3::GetColorRGB(245, 5, 25); }
             static MVector3 GetColorGreen() { return MVector3::GetColorRGB(20, 255, 60); }
+            static MVector3 GetColorDarkGreen() { return MVector3::GetColorRGB(12, 111, 16); }
             static MVector3 GetColorGold() { return MVector3::GetColorRGB(212, 175, 55); }
             static MVector3 GetColorDarkGold() { return MVector3::GetColorRGB(153, 101, 21); }
             static MVector3 GetColorBackground() { return MVector3(0.12f, 0.06f, 0.2f); }
@@ -84,6 +85,17 @@ namespace ge
             static float CalcDotProduct(const MVector3& Vector1, const MVector3& Vector2)
             {
                 return Vector1.X * Vector2.X + Vector1.Y * Vector2.Y + Vector1.Z * Vector2.Z;
+            }
+            static bool IsZeroVector(const MVector3& Vector)
+            {
+                if (Vector.X != 0.0f ||
+                    Vector.Y != 0.0f ||
+                    Vector.Z != 0.0f)
+                {
+                    return false;
+                }
+
+                return true;
             }
             static bool IsOnSameSideAsNormal(const MVector3& Vector, const MVector3& PlaneNormal)
             {
@@ -199,9 +211,11 @@ namespace ge
             {
             };
 
-            static MTransformData Identity() { return MTransformData(MVector3(0.0, 0.0, 0.0), MQuaternion::Identity(), MVector3(1.0, 1.0, 1.0)); }
-
-            MTransformData TransformedBy(MTransformData TransformData);
+            static MTransformData Identity() { return MTransformData(MVector3::ZeroVector(), MQuaternion::Identity(), MVector3(1.0, 1.0, 1.0)); }
+            
+            static MTransformData GetRelativeTransform(const MTransformData& ParentGlobal, const MTransformData& ChildGlobal);
+            
+            MTransformData TransformedBy(const MTransformData& TransformData) const;
             void Translate(MVector3 Displacement);
             void Rotate(MQuaternion Displacement);
             void Stretch(MVector3 Displacement);

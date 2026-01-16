@@ -81,10 +81,21 @@ namespace ge
 
         math::MTransformData OwnerTransformData = GetGlobalTransformData();
 
-        math::MTransformData NewLocalTransformData = Actor->GetGlobalTransformData();
-        NewLocalTransformData.Translate(OwnerTransformData.Position);
+        math::MTransformData ChildTransformData = Actor->GetGlobalTransformData();
 
-        Actor->SetLocalTransformData(NewLocalTransformData);
+        if (false)
+        {
+            math::MTransformData NewLocalTransformData = math::MTransformData::GetRelativeTransform(OwnerTransformData, ChildTransformData);
+
+            Actor->SetLocalTransformData(NewLocalTransformData);
+        }
+        else
+        {
+            ChildTransformData.Translate(OwnerTransformData.Position);
+
+            Actor->SetLocalTransformData(ChildTransformData);
+
+        }
 
         // Briefly disconnect from world
         GAMEWORLD->RemoveActorFromWorld(Actor);

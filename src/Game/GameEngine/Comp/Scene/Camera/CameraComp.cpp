@@ -54,8 +54,6 @@ namespace ge
    
     void GCameraComp::HandleInput(float deltaTime)
     {
-        debug::Output(debug::EOutputType::ToScreenFrameLife, "HandleInput()");
-
         float MouseX = 0.0f;
         float MouseY = 0.0f;
         App::GetMousePos(MouseX, MouseY);
@@ -78,6 +76,11 @@ namespace ge
             break;
         }
         }
+
+        math::MTransformData TransformData = this->GetGlobalTransformData();
+
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s GPosition: (%.2f, %.2f, %.2f)", this->GetCharName(), TransformData.Position.X, TransformData.Position.Y, TransformData.Position.Z);
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s GRotation: (%.2f, %.2f, %.2f)", this->GetCharName(), math::MQuaternion::ToEuler(TransformData.Rotation).X, math::MQuaternion::ToEuler(TransformData.Rotation).Y, math::MQuaternion::ToEuler(TransformData.Rotation).Z);
 
         UpdateCameraOrientation();
     }
@@ -112,7 +115,7 @@ namespace ge
         {
         case EGameCameraType::FirstPerson:
         {
-            TransformData.Position = (math::MVector3::BackwardVector() * FirstPersonCameraDistanceMax).GetRotatedBy(CameraOrientation);
+            TransformData.Position = math::MVector3::ZeroVector();// (math::MVector3::BackwardVector() * FirstPersonCameraDistanceMax).GetRotatedBy(CameraOrientation);
             break;
         }
         case EGameCameraType::ThirdPerson:
@@ -125,5 +128,9 @@ namespace ge
         TransformData.Rotation = CameraOrientation;
 
         SetLocalTransformData(TransformData);
+
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s LPosition: (%.2f, %.2f, %.2f)", this->GetCharName(), TransformData.Position.X, TransformData.Position.Y, TransformData.Position.Z);
+        debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s LRotation: (%.2f, %.2f, %.2f)", this->GetCharName(), math::MQuaternion::ToEuler(TransformData.Rotation).X, math::MQuaternion::ToEuler(TransformData.Rotation).Y, math::MQuaternion::ToEuler(TransformData.Rotation).Z);
+
     }
 };

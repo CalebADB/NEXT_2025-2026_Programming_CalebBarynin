@@ -93,8 +93,12 @@ namespace ge
 			PhysicalComp->StopMovement();
 			return;
 		}
+		if (App::GetController().CheckButton(App::BTN_RSTICK)) // F Key
+		{
+			PhysicalComp->StopMovement();
+			return;
+		}
 
-		debug::Output(debug::EOutputType::Always, "Handle UpdateFrameAcceleration camera accessing");
 		math::MQuaternion ForwardRotation = CameraComp->GetGlobalTransformData().Rotation;
 
 
@@ -214,7 +218,7 @@ namespace ge
 	{
 		if (App::GetController().GetLeftThumbStickX() > ControllerStickDeadZone) // A Key
 		{
-			FrameAcceleration = FrameAcceleration - math::MVector3(-App::GetController().GetLeftThumbStickX(), 0, 0).GetRotatedBy(ForwardRotation);
+			FrameAcceleration = FrameAcceleration - math::MVector3(App::GetController().GetLeftThumbStickX(), 0, 0).GetRotatedBy(ForwardRotation);
 		}
 		if (App::GetController().GetLeftThumbStickY() > ControllerStickDeadZone) // W Key
 		{
@@ -222,7 +226,7 @@ namespace ge
 		}
 		if (App::GetController().GetLeftThumbStickX() < -ControllerStickDeadZone) // D Key
 		{
-			FrameAcceleration = FrameAcceleration - math::MVector3(-App::GetController().GetLeftThumbStickX(), 0, 0).GetRotatedBy(ForwardRotation);
+			FrameAcceleration = FrameAcceleration - math::MVector3(App::GetController().GetLeftThumbStickX(), 0, 0).GetRotatedBy(ForwardRotation);
 		}
 		if (App::GetController().GetLeftThumbStickY() < -ControllerStickDeadZone) // S Key
 		{

@@ -26,7 +26,7 @@ namespace ge
 		GUIDebugLogTextComp* LogTextComp = nullptr;
 
 		std::vector<GUIDebugLogLine> LogLines;
-		int MaxDebugLogLines = 10;
+		int MaxDebugLogLines = 20;
 
 	public:
 		GUIDebugLogComp(const std::string& Name)

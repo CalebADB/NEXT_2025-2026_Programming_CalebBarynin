@@ -35,7 +35,7 @@ namespace ge
 		const float FuelTankUpgradePriceBase = 100.0f;
 		const float FuelTankUpgradeImprovementRate = 0.4f;
 
-		const float FuelTankCPUEfficiencyBase = 1.0f;
+		const float FuelTankCPUEfficiencyBase = 10.0f;
 		const int FuelTankCPUUpgradeMaxVersion = 10;
 		const float FuelTankCPUUpgradePriceRate = 1.1f;
 		const float FuelTankCPUUpgradePriceBase = 80.0f;

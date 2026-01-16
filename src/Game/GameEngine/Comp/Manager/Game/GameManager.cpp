@@ -293,7 +293,7 @@ namespace ge
 
 		GameLevel->Initialize(GameData);
 
-		UIManagerComp->LoadOverlay(GameLevel->UIInteractiveOverlayComp, GameLevel->UIPassiveOverlayComp);
+		UIManagerComp->LoadOverlay(GameLevel->UIInteractiveOverlayComp, GameLevel->UIPassiveOverlayComp, (GameLevel->GetIsGolfLevel() ? EUIInteractiveState::Passive : EUIInteractiveState::Interactive));
 
 		if (GameLevel->GetIsGolfLevel())
 		{
