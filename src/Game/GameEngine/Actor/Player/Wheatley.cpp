@@ -12,6 +12,8 @@ namespace ge
 
 		SetJetpackThrust(GameData->Wheatley.JetpackThrust);
 		SetSpaceBootsImpulse(GameData->Wheatley.JumpImpulse);
+		SetSpaceBootsSpeed(GameData->Wheatley.SurfaceThrust);
+
 		PlayerArmComp->SetMaxThrowMagnitude(GameData->Wheatley.MaxThrowImpulse);
 		PlayerArmComp->SetWindUpRate(GameData->Wheatley.WindUpRate);
 	}
@@ -43,11 +45,15 @@ namespace ge
 
 	void AWheatley::SetJetpackThrust(float JetpackThrust)
 	{
-		APlayer::ControllerComp->SetSpaceForce(GameData->Wheatley.JetpackThrust);
+		APlayer::ControllerComp->SetSpaceForce(JetpackThrust);
 	}
 	void AWheatley::SetSpaceBootsImpulse(float JetpackThrust)
 	{
-		APlayer::ControllerComp->SetJumpImpulseFactor(GameData->Wheatley.JumpImpulse);
+		APlayer::ControllerComp->SetJumpImpulseFactor(JetpackThrust);
+	}
+	void AWheatley::SetSpaceBootsSpeed(float SurfaceThrust)
+	{
+		APlayer::ControllerComp->SetSurfaceForce(SurfaceThrust);
 	}
 	void AWheatley::UpgradeFuelTank(float Price, int NewVersion, float NewMaxFuelLevel)
 	{

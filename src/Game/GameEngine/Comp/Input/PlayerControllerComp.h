@@ -26,7 +26,7 @@ namespace ge
         float ControllerStickDeadZone = 0.4f;
         float ControllerTriggerDeadZone = 0.02f;
 
-        float SurfaceForce = 600;
+        float SurfaceForce = 0;
         float SpaceForce = 0;
         bool bIsSpaceForceApplied = true;
 
@@ -57,7 +57,7 @@ namespace ge
         bool IsJumpQueued() const { return bIsJumpQueued; }
         void SetLocalUp(math::MVector3 LocalUp);
         void ApplyInputAcceleration();
-        math::MVector3 GetJumpImpulse();
+        math::MVector3 GetJumpImpulseAcceleration();
 
     public:
         //Game Functions
@@ -65,6 +65,7 @@ namespace ge
         void SetIsSpaceForceApplied(bool bIsSpaceForceApplied);
         void SetSpaceForce(float SpaceForce);
         void SetJumpImpulseFactor(float JumpImpulseFactor);
+        void SetSurfaceForce(float SurfaceForce);
 
     private:
         void UpdateFrameAcceleration();

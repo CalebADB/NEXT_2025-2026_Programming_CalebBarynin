@@ -70,6 +70,7 @@ namespace ge
 		void SetFuelTankVersion(int FuelTankVersion);
 		void SetJetpackThrust(float JetpackThrust);
 		void SetSpaceBootsImpulse(float JetpackThrust);
+		void SetSpaceBootsSpeed(float SurfaceThrust);
 
 		void UpgradeFuelTank(float Price, int NewVersion, float NewMaxFuelLevel);
 		void UpgradeFuelTankCPU(float Price, int NewVersion, float NewWindUpRate);

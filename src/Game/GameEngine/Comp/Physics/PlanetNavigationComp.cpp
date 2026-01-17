@@ -25,25 +25,6 @@ namespace ge
 
 		ApplyTangentialAcceleration(deltaTime);
 
-		if (NavigatorTangentialSpeed < 0.1f)
-		{
-			return;
-		}
-		math::MVector3 EulerDirection = math::MQuaternion::ToEuler(Direction).GetNormalized();
-		if (!math::MVector3::IsValid(EulerDirection))
-		{
-			debug::Output(debug::EOutputType::Always, "Error: EulerDirection for GPlanetNavigationComp_%s is invalid", this->GetCharName());
-			EulerDirection = math::MVector3::ZeroVector();
-		}
-
-		SphericalLocation = math::MQuaternion::FromEuler(EulerDirection * (deltaTime * NavigatorTangentialSpeed/ 360) * math::M_PI) * SphericalLocation;
-		if (!math::MVector3::IsValid(math::MQuaternion::ToEuler(SphericalLocation)))
-		{
-			debug::Output(debug::EOutputType::Always, "Error: SphericalLocation for GPlanetNavigationComp_%s is invalid", this->GetCharName());
-		}
-		PhysicalComp->SetPlanetSurfaceVelocity(NavigatorTangentialFrameAcceleration);
-
-		NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
 	}
 	void GPlanetNavigationComp::Destroy()
 	{
@@ -51,66 +32,81 @@ namespace ge
 
 		GComp::Destroy();
 	}
-	void GPlanetNavigationComp::EmbarkOn(APlanet* Planet, math::MVector3 NavigatorVelocity)
+	void GPlanetNavigationComp::EmbarkOn(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 NavigatorVelocity)
 	{		
-		debug::Output(debug::EOutputType::ToScreenFrameLife_B, "Actor_%s EmbarkOn Planet_%s", this->GetActorRoot()->GetCharName(), Planet->GetCharName());
-		if (PhysicalComp->CheckOngoingCollision(Planet->GetPhysicalComp()))
+		debug::Output(debug::EOutputType::ToScreen, "%s EmbarkOn", this->GetActorRoot()->GetCharName());
+
+		GPlanetPhysicalComp* PlanetPhysicalComp = (GPlanetPhysicalComp*)InstigatingPhysicalComp;
+		if (PlanetPhysicalComp == nullptr)
 		{
-			debug::Output(debug::EOutputType::ToScreenFrameLife_B, "Actor_%s is still colliding with Planet_%s", this->GetActorRoot()->GetCharName(), Planet->GetCharName());
+			debug::Output(debug::EOutputType::Always, "Error: InstigatingPhysicalComp from Actor_%s is not GPlanetPhysicalComp", InstigatingPhysicalComp->GetActorRoot()->GetCharName());
+			return;
+		}
+
+		debug::Output(debug::EOutputType::ToScreen, "Actor_%s EmbarkOn Planet_%s", this->GetActorRoot()->GetCharName(), PlanetPhysicalComp->GetActorRoot()->GetCharName());
+		if (PhysicalComp->CheckOngoingCollision(PlanetPhysicalComp))
+		{
+			debug::Output(debug::EOutputType::ToScreenFrameLife_B, "Actor_%s is still colliding with Planet_%s", this->GetActorRoot()->GetCharName(), PlanetPhysicalComp->GetActorRoot()->GetCharName());
 			return;
 		}
 		
-		math::MVector3 EmbarkerToPlanetGlobal = Planet->GetGlobalTransformData().Position - this->GetGlobalTransformData().Position;
+		math::MVector3 EmbarkerToPlanetGlobal = PlanetPhysicalComp->GetActorRoot()->GetGlobalTransformData().Position - this->GetGlobalTransformData().Position;
 
-		math::MVector3 CameraForward = math::MVector3::RightVector().GetRotatedBy(GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->GetCameraOrientation());
-		
 		if (math::MVector3::IsZeroVector(NavigatorVelocity))
 		{
 			NavigatorVelocity = EmbarkerToPlanetGlobal.GetRotatedBy(math::MQuaternion::FromEuler(math::MVector3(0.1f, 0.1f, 0.1f)).GetNormalized()) * 0.1f;
 		}
 
-		float DotProduct = math::MVector3::CalcDotProduct(NavigatorVelocity, EmbarkerToPlanetGlobal);
 		math::MVector3 NavigatorVelocityDirection = NavigatorVelocity.GetNormalized();
 		if (!math::MVector3::IsValid(NavigatorVelocityDirection))
 		{
 			debug::Output(debug::EOutputType::Always, "Error: GPlanetNavigationComp_%s created invalid NavigatorVelocityDirection", this->GetCharName());
-			NavigatorVelocityDirection = math::MVector3::ZeroVector();
 		}
 
-		//debug::Output(debug::EOutputType::ToScreen, "LANDING BEGIN\n\n\n%20s 1 DotProduct: %.2f", this->GetCharName(), DotProduct);
-		//debug::Output(debug::EOutputType::ToScreen, "%20s 1 EmbarkerToPlanetGlobal: (%.2f, %.2f, %.2f)", this->GetCharName(), EmbarkerToPlanetGlobal.X, EmbarkerToPlanetGlobal.Y, EmbarkerToPlanetGlobal.Z);
-		//debug::Output(debug::EOutputType::ToScreen, "%20s 1 NavigatorVelocity: (%.2f, %.2f, %.2f)", this->GetCharName(), NavigatorVelocity.X, NavigatorVelocity.Y, NavigatorVelocity.Z);
 		if ((EmbarkerToPlanetGlobal + (NavigatorVelocityDirection * 0.01f)).GetMagnitude() < EmbarkerToPlanetGlobal.GetMagnitude())
 		{
-			debug::Output(debug::EOutputType::Physics, "%s 1 Exiting the planet\n\n\nLANDING Canceled", this->GetActorRoot()->GetCharName());
-
 			return;
 		}
 
-
-		ASpherePlanet* SpherePlanet = (ASpherePlanet*)Planet;
-		if (SpherePlanet == nullptr)
+		ASpherePlanet* Planet = ((ASpherePlanet*)PlanetPhysicalComp->GetActorRoot());
+		if (Planet == nullptr)
 		{
 			return;
 		}
-		debug::Output(debug::EOutputType::Physics, "\n\n\nLANDING END");
 
-		EmbarkedPlanet = Planet;
+		// Validation Complete
+
+		EmbarkedPlanetPhysicalComp = PlanetPhysicalComp;
 		AActor* Navigator = (AActor*)GetActorRoot();
 		Planet->AttachActor(Navigator);
-		
+		PlanetRadius = Planet->GetRadius();
+
 		PhysicalComp->SetPhysicsType(EPhysicsType::PlanetSurface);
 
 		math::MTransformData NavigatorTransformData = Navigator->GetGlobalTransformData();
 		math::MTransformData PlanetTransformData = Planet->GetGlobalTransformData();
 		math::MVector3 NavigatorUp = NavigatorTransformData.Position - PlanetTransformData.Position;
-		math::MVector3 NavigatorTangentialVelocity = math::MVector3::ProjectOntoPlane(NavigatorVelocity, NavigatorUp) * 20.0f;
-		math::MVector3 NavigatorTangentialVelocityDirection = NavigatorTangentialVelocity.GetNormalized();
-		if (!math::MVector3::IsValid(NavigatorTangentialVelocityDirection))
+		math::MVector3 NavigatorTangentialVelocity = math::MVector3::ProjectOntoPlane(NavigatorVelocity, NavigatorUp);
+		math::MVector3 NavigatorTangentialDirection = NavigatorTangentialVelocity.GetNormalized();
+		if (!math::MVector3::IsValid(NavigatorTangentialDirection))
 		{
 			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialVelocityDirection for GPlanetNavigationComp_%s is invalid", this->GetCharName());
-			NavigatorTangentialVelocityDirection = math::MVector3::ZeroVector();
 		}
+
+		NavigatorTangentialSpeed = NavigatorTangentialVelocity.GetMagnitude();
+		if (std::isinf(NavigatorTangentialSpeed))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialSpeed for GPlanetNavigationComp_%s is inf", this->GetCharName());
+		}
+
+		math::MVector3 RotationAxis = NavigatorUp.GetCrossProduct(NavigatorTangentialVelocity).GetNormalized();
+
+		if (!math::MVector3::IsValid(RotationAxis))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: RotationAxis for GPlanetNavigationComp_%s is invalid", this->GetCharName());
+		}
+
+		AngularDirection = math::MQuaternion::FromAxisAngle(RotationAxis, 1 / math::M_DEG_TO_RAD);
 
 		PlanetNorthPole = math::MVector3::UpVector().GetRotatedBy(PlanetTransformData.Rotation);
 
@@ -121,47 +117,12 @@ namespace ge
 			SphericalLocation = math::MQuaternion::Identity();
 		}
 
-		Direction = math::MQuaternion::RotationFromVectorToVector(NavigatorUp, NavigatorUp + NavigatorTangentialVelocityDirection).GetNormalized();
-		if (!math::MQuaternion::IsValid(Direction))
-		{
-			debug::Output(debug::EOutputType::Always, "Error: Direction for GPlanetNavigationComp_%s is invalid", this->GetCharName());
-			Direction = math::MQuaternion::Identity();
-		}
-
-		if (PhysicalComp->GetPhysicalType() == EPhysicalType::Player)
-		{
-			math::MQuaternion NavigatorRotation = math::MQuaternion::RotationFromVectorToVector(
-				math::MVector3::UpVector().GetRotatedBy(NavigatorTransformData.Rotation), 
-				NavigatorUp.GetNormalized()).GetNormalized();
-			float PitchRotation = math::MQuaternion::ToEuler(NavigatorRotation.GetConjugate()).Z;
-
-			//math::MQuaternion NavigatorYawRotation = math::MQuaternion::RotationFromVectorToVector(
-			//	math::MVector3::ForwardVector().GetRotatedBy(GAMEWORLD->GetPlayer()->FirstPersonCameraComp->GetCameraOrientation()), 
-			//	NavigatorTangentialVelocityDirection);
-
-			//math::MVector3 NavigatorYawRotationEuler = math::MQuaternion::ToEuler(NavigatorYawRotation);
-			//debug::Output(debug::EOutputType::Always, "NavigatorYawRotationEuler: (%.2f, %.2f, %.2f)", NavigatorYawRotationEuler.X, NavigatorYawRotationEuler.Y, NavigatorYawRotationEuler.Z);
-
-
-			//GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->RotateCameraPitchAndYaw(PitchRotation, 0.0f);
-		}
-
-		PlanetRadius = SpherePlanet->GetRadius();
-		NavigatorTangentialSpeed = NavigatorTangentialVelocity.GetMagnitude();
-		if (std::isinf(NavigatorTangentialSpeed))
-		{
-			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialSpeed for GPlanetNavigationComp_%s is inf", this->GetCharName());
-			SphericalLocation = math::MQuaternion::Identity();
-		}
-
 		NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
 
-		EmbarkedPlanet->UpdateGlobalTransform();
+		((AActor*)EmbarkedPlanetPhysicalComp->GetActorRoot())->UpdateGlobalTransform();
 	}
 	void GPlanetNavigationComp::Disembark(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse)
 	{
-		debug::Output(debug::EOutputType::ToScreenFrameLife_B, "Actor_%s Disembark Planet_%s", this->GetActorRoot()->GetCharName(), EmbarkedPlanet->GetCharName());
-
 		if(PhysicalComp->GetPhysicsType() != EPhysicsType::PlanetSurface)
 		{
 			return;
@@ -175,44 +136,45 @@ namespace ge
 			return;
 		}
 
-		math::MVector3 NavigatorUp = (EmbarkedPlanet->GetGlobalTransformData().Position - GetGlobalTransformData().Position);
+		debug::Output(debug::EOutputType::ToScreen, "%s Disembark", this->GetActorRoot()->GetCharName());
 
-		if ((NavigatorUp + Impulse).GetMagnitude() > NavigatorUp.GetMagnitude())
+
+		math::MVector3 NavigatorUp = PlanetNorthPole.GetRotatedBy(SphericalLocation);
+
+		if ((NavigatorUp + (Impulse.GetNormalized() / PlanetRadius)).GetMagnitude() > NavigatorUp.GetMagnitude())
 		{
-			debug::Output(debug::EOutputType::Physics, "%s 1 Still on the planet Disembark Canceled", this->GetActorRoot()->GetCharName());
+			debug::Output(debug::EOutputType::Physics, "%s 1 Still on the planet. Disembark Canceled", this->GetActorRoot()->GetCharName());
+		}
+	
+		math::MVector3 RadialPosition = PlanetNorthPole.GetRotatedBy(SphericalLocation);
+		math::MVector3 NextRadialPosition = RadialPosition.GetRotatedBy(AngularDirection);
+
+		math::MVector3 NavigatorTangentialDirection = math::MVector3::ProjectOntoPlane(NextRadialPosition - RadialPosition, RadialPosition).GetNormalized();
+
+		if (!math::MVector3::IsValid(NavigatorTangentialDirection))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialDirection for GPlanetNavigationComp_%s is invalid", this->GetCharName());
 		}
 
-		math::MVector3 Impulse2 = Impulse;
-
-		math::MVector3 TangentDirection = math::MVector3::ZeroVector();
-
-		if (!math::MVector3::IsZeroVector(math::MQuaternion::ToEuler(Direction)))
-		{
-			TangentDirection = (NavigatorUp.GetRotatedBy(Direction) - NavigatorUp).GetNormalized();
-			if (!math::MVector3::IsValid(TangentDirection))
-			{
-				debug::Output(debug::EOutputType::Always, "Error: GPlanetNavigationComp_%s created invalid TangentDirection", this->GetCharName());
-			}
-
-		}
+		math::MVector3 NavigatorTangentialVelocity = NavigatorTangentialDirection * NavigatorTangentialSpeed;
+		float ImpulseMagnitude = Impulse.GetMagnitude();
+		math::MVector3 DisembarkImpulse = (Impulse + NavigatorTangentialVelocity).GetNormalized() * ImpulseMagnitude;
 		
-		math::MVector3 Impulse3 = Impulse2 + (TangentDirection * -NavigatorTangentialSpeed * PhysicalComp->GetMass());
-
-		PhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse);// Impulse3.GetNormalized()* Impulse.GetMagnitude());
+		PhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, DisembarkImpulse);
 
 		// Force planet to not trap disembarking body 
-		PhysicalComp->AddOngoingCollisionBufferFrames(EmbarkedPlanet->GetPhysicalComp(), 1);
+		PhysicalComp->AddOngoingCollisionBufferFrames(EmbarkedPlanetPhysicalComp, 1);
 		
 		PlanetNorthPole = math::MVector3::UpVector();
 		SphericalLocation = math::MQuaternion::Identity();
-		Direction = math::MQuaternion::Identity();
+		AngularDirection = math::MQuaternion::Identity();
 		PlanetRadius = 0.0f;
 		NavigatorTangentialSpeed = 0.0f;
 
 		PhysicalComp->SetPhysicsType(EPhysicsType::Space);
 
-		EmbarkedPlanet->DettachActor((AActor*)GetActorRoot());
-		EmbarkedPlanet = nullptr;
+		((AActor*)EmbarkedPlanetPhysicalComp->GetActorRoot())->DettachActor((AActor*)GetActorRoot());
+		EmbarkedPlanetPhysicalComp = nullptr;
 		NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
 	}
 
@@ -223,43 +185,69 @@ namespace ge
 
 	void GPlanetNavigationComp::ApplyTangentialAcceleration(float deltaTime)
 	{
-		math::MVector3 PlanetPosition = PlanetNorthPole.GetRotatedBy(SphericalLocation);
-		math::MVector3 PlanetPosition2 = PlanetPosition.GetRotatedBy(Direction);
+		math::MVector3 RadialPosition = PlanetNorthPole.GetRotatedBy(SphericalLocation);
+		math::MVector3 NextRadialPosition = RadialPosition.GetRotatedBy(AngularDirection);
 
-		math::MVector3 NavigatorTangentialDirection = math::MVector3::ProjectOntoPlane(PlanetPosition2 - PlanetPosition, PlanetPosition).GetNormalized();
+		math::MVector3 NavigatorTangentialDirection = math::MVector3::ProjectOntoPlane(NextRadialPosition - RadialPosition, RadialPosition).GetNormalized();
+
+		if (!math::MVector3::IsValid(NavigatorTangentialDirection))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialDirection for GPlanetNavigationComp_%s is invalid", this->GetCharName());
+		}
 
 		math::MVector3 NavigatorTangentialVelocity = NavigatorTangentialDirection * NavigatorTangentialSpeed;
 
 		// Apply Input
 		NavigatorTangentialVelocity = NavigatorTangentialVelocity + (NavigatorTangentialFrameAcceleration * deltaTime);
-		if (std::isinf(NavigatorTangentialSpeed))
+
+		if (!math::MVector3::IsValid(NavigatorTangentialVelocity))
 		{
-			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialSpeed for GPlanetNavigationComp_%s is inf", this->GetCharName());
-			SphericalLocation = math::MQuaternion::Identity();
+			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialVelocity for GPlanetNavigationComp_%s is invalid", this->GetCharName());
 		}
 
-		// Velocity + Friction
-		math::MVector3 NavigatorTangentialFriction = math::MVector3::GetInverse(NavigatorTangentialVelocity)
-			* (EmbarkedPlanet->GetPhysicalComp()->GetCoefficientOfFriction() + PhysicalComp->GetCoefficientOfFriction())
-			* PlanetRadius;
-		NavigatorTangentialVelocity = NavigatorTangentialVelocity + (NavigatorTangentialFriction * deltaTime);
-		if (std::isinf(NavigatorTangentialSpeed))
-		{
-			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialSpeed for GPlanetNavigationComp_%s is inf", this->GetCharName());
-			SphericalLocation = math::MQuaternion::Identity();
-		}
+		NavigatorTangentialDirection = NavigatorTangentialVelocity.GetNormalized();
 
 		NavigatorTangentialSpeed = NavigatorTangentialVelocity.GetMagnitude();
+
+		// Velocity + Friction
+		float NavigatorTangentialFriction = NavigatorTangentialSpeed * ((EmbarkedPlanetPhysicalComp->GetCoefficientOfFriction() + PhysicalComp->GetCoefficientOfFriction()) / 2);
+		NavigatorTangentialSpeed -= (NavigatorTangentialFriction * deltaTime);
+
+		if (std::isinf(NavigatorTangentialSpeed))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialSpeed for GPlanetNavigationComp_%s is inf", this->GetCharName());
+		}
 		if (std::isnan(NavigatorTangentialSpeed))
 		{
-			NavigatorTangentialSpeed = 0.001f;
+			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialSpeed for GPlanetNavigationComp_%s is NaN", this->GetCharName());
 		}
-		Direction = math::MQuaternion::RotationFromVectorToVector(PlanetPosition, PlanetPosition + NavigatorTangentialVelocity).GetNormalized();
 
-		if (!math::MQuaternion::IsValid(Direction))
-		{
-			Direction = math::MQuaternion::FromEuler(math::MVector3(0.01f, 0.0f, 0.0f));
+		PhysicalComp->SetPlanetSurfaceVelocity(NavigatorTangentialVelocity);
+
+		if (NavigatorTangentialSpeed < 0.1f)
+		{ 
+			return;
 		}
+
+		math::MVector3 RotationAxis = RadialPosition.GetCrossProduct(NavigatorTangentialVelocity).GetNormalized();
+
+		if (!math::MVector3::IsValid(RotationAxis))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: RotationAxis for GPlanetNavigationComp_%s is invalid", this->GetCharName());
+		}
+		
+		float AngularDisplacement = (NavigatorTangentialSpeed * deltaTime) / (PlanetRadius + GroundDisplacement);
+		if (std::isinf(AngularDisplacement))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialSpeed for GPlanetNavigationComp_%s is inf", this->GetCharName());
+		}
+
+		AngularDirection = math::MQuaternion::FromAxisAngle(RotationAxis, 1 / math::M_DEG_TO_RAD);
+		math::MQuaternion AngularRotationDisplacement = math::MQuaternion::FromAxisAngle(RotationAxis, AngularDisplacement);
+
+		SphericalLocation = AngularRotationDisplacement * SphericalLocation;
+
+		NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
 	}
 
 	math::MTransformData GPlanetNavigationComp::GetLocalTransformData()
@@ -270,9 +258,9 @@ namespace ge
 		return LocalTransformData;
 	}
 
-	APlanet* GPlanetNavigationComp::GetEmbarkedPlanet() const
+	GPlanetPhysicalComp* GPlanetNavigationComp::GetEmbarkedPlanetPhysicalComp() const
 	{
-		return EmbarkedPlanet;
+		return EmbarkedPlanetPhysicalComp;
 	}
 
 	math::MVector3 GPlanetNavigationComp::GetNavigatorUp()

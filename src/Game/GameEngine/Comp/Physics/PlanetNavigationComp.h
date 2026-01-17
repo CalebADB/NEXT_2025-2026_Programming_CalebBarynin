@@ -20,11 +20,10 @@ namespace ge
         float GroundDisplacement = 0.0;
 
         // Planet Properties
-        APlanet* EmbarkedPlanet = nullptr;
-
+        GPlanetPhysicalComp* EmbarkedPlanetPhysicalComp = nullptr;
         math::MVector3 PlanetNorthPole = math::MVector3::UpVector();
         math::MQuaternion SphericalLocation = math::MQuaternion::Identity();
-        math::MQuaternion Direction = math::MQuaternion::Identity();
+        math::MQuaternion AngularDirection = math::MQuaternion::Identity();
         float PlanetRadius = 0.0f;
         float NavigatorTangentialSpeed = 0.0f;
         math::MVector3 NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
@@ -44,7 +43,7 @@ namespace ge
 
     public:
         bool IsEmbarked() const { return PhysicalComp->GetPhysicsType() == EPhysicsType::PlanetSurface; }
-        virtual void EmbarkOn(APlanet* Planet, math::MVector3 NavigatorVelocity);
+        virtual void EmbarkOn(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 NavigatorVelocity);
         virtual void Disembark(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
 
         void AddTangentialAcceleration(math::MVector3 FrameAcceleration);
@@ -52,7 +51,7 @@ namespace ge
 
         math::MTransformData GetLocalTransformData();
 
-        APlanet* GetEmbarkedPlanet() const;
+        GPlanetPhysicalComp* GetEmbarkedPlanetPhysicalComp() const;
         math::MVector3 GetNavigatorUp();
     };
 }

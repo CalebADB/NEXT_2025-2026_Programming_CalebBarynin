@@ -42,7 +42,13 @@ namespace ge
 
     void AGolfBall::HandleLastPlanet()
     {
-        APlanet* EmbarkedPlanet = PlanetNavigationComp->GetEmbarkedPlanet();
+        GPlanetPhysicalComp* EmbarkedPlanetPhysicalComp = PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp();
+        if (EmbarkedPlanetPhysicalComp == nullptr)
+        {
+            return;
+        }
+
+        APlanet* EmbarkedPlanet = (APlanet*)(EmbarkedPlanetPhysicalComp->GetActorRoot());
 
         if (EmbarkedPlanet != nullptr)
         {

@@ -53,7 +53,7 @@ namespace ge
 			GUIDebugLogLine LogLine = GUIDebugLogLine();
 
 			LogLine.Text = LogText;
-			LogLine.RemainingLifeTime = 1.0f;
+			LogLine.RemainingLifeTime = 5.0f;
 
 			LogLines.push_back(LogLine);
 		}

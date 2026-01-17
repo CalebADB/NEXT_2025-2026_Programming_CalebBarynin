@@ -140,7 +140,7 @@ namespace ge
             if (PlayerControllerComp->IsJumpQueued())
             {
                 GPlanetNavigationComp* PlanetNavigationComp = ((APlayer*)(PlayerControllerComp->GetActorRoot()))->PlanetNavigationComp;
-                PlanetNavigationComp->Disembark(PlanetNavigationComp->GetEmbarkedPlanet()->GetPhysicalComp(), PlayerControllerComp->GetJumpImpulse());
+                PlanetNavigationComp->Disembark(PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp(), PlayerControllerComp->GetJumpImpulseAcceleration());
             }
         }
 
@@ -341,7 +341,7 @@ namespace ge
                     return;
                 }
 
-                Player->PlanetNavigationComp->EmbarkOn(Planet, TargetPhysicalComp->GetVelocity());
+                Player->PlanetNavigationComp->EmbarkOn(InstigatingPhysicalComp, TargetPhysicalComp->GetVelocity());
 
                 break;
             }
@@ -430,7 +430,7 @@ namespace ge
 
             switch (TargetPhysicalComp->GetPhysicsType())
             {
-            case EPhysicsType::Space: Projectile->PlanetNavigationComp->EmbarkOn(Planet, TargetPhysicalComp->GetVelocity()); break;
+            case EPhysicsType::Space: Projectile->PlanetNavigationComp->EmbarkOn(InstigatingPhysicalComp, TargetPhysicalComp->GetVelocity()); break;
             }
 
             break;
@@ -500,7 +500,7 @@ namespace ge
 
             switch (TargetPhysicalComp->GetPhysicsType())
             {
-            case EPhysicsType::Space: Prop->PlanetNavigationComp->EmbarkOn(Planet, TargetPhysicalComp->GetVelocity()); break;
+            case EPhysicsType::Space: Prop->PlanetNavigationComp->EmbarkOn(InstigatingPhysicalComp, TargetPhysicalComp->GetVelocity()); break;
             }
 
             break;

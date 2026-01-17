@@ -47,7 +47,7 @@ namespace ge
 		const float JetpackUpgradePriceBase = 300.0f;
 		const float JetpackUpgradeImprovementRate = 3.8f;
 
-		const float SpaceBootsThrustBase = 7.0f;
+		const float SpaceBootsThrustBase = 4.0f;
 		const int SpaceBootsUpgradeMaxVersion = 5;
 		const float SpaceBootsUpgradePriceRate = 1.3f;
 		const float SpaceBootsUpgradePriceBase = 100.0f;
@@ -123,7 +123,7 @@ namespace ge
 			FuelTankCPUEfficiencyBase,
 			JetpackThrustBase,
 			SpaceBootsThrustBase,
-			2.0f,
+			20.0f,
 			ArmServosThrustBase,
 			ArmServosCPUEfficiencyBase
 		);

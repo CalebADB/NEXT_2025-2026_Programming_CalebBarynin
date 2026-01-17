@@ -44,7 +44,7 @@ namespace ge
         EPhysicalType PhysicalType = EPhysicalType::Null;
         EPhysicsType PhysicsType = EPhysicsType::Space;
         float Mass = 1.0f;
-        float CoefficientOfFriction = 0.45f;
+        float CoefficientOfFriction = 0.80f;
         math::MVector3 FrameAcceleration = math::MVector3::ZeroVector();
         std::list<math::MVector3> Impulses; //Velocity = Velocity + (Impulse / Mass);
         math::MVector3 Velocity = math::MVector3::ZeroVector();

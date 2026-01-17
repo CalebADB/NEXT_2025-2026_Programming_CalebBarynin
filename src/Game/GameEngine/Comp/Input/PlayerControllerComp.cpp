@@ -56,11 +56,11 @@ namespace ge
 		}
 	}
 
-	math::MVector3 GPlayerControllerComp::GetJumpImpulse()
+	math::MVector3 GPlayerControllerComp::GetJumpImpulseAcceleration()
 	{
 		bIsJumpQueued = false;
 
-		return LocalUp * JumpImpulseFactor;
+		return math::MVector3::UpVector().GetRotatedBy(GetGlobalTransformData().Rotation) * JumpImpulseFactor;
 	}
 
 	float GPlayerControllerComp::GetFrameAcceleration()
@@ -81,6 +81,11 @@ namespace ge
 	void GPlayerControllerComp::SetJumpImpulseFactor(float JumpImpulseFactor)
 	{
 		this->JumpImpulseFactor = JumpImpulseFactor;
+	}
+
+	void GPlayerControllerComp::SetSurfaceForce(float SurfaceForce)
+	{
+		this->SurfaceForce = SurfaceForce;
 	}
 
 
