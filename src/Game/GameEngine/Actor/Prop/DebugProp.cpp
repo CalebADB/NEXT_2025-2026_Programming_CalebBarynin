@@ -30,8 +30,8 @@ namespace ge
         AProp::Initialize(Mass, Velocity, Radius);
 
         BodyComp->Initialize(Radius, true, math::MVector3::GetColorGreen(), false);
-        HeadComp->Initialize(Radius, true, math::MVector3::GetColorDarkGreen(), false);
-        ArmComp->Initialize(Radius, true, math::MVector3::GetColorDarkGreen(), false);
+        HeadComp->Initialize(Radius, false, math::MVector3::GetColorDarkGreen(), false);
+        ArmComp->Initialize(Radius, false, math::MVector3::GetColorDarkGreen(), false);
 
         math::MTransformData HeadTransformData = math::MTransformData::Identity();
         HeadTransformData.Position = HeadDisplacement;
@@ -49,9 +49,9 @@ namespace ge
     {
         AProp::Update(deltaTime);
 
-        math::MTransformData TransformData = this->GetLocalTransformData();
-        TransformData.Rotate(math::MQuaternion::FromEuler(math::MVector3(0.0f, RotationSpeed * deltaTime, 0.0f)));
-        this->SetLocalTransformData(TransformData);
+        //math::MTransformData TransformData = this->GetLocalTransformData();
+        //TransformData.Rotate(math::MQuaternion::FromEuler(math::MVector3(0.0f, RotationSpeed * deltaTime, 0.0f)));
+        //this->SetLocalTransformData(TransformData);
 
         math::MTransformData HeadTransformData = HeadComp->GetLocalTransformData();
         debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s LPosition: (%.2f, %.2f, %.2f)", HeadComp->GetCharName(), HeadTransformData.Position.X, HeadTransformData.Position.Y, HeadTransformData.Position.Z);

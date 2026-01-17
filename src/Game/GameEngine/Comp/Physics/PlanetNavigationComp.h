@@ -44,6 +44,7 @@ namespace ge
     public:
         bool IsEmbarked() const { return PhysicalComp->GetPhysicsType() == EPhysicsType::PlanetSurface; }
         virtual void EmbarkOn(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 NavigatorVelocity);
+        virtual void AddEmbarkedLinearImpulse(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
         virtual void Disembark(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
 
         void AddTangentialAcceleration(math::MVector3 FrameAcceleration);

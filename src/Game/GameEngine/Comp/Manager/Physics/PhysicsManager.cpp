@@ -182,7 +182,7 @@ namespace ge
     {
         for (GPhysicalComp* PhysicalComp : PhysicalComps)
         {
-            if (PhysicalComp->GetPhysicsType() == EPhysicsType::PlanetSurface)
+            if (PhysicalComp->GetPhysicsType() != EPhysicsType::Space)
             {
                 continue;
             }
@@ -215,7 +215,6 @@ namespace ge
             }
 
             math::MTransformData LocalTransformData = PlanetNavigationComp->GetLocalTransformData();
-            //math::MVector3 udh = math::MQuaternion::ToEuler(LocalTransformData.Rotation);
             Actor->SetLocalTransformData(LocalTransformData);
         }
     }
@@ -354,7 +353,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Player->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Player->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -364,7 +363,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Player->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Player->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -376,7 +375,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Player->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Player->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -386,7 +385,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Player->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Player->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -440,7 +439,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Projectile->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Projectile->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -450,7 +449,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Projectile->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Projectile->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -460,7 +459,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Projectile->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Projectile->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -470,7 +469,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Projectile->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Projectile->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -510,7 +509,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Prop->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Prop->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -520,7 +519,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Prop->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Prop->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -530,7 +529,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Prop->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Prop->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
@@ -540,7 +539,7 @@ namespace ge
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;
-            case EPhysicsType::PlanetSurface: Prop->PlanetNavigationComp->Disembark(InstigatingPhysicalComp, Impulse); break;
+            case EPhysicsType::PlanetSurface: Prop->PlanetNavigationComp->AddEmbarkedLinearImpulse(InstigatingPhysicalComp, Impulse); break;
             }
 
             break;
