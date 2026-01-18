@@ -266,7 +266,7 @@ namespace ge
         ScreenSphereCenter.Y = Vertex1ScreenY;
         ScreenSphereCenter.Z = SphereZValue;
 
-        if (bIsWireFrame)
+        if (bIsWireframe)
         {
             for (int StrandIdx = 0; StrandIdx < LongitudeSliceCount; StrandIdx++)
             {

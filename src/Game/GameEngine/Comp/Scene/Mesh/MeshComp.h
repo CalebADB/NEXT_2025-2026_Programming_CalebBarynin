@@ -101,7 +101,7 @@ namespace ge
 	protected:
 		bool bIsVisible = true;
 		bool bIsOcclusionPermitted = false;
-		bool bIsWireFrame = false;
+		bool bIsWireframe = false;
 		float ZCameraShrink = -2000.0f;
 	protected:
 		std::vector<FRenderDataLine> RenderDataLines;
@@ -123,8 +123,10 @@ namespace ge
 
 	public:
 		virtual bool GetIsVisible() const;
+		virtual bool GetIsWireframe() const;
 		virtual bool GetIsOcclusionPermitted() const;
 		virtual void SetIsVisible(bool bIsVisible);
+		virtual void SetIsWireframe(bool bIsWireframe);
 		virtual void SetIsOcclusionPermitted(bool bIsOcclusionPermitted);
 		virtual const std::vector<FRenderDataLine>& GetRenderDataLines() const;
 		virtual const std::vector<FRenderDataTri>& GetRenderDataTris() const;

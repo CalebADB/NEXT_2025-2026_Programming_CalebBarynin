@@ -1,4 +1,13 @@
 
+#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIButtonComp.cpp"
+
+
+#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIScalarBarComp.cpp"
+
+
+#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UITextComp.cpp"
+
+
 #include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Globals\UIFuelScalarBarComp.cpp"
 
 
@@ -24,13 +33,4 @@
 
 
 #include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Level\UIRestartGolfCourseButtonComp.cpp"
-
-
-#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Level\UIStoreMenuSelectButtonComp.cpp"
-
-
-#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Level\UITitleMenuSelectButtonComp.cpp"
-
-
-#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Overlay\UIGolfMenuOverlayComp.cpp"
 

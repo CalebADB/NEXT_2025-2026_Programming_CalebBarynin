@@ -2,6 +2,13 @@
 
 namespace ge
 {
+    void GSceneComp::Begin()
+    {
+        GComp::Begin();
+
+        CalcGlobalTransformData();
+    }
+
     void GSceneComp::UpdateGlobalTransform()
     {
         CalcGlobalTransformData();

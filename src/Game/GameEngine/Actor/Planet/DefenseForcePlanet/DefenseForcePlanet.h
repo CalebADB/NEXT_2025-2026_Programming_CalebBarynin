@@ -13,8 +13,8 @@ namespace ge
 {
 	class ADefenseForcePlanet : public ASpherePlanet
 	{
-	private:
-		GTurretTrackComp* TurretTrackComp = nullptr;
+	protected:
+		std::vector<GTurretTrackComp*> TurretTrackComps;
 		float TurretTrackDisplacement = 0.2f;
 
 	public:
@@ -27,10 +27,15 @@ namespace ge
 		virtual void Begin();
 		void Initialize(float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color);
 
-		GTurretTrackComp* GetTurretTrackComp();
-
 	protected:
 		virtual void Update(float deltaTime);
+
+	public:
+		GTurretTrackComp* GetNearestTurretTrackComp(math::MVector3 Position);
+		bool AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position);
+
+
+	protected:
 
 	};
 };

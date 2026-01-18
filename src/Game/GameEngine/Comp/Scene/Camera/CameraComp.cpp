@@ -29,6 +29,11 @@ namespace ge
         this->GameCameraType = GameCameraType;
     }
 
+    EGameCameraType GCameraComp::GetCameraType()
+    {
+        return GameCameraType;
+    }
+
     void GCameraComp::RotateCameraPitchAndYaw(float PitchRotation, float YawRotation)
     {
         if (CameraPitch + PitchRotation < math::M_DEG90
@@ -102,8 +107,8 @@ namespace ge
         while (CameraYaw > math::M_DEG360) CameraYaw -= math::M_DEG360;
         while (CameraYaw < 0) CameraYaw += math::M_DEG360;
 
-        if (CameraPitch > math::M_DEG90) CameraPitch = math::M_DEG90;
-        if (CameraPitch < -math::M_DEG90) CameraPitch = -math::M_DEG90;
+        if (CameraPitch > CameraPitchBound) CameraPitch = CameraPitchBound;
+        if (CameraPitch < -CameraPitchBound) CameraPitch = -CameraPitchBound;
 
         CameraOrientation = math::MQuaternion::Identity()
             * math::MQuaternion::FromAxisAngle(math::MVector3::UpVector(), CameraYaw)

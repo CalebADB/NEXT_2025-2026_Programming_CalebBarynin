@@ -4,6 +4,8 @@
 
 #include "GameEngine/Actor/Planet/Planet.h"
 #include "GameEngine/Actor/Planet/SpherePlanet/SpherePlanet.h"
+#include "GameEngine/Actor/Planet/DefenseForcePlanet/DefenseForcePlanet.h"
+#include "GameEngine/Comp/Scene/Turret/TurretTrackComp.h"
 
 namespace ge
 {
@@ -18,7 +20,7 @@ namespace ge
 	{
 		GComp::Update(deltaTime);
 
-		if (!IsEmbarked())
+		if (!GetIsEmbarked())
 		{
 			return;
 		}
@@ -234,6 +236,20 @@ namespace ge
 		((AActor*)EmbarkedPlanetPhysicalComp->GetActorRoot())->DettachActor((AActor*)GetActorRoot());
 		EmbarkedPlanetPhysicalComp = nullptr;
 		NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
+	}
+
+	void GPlanetNavigationComp::AttemptSnapToTurretTrack()
+	{
+		if (!GetIsEmbarked())
+		{
+			return;
+		}
+
+		ADefenseForcePlanet* DefenseForcePlanet = ((ADefenseForcePlanet*)EmbarkedPlanetPhysicalComp->GetActorRoot());
+		if (DefenseForcePlanet == nullptr)
+		{
+			return;
+		}
 	}
 
 	void GPlanetNavigationComp::AddTangentialAcceleration(math::MVector3 FrameAcceleration)

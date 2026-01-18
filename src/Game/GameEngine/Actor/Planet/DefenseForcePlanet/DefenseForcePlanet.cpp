@@ -8,25 +8,51 @@ namespace ge
     {
         ASpherePlanet::Begin();
 
-        TurretTrackComp = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp"));
-        AttachComp(this, TurretTrackComp);
     }
 
     void ADefenseForcePlanet::Initialize(float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color)
     {
         ASpherePlanet::Initialize(1.0f, math::MVector3::ZeroVector(), SurfaceRadius, GravityStrength, GravityReachRadius, Color);
-
-        TurretTrackComp->Initialize(SurfaceRadius, TurretTrackDisplacement, math::MVector3::GetColorGold());
-
-    }
-
-    GTurretTrackComp* ADefenseForcePlanet::GetTurretTrackComp()
-    {
-        return TurretTrackComp;
     }
 
     void ADefenseForcePlanet::Update(float deltaTime)
     {
         ASpherePlanet::Update(deltaTime);
     }
+
+    GTurretTrackComp* ADefenseForcePlanet::GetNearestTurretTrackComp(math::MVector3 Position)
+    {
+        GTurretTrackComp* NearestTurretTrack = nullptr;
+
+        math::MVector3 PlanetCenter = GetGlobalTransformData().Position;
+        math::MVector3 LocalPlanetPosition = Position - PlanetCenter;
+
+        float DotProduct = 0.0f;
+        for (GTurretTrackComp* TurretTrackComp : TurretTrackComps)
+        {
+            float NewDotProduct = math::MVector3::CalcDotProduct(LocalPlanetPosition.GetNormalized(), TurretTrackComp->GetAxis().GetNormalized());
+            if (std::abs(NewDotProduct) > DotProduct)
+            {
+                DotProduct = std::abs(NewDotProduct);
+                NearestTurretTrack = TurretTrackComp;
+            }
+        }
+
+        return NearestTurretTrack;
+    }
+
+    bool ADefenseForcePlanet::AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position)
+    {
+        GTurretTrackComp* NearestTurretTrackComp = GetNearestTurretTrackComp(Position);
+        if (NearestTurretTrackComp == nullptr)
+        {
+            debug::Output(debug::EOutputType::Always, "Error: NearestTurretTrackComp is nullptr");
+            return false;
+        }
+
+        NearestTurretTrackComp->AttemptPlaceBlueyTurret(TurretType, Position);
+        return true;
+    }
+
+
 }

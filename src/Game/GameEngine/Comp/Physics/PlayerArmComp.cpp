@@ -54,7 +54,7 @@ namespace ge
 	{
 		if (LaunchPlanet == nullptr
 			||
-			PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp()->GetActorRoot() == nullptr)
+			PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp() == nullptr)
 		{
 			bIsOnValidLaunchPlanet = false;
 		}

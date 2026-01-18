@@ -5,8 +5,6 @@
 
 #include "GameEngine/Actor/Projectile/Bullet.h"
 
-
-
 namespace ge
 {
 	class GTurretMuzzleComp : public GSceneComp

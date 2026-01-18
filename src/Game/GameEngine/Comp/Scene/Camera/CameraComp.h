@@ -26,6 +26,7 @@ namespace ge
 		math::MVector2 ControllerDelta = math::MVector2::ZeroVector();
 
 		float CameraPitch = 0.1;
+		float CameraPitchBound = math::M_DEG90 - 0.01f;
 		float CameraYaw = 0;
 
 		math::MQuaternion CameraOrientation = math::MQuaternion::Identity();
@@ -51,6 +52,7 @@ namespace ge
 		void SetCameraInputType(EGameInputType GameInputType);
 		void SetCameraType(EGameCameraType GameCameraType);
 		math::MQuaternion GetCameraOrientation() const { return CameraOrientation; }
+		EGameCameraType GetCameraType();
 		void RotateCameraPitchAndYaw(float PitchRotation, float YawRotation);
 
 	private:

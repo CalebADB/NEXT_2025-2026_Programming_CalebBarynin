@@ -30,8 +30,6 @@ namespace ge
         float SpaceForce = 0;
         bool bIsSpaceForceApplied = true;
 
-        
-
         math::MVector3 FrameAcceleration = math::MVector3::ZeroVector();
         math::MVector3 LocalUp = math::MVector3::ZeroVector();
 

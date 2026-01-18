@@ -1,4 +1,13 @@
 
+#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Store\Upgrade\UIUpgradeArmThrustButtonComp.cpp"
+
+
+#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Store\Upgrade\UIUpgradeArmWindUpSpeedButtonComp.cpp"
+
+
+#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Store\Upgrade\UIUpgradeFuelEfficiencyButtonComp.cpp"
+
+
 #include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Store\Upgrade\UIUpgradeFuelTankButtonComp.cpp"
 
 
@@ -24,10 +33,4 @@
 
 
 #include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Object.cpp"
-
-
-#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Utilities\UtilitiesMath.cpp"
-
-
-#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameTest.cpp"
 

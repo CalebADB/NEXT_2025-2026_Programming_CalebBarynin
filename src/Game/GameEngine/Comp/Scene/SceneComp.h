@@ -20,6 +20,9 @@ namespace ge
 			: 
 			GComp(Name)
 		{}
+		virtual void Begin();
+
+
 
 	protected:
 		virtual void UpdateGlobalTransform();

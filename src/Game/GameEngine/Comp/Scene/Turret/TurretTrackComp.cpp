@@ -2,6 +2,8 @@
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
+#include "GameEngine/Actor/Turret/BlueyBlasterTurret.h"
+
 namespace ge
 {
 	void GTurretTrackComp::Begin()
@@ -13,10 +15,9 @@ namespace ge
 	}
 
 
-	void GTurretTrackComp::Initialize(float Radius, float PlanetDisplacement, math::MVector3 Color)
+	void GTurretTrackComp::Initialize(float Radius, math::MVector3 Color)
 	{
 		this->Radius = Radius;
-		this->PlanetDisplacement = PlanetDisplacement;
 
 		TorusShapeComp->Initialize(Radius + PlanetDisplacement, true, Color, false);
 
@@ -32,18 +33,72 @@ namespace ge
 		UpdateTurrets(deltaTime);
 	}
 
-	void GTurretTrackComp::AddBlueyTurret(ATurret* Turret, math::MVector3 PlayerPlacement)
+	math::MVector3 GTurretTrackComp::GetAxis()
 	{
-		FBlueyTurretData BlueyTurretData = FBlueyTurretData();
+		return Axis;
+	}
+
+	float GTurretTrackComp::GetShortestBlueyTrackDistance(math::MVector3 Position)
+	{
+		math::MVector3 NearestBlueyTrackLocalPosition = GetNearestBlueyTrackLocalPosition(Position);
+
+		math::MVector3 PlanetCenter = GetGlobalTransformData().Position;
+		math::MVector3 LocalPlanetPosition = (Position - PlanetCenter);
+
+		return (LocalPlanetPosition - NearestBlueyTrackLocalPosition).GetMagnitude();
+	}
+
+
+	math::MVector3 GTurretTrackComp::GetNearestBlueyTrackLocalPosition(math::MVector3 Position)
+	{
+		math::MVector3 PlanetCenter = GetGlobalTransformData().Position;
+		math::MVector3 LocalPlanetPosition = Position - PlanetCenter;
+
+		math::MVector3 TrackPositionDirection = math::MVector3::ProjectOntoPlane(LocalPlanetPosition, Axis).GetNormalized();
+
+		return TrackPositionDirection * Radius;
+	}
+
+
+	bool GTurretTrackComp::AttemptPlaceBlueyTurret(ETurretType TurretType, math::MVector3 Position)
+	{
+		float DistanceToTrack = GetShortestBlueyTrackDistance(Position);
+
+		if (DistanceToTrack > 2.0f)
+		{
+			debug::Output(debug::EOutputType::ToScreen, "DistanceToTrack_%.02f. Turret too far", DistanceToTrack);
+			return false;
+		}
+
+		ATurret* Turret = nullptr;
+		switch (TurretType)
+		{
+		case ge::ETurretType::BlueyBlaster:
+			Turret = GAMEWORLD->SpawnActor<ABlueyBlasterTurret>(std::string("BlueyBlasterTurret"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
+			((ABlueyBlasterTurret*)Turret)->Initialize();
+
+			break;
+		case ge::ETurretType::Null:
+			break;
+		}
+
+		if (Turret == nullptr)
+		{
+			debug::Output(debug::EOutputType::Always, "Error: Turret is nullptr");
+			return false;
+		}
+
+
+		math::MVector3 BlueyTrackLocalPosition = GetNearestBlueyTrackLocalPosition(Position);
+
+		FBlueyTurretTrackData BlueyTurretData = FBlueyTurretTrackData();
+		BlueyTurretData.Turret = Turret;
+		BlueyTurretData.SphericalLocation = math::MQuaternion::RotationFromVectorToVector(TrackOrigin, BlueyTrackLocalPosition.GetNormalized()).GetNormalized();
+		BlueyTurrets.push_back(BlueyTurretData);
 
 		((AActor*)GetActorRoot())->AttachActor(Turret);
 
-		BlueyTurretData.Turret = Turret;
-
-		math::MVector3 PlacementDirection = math::MVector3::ProjectOntoPlane(PlayerPlacement, Axis).GetNormalized();		
-		BlueyTurretData.SphericalLocation = math::MQuaternion::RotationFromVectorToVector(TrackOrigin, PlacementDirection).GetNormalized();
-		
-		BlueyTurrets.push_back(BlueyTurretData);
+		return true;
 	}
 
 	void GTurretTrackComp::UpdateTurrets(float deltaTime)

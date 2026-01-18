@@ -8,35 +8,40 @@ namespace ge
     {
         AActor::Begin();
 
+        CameraComp = GAMEWORLD->NewComp<GCameraComp>(std::string("CameraComp"));
+        AttachComp(this, CameraComp);
+
         ParticleEffect = GAMEWORLD->SpawnActor<AParticleEffect>("ParticleEffect", this, GetGlobalTransformData().Position, GetGlobalTransformData().Rotation);
 
         PhysicalComp = GAMEWORLD->NewComp<GPlayerPhysicalComp>(std::string("PlayerPhysicalComp"));
         AttachComp(this, PhysicalComp);
 
+        ShapeComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("PlayerShapeComp"));
+        AttachComp(PhysicalComp, ShapeComp);
+        PhysicalComp->AddShape(ShapeComp);
+
         PlanetNavigationComp = GAMEWORLD->NewComp<GPlanetNavigationComp>(std::string("PlanetNavigationComp"));
         AttachComp(this, PlanetNavigationComp);
-
-        CameraComp = GAMEWORLD->NewComp<GCameraComp>(std::string("CameraComp"));
-        AttachComp(this, CameraComp);
 
         InputComp = GAMEWORLD->NewComp<GPlayerInputComp>(std::string("PlayerInputComp"));
         AttachComp(this, InputComp);
 
         PlayerArmComp = GAMEWORLD->NewComp<GPlayerArmComp >(std::string("PlayerArmComp"));
         AttachComp(this, PlayerArmComp);
-            
-        ShapeComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("PlayerShapeComp"));
-        AttachComp(PhysicalComp, ShapeComp);
-        PhysicalComp->AddShape(ShapeComp);
+
+        PlayerBuildingArmComp = GAMEWORLD->NewComp<GPlayerBuildingArmComp>(std::string("PlayerBuildingArmComp"));
+        AttachComp(this, PlayerBuildingArmComp);
+
 
     }
     void APlayer::Initialize(float Mass, math::MVector3 Velocity, float PlayerRadius, math::MVector3 Color)
     {
         PhysicalComp->Initialize(Mass, Velocity);
+        ShapeComp->Initialize(PlayerRadius, true, Color, true);
         PlanetNavigationComp->Initialize(PhysicalComp, PlayerRadius);
         InputComp->Initialize(CameraComp, PhysicalComp, PlanetNavigationComp, ParticleEffect);
-        ShapeComp->Initialize(PlayerRadius, true, Color, true);
         PlayerArmComp->Initialize(CameraComp, PlanetNavigationComp);
+        PlayerBuildingArmComp->Initialize(CameraComp);
     }
     void APlayer::Update(float deltaTime)
     {

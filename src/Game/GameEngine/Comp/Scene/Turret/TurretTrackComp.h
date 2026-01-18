@@ -5,15 +5,12 @@
 
 #include "GameEngine/Comp/Comp.h"
 
-#include "GameEngine/Comp/Scene/Camera/CameraComp.h"
-#include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
-#include "GameEngine/Actor/Planet/Planet.h"
-
 #include "GameEngine/Actor/Turret/Turret.h"
+#include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
 
 namespace ge
 {
-	class FBlueyTurretData
+	class FBlueyTurretTrackData
 	{
 	public:
 		ATurret* Turret = nullptr;
@@ -26,12 +23,12 @@ namespace ge
 	private:
 		GTorusShapeComp* TorusShapeComp = nullptr;
 		float Radius = 0.0f;
-		float PlanetDisplacement = 0.0f;
+		float PlanetDisplacement = 0.2f;
 
 		math::MVector3 TrackOrigin = math::MVector3::UpVector();
 		math::MVector3 Axis = math::MVector3::ForwardVector();
 
-		std::vector<FBlueyTurretData> BlueyTurrets;
+		std::vector<FBlueyTurretTrackData> BlueyTurrets;
 
 	public:
 		GTurretTrackComp(const std::string& Name)
@@ -42,13 +39,16 @@ namespace ge
 
 		virtual void Begin();
 
-		void Initialize(float Radius, float PlanetDisplacement, math::MVector3 Color);
+		void Initialize(float Radius, math::MVector3 Color);
 
 	protected:
 		virtual void Update(float deltaTime);
 
 	public:
-		void AddBlueyTurret(ATurret* Turret, math::MVector3 PlayerPlacement);
+		math::MVector3 GetAxis();
+		float GetShortestBlueyTrackDistance(math::MVector3 Position);
+		math::MVector3 GetNearestBlueyTrackLocalPosition(math::MVector3 Position);
+		bool AttemptPlaceBlueyTurret(ETurretType TurretType, math::MVector3 Position);
 
 	private:
 		void UpdateTurrets(float deltaTime);

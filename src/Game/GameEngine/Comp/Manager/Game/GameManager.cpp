@@ -282,9 +282,9 @@ namespace ge
 		case EGameLevelType::StoreMenu:
 			GameLevel = GAMEWORLD->NewObject<GStoreMenuGameLevel>("StoreMenuGameLevel"); break;
 		case EGameLevelType::GolfCourse1:
-			GameLevel = GAMEWORLD->NewObject<GGolfCourse1GameLevel>("GolfCourse1GameLevel"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel1>("DefenseForceDebugLevel1"); break;
 		case EGameLevelType::GolfCourse2:
-			GameLevel = GAMEWORLD->NewObject<GGolfCourse2GameLevel>("GolfCourse2GameLevel"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
 		case EGameLevelType::GolfCourse3:
 			GameLevel = GAMEWORLD->NewObject<GGolfCourse3GameLevel>("GolfCourse3GameLevel"); break;
 		case EGameLevelType::GolfCourse4:

@@ -76,6 +76,11 @@ namespace ge
 		return bIsVisible;
 	}
 
+	bool GMeshComp::GetIsWireframe() const
+	{
+		return bIsWireframe;
+	}
+
 	bool GMeshComp::GetIsOcclusionPermitted() const
 	{
 		return bIsOcclusionPermitted;
@@ -84,6 +89,11 @@ namespace ge
 	void GMeshComp::SetIsVisible(bool bIsVisible)
 	{
 		this->bIsVisible = bIsVisible;
+	}
+
+	void GMeshComp::SetIsWireframe(bool bIsWireframe)
+	{
+		this->bIsWireframe = bIsWireframe;
 	}
 
 	void GMeshComp::SetIsOcclusionPermitted(bool bIsOcclusionPermitted)

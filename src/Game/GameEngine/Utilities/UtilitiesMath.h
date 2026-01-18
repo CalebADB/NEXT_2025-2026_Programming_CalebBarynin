@@ -69,10 +69,12 @@ namespace ge
             static MVector3 GetColorMagenta() { return MVector3::GetColorRGB(255, 0, 255); }
             static MVector3 GetColorWhite() { return MVector3::GetColorRGB(255, 255, 240); }
             static MVector3 GetColorRed() { return MVector3::GetColorRGB(245, 5, 25); }
+            static MVector3 GetColorYellowKhaki() { return MVector3::GetColorRGB(240, 230, 140); }            
             static MVector3 GetColorGreen() { return MVector3::GetColorRGB(20, 255, 60); }
             static MVector3 GetColorDarkGreen() { return MVector3::GetColorRGB(12, 111, 16); }
             static MVector3 GetColorGold() { return MVector3::GetColorRGB(212, 175, 55); }
             static MVector3 GetColorDarkGold() { return MVector3::GetColorRGB(153, 101, 21); }
+            static MVector3 GetColorRosyBrown() { return MVector3::GetColorRGB(188, 143, 143); }
             static MVector3 GetColorBackground() { return MVector3(0.12f, 0.06f, 0.2f); }
             static MVector3 GetColorBackgroundBorder() { return MVector3(0.2f, 0.12f, 0.8f); }
             static MVector3 GetColorFrameBackground() { return MVector3(0.2f, 0.4f, 0.3f); }

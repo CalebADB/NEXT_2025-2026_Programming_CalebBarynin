@@ -6,7 +6,6 @@
 #include "GameEngine/Actor/Projectile/Projectile.h"
 
 #include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
-#include "GameEngine/Actor/Planet/Planet.h"
 
 namespace ge
 {

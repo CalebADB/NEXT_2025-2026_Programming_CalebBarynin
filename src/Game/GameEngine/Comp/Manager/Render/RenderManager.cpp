@@ -99,7 +99,8 @@ namespace ge
                     RenderDataTris[TriIdx].Vertex3.Point.X, RenderDataTris[TriIdx].Vertex3.Point.Y, RenderDataTris[TriIdx].Vertex3.Point.Z, RenderDataTris[TriIdx].Vertex3.W,
                     RenderDataTris[TriIdx].Vertex1.Color.X, RenderDataTris[TriIdx].Vertex1.Color.Y, RenderDataTris[TriIdx].Vertex1.Color.Z,
                     RenderDataTris[TriIdx].Vertex2.Color.X, RenderDataTris[TriIdx].Vertex2.Color.Y, RenderDataTris[TriIdx].Vertex2.Color.Z,
-                    RenderDataTris[TriIdx].Vertex3.Color.X - 0.3f, RenderDataTris[TriIdx].Vertex3.Color.Y - 0.3f, RenderDataTris[TriIdx].Vertex3.Color.Z - 0.3f);
+                    RenderDataTris[TriIdx].Vertex3.Color.X - 0.3f, RenderDataTris[TriIdx].Vertex3.Color.Y - 0.3f, RenderDataTris[TriIdx].Vertex3.Color.Z - 0.3f,
+                    MeshComp->GetIsWireframe());
 
             }
         }

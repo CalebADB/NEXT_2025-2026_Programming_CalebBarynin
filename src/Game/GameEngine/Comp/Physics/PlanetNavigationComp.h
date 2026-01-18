@@ -9,17 +9,13 @@
 
 namespace ge
 {
-    class APlanet;
-
     // Main physics component class
     class GPlanetNavigationComp : public GComp
     {
     protected:
-        // Navigator Propertied
         GPhysicalComp* PhysicalComp = nullptr;
         float GroundDisplacement = 0.0;
 
-        // Planet Properties
         GPlanetPhysicalComp* EmbarkedPlanetPhysicalComp = nullptr;
         math::MVector3 PlanetNorthPole = math::MVector3::UpVector();
         math::MQuaternion SphericalLocation = math::MQuaternion::Identity();
@@ -27,6 +23,11 @@ namespace ge
         float PlanetRadius = 0.0f;
         float NavigatorTangentialSpeed = 0.0f;
         math::MVector3 NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
+
+        // Turret Track Properties
+        bool bIsOnTurretTrack = false;
+        math::MVector3 TurretTrackAxis = math::MVector3::ZeroVector();
+
 
     public:
         GPlanetNavigationComp(const std::string& Name)
@@ -42,10 +43,12 @@ namespace ge
         virtual void Update(float deltaTime);
 
     public:
-        bool IsEmbarked() const { return PhysicalComp->GetPhysicsType() == EPhysicsType::PlanetSurface; }
+        bool GetIsEmbarked() const { return PhysicalComp->GetPhysicsType() == EPhysicsType::PlanetSurface; }
         virtual void EmbarkOn(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 NavigatorVelocity);
         virtual void AddEmbarkedLinearImpulse(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
         virtual void Disembark(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
+
+        void AttemptSnapToTurretTrack();
 
         void AddTangentialAcceleration(math::MVector3 FrameAcceleration);
         void ApplyTangentialAcceleration(float deltaTime);

@@ -42,7 +42,7 @@ namespace ge
 		virtual void BuildRenderDataBuffer();
 
 	public:
-
+		void SetColor(math::MVector3 Color);
 
 	private:
 		void BuildVertexData();

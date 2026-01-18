@@ -202,7 +202,7 @@ namespace ge
 
         for (GPlanetNavigationComp* PlanetNavigationComp : PlanetNavigationComps)
         {
-            if (!PlanetNavigationComp->IsEmbarked())
+            if (!PlanetNavigationComp->GetIsEmbarked())
             {
                 continue;
             }

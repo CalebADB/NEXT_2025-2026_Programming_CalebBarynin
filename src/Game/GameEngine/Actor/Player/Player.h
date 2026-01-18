@@ -12,6 +12,7 @@
 #include "GameEngine/Comp/Input/PlayerInputComp.h"
 #include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
 #include "GameEngine/Comp/Physics/PlayerArmComp.h"
+#include "GameEngine/Comp/Physics/PlayerBuildingArmComp.h"
 
 namespace ge
 {
@@ -21,8 +22,6 @@ namespace ge
 		EGameCameraType GameCameraType = EGameCameraType::ThirdPerson;
 		GCameraComp* CameraComp = nullptr;
 		
-
-
 	protected:
 		AParticleEffect* ParticleEffect = nullptr;
 
@@ -30,12 +29,13 @@ namespace ge
 		GSphereShapeComp* ShapeComp = nullptr;
 
 	public:
-		GPlayerInputComp* InputComp = nullptr;
-
 		GPlanetNavigationComp* PlanetNavigationComp = nullptr;
+
+		GPlayerInputComp* InputComp = nullptr;
 
 		GPlayerArmComp* PlayerArmComp = nullptr;
 
+		GPlayerBuildingArmComp* PlayerBuildingArmComp = nullptr;
 
 	public:
 		APlayer(const std::string& Name) 

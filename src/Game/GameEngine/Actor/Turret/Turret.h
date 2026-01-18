@@ -10,9 +10,15 @@
 #include "GameEngine/Comp/Scene/Turret/TurretMuzzleComp.h"
 #include "GameEngine/Actor/Projectile/Bullet.h"
 
-
 namespace ge
 {
+	enum struct ETurretType
+	{
+		BlueyBlaster,
+		Null
+	};
+
+
 	class ATurret : public AActor
 	{
 	private:
