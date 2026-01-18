@@ -1,0 +1,53 @@
+#include "TurretMuzzleComp.h"
+
+#include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+
+#include "GameEngine/Actor/Projectile/BlueyBullet.h"
+
+namespace ge
+{
+	void GTurretMuzzleComp::Initialize(EBulletType BulletType, float ReloadPeriod, float ExitSpeed)
+	{
+        this->BulletType = BulletType;
+        this->ReloadPeriod = ReloadPeriod;        
+        this->ExitSpeed = ExitSpeed;
+
+        ReloadingTime = ReloadPeriod;
+	}
+
+	void GTurretMuzzleComp::Update(float deltaTime)
+	{
+        GSceneComp::Update(deltaTime);
+
+        HandleFiring(deltaTime);
+	}
+
+    void GTurretMuzzleComp::Fire()
+    {
+        math::MTransformData TransformData = GetGlobalTransformData();
+
+        math::MVector3 BulletVelocity = (math::MVector3::UpVector() * ExitSpeed).GetRotatedBy(TransformData.Rotation);
+
+        switch (BulletType)
+        {
+        case EBulletType::BlueyBlaster:
+        {
+            ABlueyBullet* Bullet = GAMEWORLD->SpawnActor<ABlueyBullet>(std::string("BlueyBlasterBullet"), GAMEWORLD, TransformData.Position, TransformData.Rotation);
+            Bullet->Initialize(BulletVelocity);
+            break;
+        }
+        }
+    }
+
+    void GTurretMuzzleComp::HandleFiring(float deltaTime)
+    {
+        ReloadingTime -= deltaTime;
+
+        if (ReloadingTime < 0.0f)
+        {
+            Fire();
+            ReloadingTime = ReloadPeriod;
+        }
+    }
+}
+

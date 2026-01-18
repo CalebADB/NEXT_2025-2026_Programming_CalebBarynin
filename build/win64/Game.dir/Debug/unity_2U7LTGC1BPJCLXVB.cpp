@@ -31,3 +31,6 @@
 
 #include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Player\Player.cpp"
 
+
+#include "C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Player\Wheatley.cpp"
+

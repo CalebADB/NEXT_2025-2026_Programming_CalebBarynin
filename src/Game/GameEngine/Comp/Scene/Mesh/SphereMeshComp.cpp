@@ -231,7 +231,7 @@ namespace ge
             for (int DegreeIdx = 0; DegreeIdx < LatitudeSliceCount; DegreeIdx++)
             {
                 // Compute the global direction of this lat-lon
-                math::MVector3 SphereCoord = LocalNorthPole.GetRotatedBy(RadialGrid[StrandIdx][DegreeIdx]).GetRotatedBy(SphereRotation) * Radius;
+                math::MVector3 SphereCoord = LocalNorthPole.GetRotatedBy(RadialGrid[StrandIdx][DegreeIdx]).GetStretchedBy(Scale).GetRotatedBy(SphereRotation) * Radius;
 
                 // Dot with the sphere->camera direction
                 float DotProduct = -math::MVector3::CalcDotProduct(SphereCoord - SphereToCamera, SphereCoord);
@@ -534,9 +534,9 @@ namespace ge
         float Vertex3ScreenY = (1 - Vertex3.Y) * APP_VIRTUAL_HEIGHT * 0.5f;
 
         RenderDataTris.push_back(FRenderDataTri(
-            FRenderDataVertex(math::MVector3(Vertex1ScreenX, Vertex1ScreenY, Vertex1.Z / -1000.0f), 1.0f, Color),
-            FRenderDataVertex(math::MVector3(Vertex2ScreenX, Vertex2ScreenY, Vertex2.Z / -1000.0f), 1.0f, Color),
-            FRenderDataVertex(math::MVector3(Vertex3ScreenX, Vertex3ScreenY, Vertex3.Z / -1000.0f), 1.0f, Color)
+            FRenderDataVertex(math::MVector3(Vertex1ScreenX, Vertex1ScreenY, Vertex1.Z / ZCameraShrink), 1.0f, Color),
+            FRenderDataVertex(math::MVector3(Vertex2ScreenX, Vertex2ScreenY, Vertex2.Z / ZCameraShrink), 1.0f, Color),
+            FRenderDataVertex(math::MVector3(Vertex3ScreenX, Vertex3ScreenY, Vertex3.Z / ZCameraShrink), 1.0f, Color)
             ));
     }
 

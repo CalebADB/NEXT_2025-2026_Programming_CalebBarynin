@@ -8,27 +8,25 @@ namespace ge
     {
         ASpherePlanet::Begin();
 
-        OrbitComp = GAMEWORLD->NewComp<GOrbitComp>(std::string("OrbitComp"));
-        AttachComp(this, OrbitComp);
+        TurretTrackComp = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp"));
+        AttachComp(this, TurretTrackComp);
     }
 
-    void ADefenseForcePlanet::Initialize(
-        float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color, 
-        float OrbitRadius, float OrbitAngularSpeed, float OrbitAngularDistance, math::MVector3 OrbitAxis
-    )
+    void ADefenseForcePlanet::Initialize(float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color)
     {
         ASpherePlanet::Initialize(1.0f, math::MVector3::ZeroVector(), SurfaceRadius, GravityStrength, GravityReachRadius, Color);
 
-        OrbitComp->Initialize(OrbitRadius, OrbitAngularSpeed, OrbitAngularDistance, OrbitAxis);
+        TurretTrackComp->Initialize(SurfaceRadius, TurretTrackDisplacement, math::MVector3::GetColorGold());
+
+    }
+
+    GTurretTrackComp* ADefenseForcePlanet::GetTurretTrackComp()
+    {
+        return TurretTrackComp;
     }
 
     void ADefenseForcePlanet::Update(float deltaTime)
     {
         ASpherePlanet::Update(deltaTime);
-
-        math::MTransformData LocalTransformData = GetLocalTransformData();
-        LocalTransformData.Position = OrbitComp->GetOrbitRelPosition();
-        LocalTransformData.Rotation = OrbitComp->GetOrbitRelRotation();
-        SetLocalTransformData(LocalTransformData);
     }
 }

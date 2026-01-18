@@ -133,6 +133,7 @@ namespace ge
             float GetMagnitude() const;
             MVector3 GetNormalized() const;
             MVector3 GetRotatedBy(const MQuaternion& Quaternion) const;
+            MVector3 GetStretchedBy(const MVector3& Vector2) const;
             MVector3 GetCrossProduct(const MVector3& Vector2) const;
             void TransformPosition(const MMatrix4x4& Matrix);
         };
@@ -211,7 +212,7 @@ namespace ge
             {
             };
 
-            static MTransformData Identity() { return MTransformData(MVector3::ZeroVector(), MQuaternion::Identity(), MVector3(1.0, 1.0, 1.0)); }
+            static MTransformData Identity() { return MTransformData(MVector3::ZeroVector(), MQuaternion::Identity(), MVector3(1.0f, 1.0f, 1.0f)); }
             
             static MTransformData GetRelativeTransform(const MTransformData& ParentGlobal, const MTransformData& ChildGlobal);
             

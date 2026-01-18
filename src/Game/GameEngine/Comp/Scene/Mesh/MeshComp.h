@@ -102,7 +102,7 @@ namespace ge
 		bool bIsVisible = true;
 		bool bIsOcclusionPermitted = false;
 		bool bIsWireFrame = false;
-
+		float ZCameraShrink = -2000.0f;
 	protected:
 		std::vector<FRenderDataLine> RenderDataLines;
 		std::vector<FRenderDataTri> RenderDataTris;
@@ -122,12 +122,12 @@ namespace ge
 		virtual void BuildRenderDataBuffer();
 
 	public:
-		bool GetIsVisible() const;
-		bool GetIsOcclusionPermitted() const;
-		void SetIsVisible(bool bIsVisible);
-		void SetIsOcclusionPermitted(bool bIsOcclusionPermitted);
-		const std::vector<FRenderDataLine>& GetRenderDataLines() const;
-		const std::vector<FRenderDataTri>& GetRenderDataTris() const;
+		virtual bool GetIsVisible() const;
+		virtual bool GetIsOcclusionPermitted() const;
+		virtual void SetIsVisible(bool bIsVisible);
+		virtual void SetIsOcclusionPermitted(bool bIsOcclusionPermitted);
+		virtual const std::vector<FRenderDataLine>& GetRenderDataLines() const;
+		virtual const std::vector<FRenderDataTri>& GetRenderDataTris() const;
 
 	private:
 		void FreeFrameRenderData();

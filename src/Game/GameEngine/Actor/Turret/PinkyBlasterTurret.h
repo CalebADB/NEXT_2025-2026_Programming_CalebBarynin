@@ -6,8 +6,6 @@
 #include "GameEngine/Actor/Turret/Turret.h"
 
 #include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
-#include "GameEngine/Actor/Projectile/GolfBall.h"
-#include "GameEngine/Actor/Planet/SpherePlanet/SpherePlanet.h"
 
 namespace ge
 {
@@ -15,28 +13,28 @@ namespace ge
 	{
 	private:
 		GSphereShapeComp* SphereShapeComp = nullptr;
+		float SphereShapeOffset = 1.0f;
 
-		bool bIsBallHoled = false;
 
 	public:
-		APinkyBlasterTurret(const std::string& Name)
+		APinkyBlasterTurret(const std::string & Name)
 			:
 			ATurret(Name)
 		{
 		};
 
 		virtual void Begin();
-		void Initialize(AGolfBall* GolfBall, ASpherePlanet* SpherePlanet, math::MVector3 Velocity);
+		void Initialize();
 
 	public:
-		bool GetIsBallHoled() { return bIsBallHoled; };
+
 
 	protected:
 		virtual void Update(float deltaTime);
 		virtual void Render();
 
 	private:
-		void BuildPlanetOffset(float PlanetRadius);
+
 	};
 };
 

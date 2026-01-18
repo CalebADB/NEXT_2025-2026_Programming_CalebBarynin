@@ -3,7 +3,7 @@
 
 #include <map>
 
-#include "GameEngine/Comp/Manager/Game/GameLevel.h"
+#include "GameEngine/Level/GameLevel.h"
 
 #include "GameEngine/Comp/Manager/Game/GameData.h"
 #include "GameEngine/Actor/Player/Wheatley.h"

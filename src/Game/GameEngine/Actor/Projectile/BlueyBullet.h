@@ -13,8 +13,6 @@ namespace ge
 	class ABlueyBullet : public ABullet
 	{
 	private:
-		GSphereShapeComp* SphereShapeComp = nullptr;
-		APlanet* LastPlanet = nullptr;
 
 	public:
 		ABlueyBullet(const std::string& Name)
@@ -24,6 +22,7 @@ namespace ge
 		};
 
 		virtual void Begin();
+
 		void Initialize(math::MVector3 Velocity);
 
 	protected:
@@ -31,11 +30,10 @@ namespace ge
 		virtual void Render();
 
 	public:
-		APlanet* GetLastPlanet();
-		void SetLastPlanet(APlanet* LastPlanet);
+
 
 	private:
-		void HandleLastPlanet();
+
 
 	};
 };

@@ -13,9 +13,9 @@ namespace ge
         PhysicalComp->AddShape(SphereShapeComp);
     }
 
-    void ABullet::Initialize(math::MVector3 Velocity)
+    void ABullet::Initialize(float Radius, math::MVector3 Velocity)
     {
-        float Radius = 0.5f;
+        this->Radius = Radius;
         AProjectile::Initialize(0.3f, Velocity, Radius);
 
         SphereShapeComp->Initialize(Radius, true, math::MVector3::GetColorWhite(), false);
@@ -25,34 +25,9 @@ namespace ge
     {
         AProjectile::Update(deltaTime);
 
-        HandleLastPlanet();
     }
     void ABullet::Render()
     {
         AProjectile::Render();
-    }
-    APlanet* ABullet::GetLastPlanet()
-    {        
-        return LastPlanet;
-    }
-    void ABullet::SetLastPlanet(APlanet* Planet)
-    {
-        LastPlanet = Planet;
-    }
-
-    void ABullet::HandleLastPlanet()
-    {
-        GPlanetPhysicalComp* EmbarkedPlanetPhysicalComp = PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp();
-        if (EmbarkedPlanetPhysicalComp == nullptr)
-        {
-            return;
-        }
-
-        APlanet* EmbarkedPlanet = (APlanet*)(EmbarkedPlanetPhysicalComp->GetActorRoot());
-
-        if (EmbarkedPlanet != nullptr)
-        {
-            LastPlanet = EmbarkedPlanet;
-        }
     }
 };

@@ -9,7 +9,7 @@
 #include "GameEngine/Comp/Manager/UI/UIManager.h"
 #include "GameEngine/Comp/Manager/Render/RenderManager.h"
 #include "GameEngine/Comp/Input/PlayerControllerComp.h"
-#include "GameEngine/Comp/Manager/Game/GameLevel.h"
+#include "GameEngine/Level/GameLevel.h"
 
 namespace ge
 {

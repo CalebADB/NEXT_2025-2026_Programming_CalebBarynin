@@ -61,6 +61,10 @@ namespace ge
             }
             return MVector3(ResultQuaternion.X, ResultQuaternion.Y, ResultQuaternion.Z) * GetMagnitude();
         }
+        MVector3 MVector3::GetStretchedBy(const MVector3& Vector2) const
+        {
+            return MVector3(X * Vector2.X, Y * Vector2.Y, Z * Vector2.Z);
+        }
         MVector3 MVector3::GetCrossProduct(const MVector3& Vector2) const
         {
             return MVector3(

@@ -4,110 +4,69 @@
 
 namespace ge
 {
-	void GTurretTrackComp::Initialize(GCameraComp* CameraComp, GPlanetNavigationComp* PlanetNavigationComp)
+	void GTurretTrackComp::Begin()
 	{
-		this->CameraComp = CameraComp;
-		this->PlanetNavigationComp = PlanetNavigationComp;
+		GComp::Begin();
+
+		TorusShapeComp = GAMEWORLD->NewComp<GTorusShapeComp>(std::string("GolfBallShapeComp"));
+		AttachComp(this, TorusShapeComp);
+	}
+
+
+	void GTurretTrackComp::Initialize(float Radius, float PlanetDisplacement, math::MVector3 Color)
+	{
+		this->Radius = Radius;
+		this->PlanetDisplacement = PlanetDisplacement;
+
+		TorusShapeComp->Initialize(Radius + PlanetDisplacement, true, Color, false);
+
+		math::MTransformData TransformData = TorusShapeComp->GetLocalTransformData();
+		TransformData.Stretch(math::MVector3(1.0f, 1.0f, 0.1f));
+		TorusShapeComp->SetLocalTransformData(TransformData);
 	}
 
 	void GTurretTrackComp::Update(float deltaTime)
 	{
 		GComp::Update(deltaTime);
 
-		HandleIsOnValidLaunchPlanet();
-		HandleGolfBall(deltaTime);
+		UpdateTurrets(deltaTime);
 	}
 
-	bool GTurretTrackComp::AttemptPickUpGolfBall(GPhysicalComp* PhysicalComp)
+	void GTurretTrackComp::AddBlueyTurret(ATurret* Turret, math::MVector3 PlayerPlacement)
 	{
-		if(bIsHoldingGolfBall)
-		{
-			return false;
-		}
+		FBlueyTurretData BlueyTurretData = FBlueyTurretData();
 
-		AGolfBall* GolfBall = (AGolfBall*)(PhysicalComp->GetActorRoot());
+		((AActor*)GetActorRoot())->AttachActor(Turret);
 
-		if (GolfBall == nullptr)
-		{
-			return false;
-		}
+		BlueyTurretData.Turret = Turret;
 
-		LaunchPlanet = GolfBall->GetLastPlanet();
-
-		GolfBall->Destroy();
-		bIsHoldingGolfBall = true;
-
-		return true;
+		math::MVector3 PlacementDirection = math::MVector3::ProjectOntoPlane(PlayerPlacement, Axis).GetNormalized();		
+		BlueyTurretData.SphericalLocation = math::MQuaternion::RotationFromVectorToVector(TrackOrigin, PlacementDirection).GetNormalized();
+		
+		BlueyTurrets.push_back(BlueyTurretData);
 	}
 
-	void GTurretTrackComp::SetMaxThrowMagnitude(float MaxThrowMagnitude)
+	void GTurretTrackComp::UpdateTurrets(float deltaTime)
 	{
-		this->MaxThrowMagnitude = MaxThrowMagnitude;
+		UpdateBlueyTurrets(deltaTime);
+		UpdatePinkyTurrets(deltaTime);
 	}
-
-	void GTurretTrackComp::SetWindUpRate(float WindUpRate)
+	
+	void GTurretTrackComp::UpdateBlueyTurrets(float deltaTime)
 	{
-		this->WindUpRate = WindUpRate;
-	}
+		for (int Idx = 0; Idx < BlueyTurrets.size(); Idx++)
+		{	
+			math::MTransformData TransformData = math::MTransformData::Identity();
 
-	void GTurretTrackComp::HandleIsOnValidLaunchPlanet()
+			TransformData.Rotation = BlueyTurrets[Idx].SphericalLocation;
+			TransformData.Position = (TrackOrigin * Radius).GetRotatedBy(TransformData.Rotation);
+
+			BlueyTurrets[Idx].Turret->SetLocalTransformData(TransformData);
+		}
+	}
+	
+	void GTurretTrackComp::UpdatePinkyTurrets(float deltaTime)
 	{
-		if (LaunchPlanet == nullptr
-			||
-			PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp()->GetActorRoot() == nullptr)
-		{
-			bIsOnValidLaunchPlanet = false;
-		}
-		else if (LaunchPlanet == PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp()->GetActorRoot())
-		{
-			bIsOnValidLaunchPlanet = true;
-		}
-
 	}
-
-	void GTurretTrackComp::HandleGolfBall(float deltaTime)
-	{
-		if (!bIsHoldingGolfBall)
-		{
-			return;
-		}
-
-		if (!bIsOnValidLaunchPlanet)
-		{
-			return;
-		}
-
-		if (App::IsMousePressed(GLUT_LEFT_BUTTON))
-		{
-			ThrowMagnitude += WindUpRate * deltaTime;
-			ThrowMagnitude = fminf(ThrowMagnitude, MaxThrowMagnitude);
-			ThrowMagnitude = fmaxf(ThrowMagnitude, MinThrowMagnitude);
-			if (App::IsKeyPressed(App::KEY_ENTER))
-			{
-				Throw();
-			}
-		}
-		else
-		{
-			ThrowMagnitude = 0;
-		}
-	}
-
-	void GTurretTrackComp::Throw()
-	{
-		math::MQuaternion ForwardRotation = CameraComp->GetGlobalTransformData().Rotation;
-		math::MVector3 ForwardDirection = math::MVector3::ForwardVector().GetRotatedBy(ForwardRotation);
-		math::MVector3 SpawnDisplacement = ForwardDirection * 3;
-
-		AGolfBall* GolfBall = GAMEWORLD->SpawnActor<AGolfBall>("GolfBall", GAMEWORLD, GetGlobalTransformData().Position + SpawnDisplacement, math::MQuaternion::Identity());
-		GolfBall->Initialize(ForwardDirection * ThrowMagnitude);
-		GolfBall->SetLastPlanet(LaunchPlanet);
-		LaunchPlanet = nullptr;
-
-		ThrowCount++;
-		ThrowMagnitude = 0.0f;
-		bIsHoldingGolfBall = false;
-	}
-
 }
 

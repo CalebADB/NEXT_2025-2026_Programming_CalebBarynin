@@ -13,8 +13,7 @@ namespace ge
 	class APinkyBullet : public ABullet
 	{
 	private:
-		GSphereShapeComp* SphereShapeComp = nullptr;
-		APlanet* LastPlanet = nullptr;
+
 
 	public:
 		APinkyBullet(const std::string& Name)
@@ -31,11 +30,10 @@ namespace ge
 		virtual void Render();
 
 	public:
-		APlanet* GetLastPlanet();
-		void SetLastPlanet(APlanet* LastPlanet);
+
 
 	private:
-		void HandleLastPlanet();
+
 
 	};
 };

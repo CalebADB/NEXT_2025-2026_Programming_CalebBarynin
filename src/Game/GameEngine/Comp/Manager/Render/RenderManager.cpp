@@ -159,10 +159,10 @@ namespace ge
 
                 DrawXAtPosition(SphereMeshComp->ScreenSphereCenter.X, SphereMeshComp->ScreenSphereCenter.Y);
                 DrawCircleAtPosition(SphereMeshComp->ScreenSphereCenter.X, SphereMeshComp->ScreenSphereCenter.Y, SphereMeshComp->MaxScreenRadius);
-                //DrawCircleAtPosition(SphereMeshComp->ScreenSphereCenter.X, SphereMeshComp->ScreenSphereCenter.Y, SphereMeshComp->ScreenSphereCenter.X - SphereMeshComp->GetSphereScreenMin().X);
-                //DrawCircleAtPosition(SphereMeshComp->ScreenSphereCenter.X, SphereMeshComp->ScreenSphereCenter.Y, SphereMeshComp->GetSphereScreenMax().X - SphereMeshComp->ScreenSphereCenter.X);
-                //DrawCircleAtPosition(SphereMeshComp->ScreenSphereCenter.X, SphereMeshComp->ScreenSphereCenter.Y, SphereMeshComp->ScreenSphereCenter.Y - SphereMeshComp->GetSphereScreenMin().Y);
-                //DrawCircleAtPosition(SphereMeshComp->ScreenSphereCenter.X, SphereMeshComp->ScreenSphereCenter.Y, SphereMeshComp->GetSphereScreenMax().Y - SphereMeshComp->ScreenSphereCenter.Y);
+                //DrawCircleAtPosition(MeshComp->ScreenSphereCenter.X, MeshComp->ScreenSphereCenter.Y, MeshComp->ScreenSphereCenter.X - MeshComp->GetSphereScreenMin().X);
+                //DrawCircleAtPosition(MeshComp->ScreenSphereCenter.X, MeshComp->ScreenSphereCenter.Y, MeshComp->GetSphereScreenMax().X - MeshComp->ScreenSphereCenter.X);
+                //DrawCircleAtPosition(MeshComp->ScreenSphereCenter.X, MeshComp->ScreenSphereCenter.Y, MeshComp->ScreenSphereCenter.Y - MeshComp->GetSphereScreenMin().Y);
+                //DrawCircleAtPosition(MeshComp->ScreenSphereCenter.X, MeshComp->ScreenSphereCenter.Y, MeshComp->GetSphereScreenMax().Y - MeshComp->ScreenSphereCenter.Y);
             }
         }
 

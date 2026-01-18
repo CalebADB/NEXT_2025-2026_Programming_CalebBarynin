@@ -10,11 +10,17 @@
 
 namespace ge
 {
+	enum struct EBulletType
+	{
+		BlueyBlaster,
+		Null
+	};
+
 	class ABullet : public AProjectile
 	{
 	private:
 		GSphereShapeComp* SphereShapeComp = nullptr;
-		APlanet* LastPlanet = nullptr;
+		float Radius = 0.0f;
 
 	public:
 		ABullet(const std::string& Name)
@@ -24,18 +30,16 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(math::MVector3 Velocity);
+		void Initialize(float Radius, math::MVector3 Velocity);
 
 	protected:
 		virtual void Update(float deltaTime);
 		virtual void Render();
 
 	public:
-		APlanet* GetLastPlanet();
-		void SetLastPlanet(APlanet* LastPlanet);
 
 	private:
-		void HandleLastPlanet();
+
 
 	};
 };

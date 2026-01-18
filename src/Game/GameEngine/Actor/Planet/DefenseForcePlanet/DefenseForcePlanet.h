@@ -7,12 +7,15 @@
 
 #include "GameEngine/Comp/Physics/OrbitComp.h"
 
+#include "GameEngine/Comp/Scene/Turret/TurretTrackComp.h"
+
 namespace ge
 {
 	class ADefenseForcePlanet : public ASpherePlanet
 	{
 	private:
-		GOrbitComp* OrbitComp = nullptr;
+		GTurretTrackComp* TurretTrackComp = nullptr;
+		float TurretTrackDisplacement = 0.2f;
 
 	public:
 		ADefenseForcePlanet(const std::string& Name)
@@ -22,10 +25,10 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(
-			float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color, 
-			float OrbitRadius, float OrbitAngularSpeed, float OrbitAngularDistance, math::MVector3 OrbitAxis
-		);
+		void Initialize(float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color);
+
+		GTurretTrackComp* GetTurretTrackComp();
+
 	protected:
 		virtual void Update(float deltaTime);
 

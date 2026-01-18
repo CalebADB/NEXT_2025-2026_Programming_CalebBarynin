@@ -2,6 +2,9 @@
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
+#include "GameEngine/Level/DefenseForceLevel/DefenseForceDebugLevel1.h"
+#include "GameEngine/Level/DefenseForceLevel/DefenseForceLevel1.h"
+
 namespace ge
 {
 	void GGameManagerComp::Begin()
@@ -268,7 +271,7 @@ namespace ge
 		switch (GameLevelTitle)
 		{
 		case EGameLevelType::Debug1:
-			GameLevel = GAMEWORLD->NewObject<GDebug1GameLevel>("Debug1GameLevel"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel1>("GDefenseForceDebugLevel1"); break;
 		case EGameLevelType::Debug2:
 			GameLevel = GAMEWORLD->NewObject<GDebug2GameLevel>("Debug2GameLevel"); break;			
 		case EGameLevelType::Debug3:

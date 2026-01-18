@@ -6,9 +6,9 @@ namespace ge
 {
     void GShapeComp::Initialize(bool bIsVisible, math::MVector3 Color)
     {
-        if (SphereMeshComp != nullptr)
+        if (MeshComp != nullptr)
         {
-            SphereMeshComp->SetIsVisible(bIsVisible);
+            MeshComp->SetIsVisible(bIsVisible);
         }
 
         this->Color = Color;
@@ -21,9 +21,9 @@ namespace ge
 
     bool GShapeComp::GetIsVisible() const
     {
-        if (SphereMeshComp != nullptr)
+        if (MeshComp != nullptr)
         {
-            return SphereMeshComp->GetIsVisible();
+            return MeshComp->GetIsVisible();
         }
 
         return false;
@@ -39,8 +39,8 @@ namespace ge
     {
         GShapeComp::Begin();
 
-        SphereMeshComp = GAMEWORLD->NewComp<GSphereMeshComp>("SphereMeshComp");
-        AttachComp(this, SphereMeshComp);
+        MeshComp = GAMEWORLD->NewComp<GSphereMeshComp>("SphereMeshComp");
+        AttachComp(this, MeshComp);
     }
 
     void GSphereShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
@@ -49,12 +49,102 @@ namespace ge
 
         this->Radius = Radius;
 
-        SphereMeshComp->SetLocalTransformData(math::MTransformData(math::MVector3(0, 0, 0), math::MQuaternion::Identity(), math::MVector3(Radius, Radius, Radius)));
-        SphereMeshComp->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+        ((GSphereMeshComp*) MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+    }
+
+    float GSphereShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
+    {
+        return (GlobalPosition - GetGlobalTransformData().Position).GetMagnitude() - Radius;
     }
 
 
-    float GSphereShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
+    void GCubeShapeComp::Begin()
+    {
+        GShapeComp::Begin();
+
+        MeshComp = GAMEWORLD->NewComp<GCubeMeshComp>("CubeMeshComp");
+        AttachComp(this, MeshComp);
+    }
+
+    void GCubeShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    {
+        GShapeComp::Initialize(bIsVisible, Color);
+
+        this->Radius = Radius;
+
+        ((GCubeMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+    }
+
+    float GCubeShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
+    {
+        return (GlobalPosition - GetGlobalTransformData().Position).GetMagnitude() - Radius;
+    }
+
+
+    void GCylinderShapeComp::Begin()
+    {
+        GShapeComp::Begin();
+
+        MeshComp = GAMEWORLD->NewComp<GCylinderMeshComp>("CylinderMeshComp");
+        AttachComp(this, MeshComp);
+    }
+
+    void GCylinderShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    {
+        GShapeComp::Initialize(bIsVisible, Color);
+
+        this->Radius = Radius;
+
+        ((GCylinderMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+    }
+
+    float GCylinderShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
+    {
+        return (GlobalPosition - GetGlobalTransformData().Position).GetMagnitude() - Radius;
+    }
+
+
+    void GConeShapeComp::Begin()
+    {
+        GShapeComp::Begin();
+
+        MeshComp = GAMEWORLD->NewComp<GConeMeshComp>("ConeMeshComp");
+        AttachComp(this, MeshComp);
+    }
+
+    void GConeShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    {
+        GShapeComp::Initialize(bIsVisible, Color);
+
+        this->Radius = Radius;
+
+        ((GConeMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+    }
+
+    float GConeShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
+    {
+        return (GlobalPosition - GetGlobalTransformData().Position).GetMagnitude() - Radius;
+    }
+
+
+    void GTorusShapeComp::Begin()
+    {
+        GShapeComp::Begin();
+
+        MeshComp = GAMEWORLD->NewComp<GTorusMeshComp>("TorusMeshComp");
+        AttachComp(this, MeshComp);
+    }
+
+    void GTorusShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    {
+        GShapeComp::Initialize(bIsVisible, Color);
+
+        this->Radius = Radius;
+
+        ((GTorusMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+    }
+
+    float GTorusShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
     {
         return (GlobalPosition - GetGlobalTransformData().Position).GetMagnitude() - Radius;
     }

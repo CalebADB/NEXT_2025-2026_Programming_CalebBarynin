@@ -7,19 +7,23 @@
 
 #include "GameEngine/Actor/Actor.h"
 
-#include "GameEngine/Comp/Physics/PhysicalComp.h"
+#include "GameEngine/Comp/Scene/Turret/TurretMuzzleComp.h"
+#include "GameEngine/Actor/Projectile/Bullet.h"
+
 
 namespace ge
 {
 	class ATurret : public AActor
 	{
 	private:
-		bool bIsColliding = false;
-		std::vector<GPhysicalComp*> MarkedPhysicalComps = {};
-		std::vector<std::string> MarkedActorNames = {};
+		GTurretMuzzleComp* MuzzleComp = nullptr;
+
+		EBulletType BulletType = EBulletType::Null;
+		float ReloadPeriod = 0.0f;
+		float ReloadingTime = 0.0f;
 
 	protected:
-		GTriggerPhysicalComp* PhysicalComp = nullptr;
+
 
 	public:
 		ATurret(const std::string& Name)
@@ -29,18 +33,20 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(math::MVector3 Velocity);
+		void Initialize(math::MVector3 MuzzleDisplacment, EBulletType BulletType, float ReloadPeriod, float ExitSpeed);
 
 	protected:
 		virtual void Update(float deltaTime);
 		virtual void Render();
 
 	public:
-		void ResetCollision();
-		void AddMarkedPhysicalComps(GPhysicalComp* PhysicalComp);
-		void AddMarkedActorNames(std::string ActorName);
-		void CheckMarkedPhysicalComps(GPhysicalComp* PhysicalComp);
-		bool GetIsColliding();
+
+	protected:
+
+
+	private:
+
+
 
 	};
 };
