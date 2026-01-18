@@ -8,7 +8,7 @@
 
 #include "GameEngine/Comp/Manager/Manager.h"
 
-#include "GameEngine/Comp/Input/PlayerControllerComp.h"
+#include "GameEngine/Comp/Input/PlayerInputComp.h"
 #include "GameEngine/Comp/Physics/PhysicalComp.h"
 #include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
 #include "GameEngine/Comp/Physics/GravityWellComp.h"
@@ -19,7 +19,7 @@ namespace ge
 	class GPhysicsManagerComp : public GManagerComp
 	{
 	private:
-		std::list<GPlayerControllerComp*> PlayerControllerComps;
+		std::list<GPlayerInputComp*> PlayerInputComps;
 		std::vector<GPhysicalComp*> PhysicalComps;
 		std::list<GPlanetNavigationComp*> PlanetNavigationComps;
 		std::list<GGravityWellComp*> GravityWellComps;
@@ -36,12 +36,12 @@ namespace ge
 		virtual void Destroy();
 
 	public:
-		void AddPlayerControllerComp(GPlayerControllerComp* PlayerControllerComp);
+		void AddPlayerInputComp(GPlayerInputComp* PlayerInputComp);
 		void AddPhysicalComp(GPhysicalComp* PhysicalComp);
 		void AddPlanetNavigationComp(GPlanetNavigationComp* PlanetNavigationComp);
 		void AddGravityWellComp(GGravityWellComp* GravityWellComp);
 
-		void RemovePlayerControllerComp(GPlayerControllerComp* PlayerControllerComp);
+		void RemovePlayerInputComp(GPlayerInputComp* PlayerInputComp);
 		void RemovePhysicalComp(GPhysicalComp* PhysicalComp);
 		void RemovePlanetNavigationComp(GPlanetNavigationComp* PlanetNavigationComp);
 		void RemoveGravityWellComp(GGravityWellComp* GravityWellComp);

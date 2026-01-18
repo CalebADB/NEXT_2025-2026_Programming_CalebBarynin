@@ -5,7 +5,7 @@
 
 #include "GameEngine/Comp/Manager/Manager.h"
 
-#include "GameEngine/Comp/Input/PlayerControllerComp.h"
+#include "GameEngine/Comp/Input/PlayerInputComp.h"
 #include "GameEngine/Comp/UI/Overlay/UIOverlayComp.h"
 
 namespace ge

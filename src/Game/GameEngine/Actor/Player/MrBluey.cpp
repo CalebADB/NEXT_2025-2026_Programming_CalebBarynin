@@ -45,15 +45,15 @@ namespace ge
 
 	void AMrBluey::SetJetpackThrust(float JetpackThrust)
 	{
-		APlayer::ControllerComp->SetSpaceForce(JetpackThrust);
+		APlayer::InputComp->SetSpaceForce(JetpackThrust);
 	}
 	void AMrBluey::SetSpaceBootsImpulse(float JetpackThrust)
 	{
-		APlayer::ControllerComp->SetJumpImpulseFactor(JetpackThrust);
+		APlayer::InputComp->SetJumpImpulseFactor(JetpackThrust);
 	}
 	void AMrBluey::SetSpaceBootsSpeed(float SurfaceThrust)
 	{
-		APlayer::ControllerComp->SetSurfaceForce(SurfaceThrust);
+		APlayer::InputComp->SetSurfaceForce(SurfaceThrust);
 	}
 	void AMrBluey::UpgradeFuelTank(float Price, int NewVersion, float NewMaxFuelLevel)
 	{
@@ -134,11 +134,11 @@ namespace ge
 
 		if (GameData->Wheatley.FuelLevel <= 0.0f)
 		{
-			ControllerComp->SetIsSpaceForceApplied(false);
+			InputComp->SetIsSpaceForceApplied(false);
 			return;
 		}
 
-		float JetpackFrameAcceleration = ControllerComp->GetFrameAcceleration();
+		float JetpackFrameAcceleration = InputComp->GetFrameAcceleration();
 		float FuelVolumeUsed = (JetpackFrameAcceleration / GameData->Wheatley.FuelEfficiency) * deltaTime;
 		GameData->Wheatley.FuelLevel -= FuelVolumeUsed;
 	}

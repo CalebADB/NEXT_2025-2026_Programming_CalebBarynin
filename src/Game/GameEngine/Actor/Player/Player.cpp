@@ -19,8 +19,8 @@ namespace ge
         CameraComp = GAMEWORLD->NewComp<GCameraComp>(std::string("CameraComp"));
         AttachComp(this, CameraComp);
 
-        ControllerComp = GAMEWORLD->NewComp<GPlayerControllerComp>(std::string("PlayerControllerComp"));
-        AttachComp(this, ControllerComp);
+        InputComp = GAMEWORLD->NewComp<GPlayerInputComp>(std::string("PlayerInputComp"));
+        AttachComp(this, InputComp);
 
         PlayerArmComp = GAMEWORLD->NewComp<GPlayerArmComp >(std::string("PlayerArmComp"));
         AttachComp(this, PlayerArmComp);
@@ -34,7 +34,7 @@ namespace ge
     {
         PhysicalComp->Initialize(Mass, Velocity);
         PlanetNavigationComp->Initialize(PhysicalComp, PlayerRadius);
-        ControllerComp->Initialize(CameraComp, PhysicalComp, PlanetNavigationComp, ParticleEffect);
+        InputComp->Initialize(CameraComp, PhysicalComp, PlanetNavigationComp, ParticleEffect);
         ShapeComp->Initialize(PlayerRadius, true, Color, true);
         PlayerArmComp->Initialize(CameraComp, PlanetNavigationComp);
     }
@@ -76,7 +76,7 @@ namespace ge
 
     void APlayer::SetInputType(EGameInputType GameInputType)
     {
-        ControllerComp->SetInputType(GameInputType);
+        InputComp->SetInputType(GameInputType);
         GetActiveCamera()->SetCameraInputType(GameInputType);
     }
 

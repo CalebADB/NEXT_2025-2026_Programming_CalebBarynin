@@ -1,5 +1,5 @@
-#ifndef _GPLAYERCONTROLLER_H
-#define _GPLAYERCONTROLLER_H
+#ifndef _GPLAYERINPUTCOMP_H
+#define _GPLAYERINPUTCOMP_H
 
 #include "GameEngine/Utilities/UtilitiesMath.h"
 
@@ -13,7 +13,7 @@
 
 namespace ge
 {
-    class GPlayerControllerComp : public GComp
+    class GPlayerInputComp : public GComp
     {
     protected:
         GCameraComp* CameraComp = nullptr;
@@ -39,7 +39,7 @@ namespace ge
         float JumpImpulseFactor = 0;
 
     public:
-        GPlayerControllerComp(const std::string& Name)
+        GPlayerInputComp(const std::string& Name)
             :
             GComp(Name)
         {}
@@ -78,4 +78,4 @@ namespace ge
     };
 }
 
-#endif // _GPLAYERCONTROLLER_H
+#endif // _GPLAYERINPUTCOMP_H

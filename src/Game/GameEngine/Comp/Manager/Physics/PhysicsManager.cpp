@@ -24,9 +24,9 @@ namespace ge
 
         GManagerComp::Destroy();
     }
-    void GPhysicsManagerComp::AddPlayerControllerComp(GPlayerControllerComp* PlayerControllerComp)
+    void GPhysicsManagerComp::AddPlayerInputComp(GPlayerInputComp* PlayerInputComp)
     {
-        PlayerControllerComps.push_back(PlayerControllerComp);
+        PlayerInputComps.push_back(PlayerInputComp);
     }
     void GPhysicsManagerComp::AddPhysicalComp(GPhysicalComp* PhysicalComp)
     {
@@ -44,24 +44,24 @@ namespace ge
         GravityWellComps.push_back(GravityWellComp);
     }
 
-    void GPhysicsManagerComp::RemovePlayerControllerComp(GPlayerControllerComp* PlayerControllerComp)
+    void GPhysicsManagerComp::RemovePlayerInputComp(GPlayerInputComp* PlayerInputComp)
     {
         // Iterator for the vector
-        auto it = PlayerControllerComps.begin();
+        auto it = PlayerInputComps.begin();
 
         // Iterate through the vector
-        while (it != PlayerControllerComps.end())
+        while (it != PlayerInputComps.end())
         {
-            if (*it == PlayerControllerComp)
+            if (*it == PlayerInputComp)
             {
-                PlayerControllerComps.erase(it);
+                PlayerInputComps.erase(it);
 
                 return;
             }
             it++;
         }
 
-        debug::Output(debug::EOutputType::Always, "ERROR: PlayerControllerComp_%s was not in PlayerControllerComps", PlayerControllerComp->GetCharName());
+        debug::Output(debug::EOutputType::Always, "ERROR: PlayerInputComp_%s was not in PlayerInputComps", PlayerInputComp->GetCharName());
     }
 
     void GPhysicsManagerComp::RemovePhysicalComp(GPhysicalComp* PhysicalComp)
@@ -124,23 +124,23 @@ namespace ge
 
     void GPhysicsManagerComp::HandleForces(float deltaTime)
     {
-        for (GPlayerControllerComp* PlayerControllerComp : PlayerControllerComps)
+        for (GPlayerInputComp* PlayerInputComp : PlayerInputComps)
         {
-            math::MVector3 PlayerControllerPosition = PlayerControllerComp->GetGlobalTransformData().Position;
-            math::MVector3 GravityAtPosition = GetGravityAtPosition(PlayerControllerPosition);
+            math::MVector3 PlayerInputPosition = PlayerInputComp->GetGlobalTransformData().Position;
+            math::MVector3 GravityAtPosition = GetGravityAtPosition(PlayerInputPosition);
             math::MVector3 FlippedGravity = math::MVector3::GetInverse(GravityAtPosition);
             math::MVector3 LocalUp = FlippedGravity.GetNormalized();
             if (math::MVector3::IsValid(LocalUp))
             {
-                PlayerControllerComp->SetLocalUp(LocalUp);
+                PlayerInputComp->SetLocalUp(LocalUp);
             }
 
-            PlayerControllerComp->ApplyInputAcceleration();
+            PlayerInputComp->ApplyInputAcceleration();
 
-            if (PlayerControllerComp->IsJumpQueued())
+            if (PlayerInputComp->IsJumpQueued())
             {
-                GPlanetNavigationComp* PlanetNavigationComp = ((APlayer*)(PlayerControllerComp->GetActorRoot()))->PlanetNavigationComp;
-                PlanetNavigationComp->Disembark(PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp(), PlayerControllerComp->GetJumpImpulseAcceleration());
+                GPlanetNavigationComp* PlanetNavigationComp = ((APlayer*)(PlayerInputComp->GetActorRoot()))->PlanetNavigationComp;
+                PlanetNavigationComp->Disembark(PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp(), PlayerInputComp->GetJumpImpulseAcceleration());
             }
         }
 

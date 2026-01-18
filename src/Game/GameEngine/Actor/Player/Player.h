@@ -9,7 +9,7 @@
 #include "GameEngine/Comp/Physics/PhysicalComp.h"
 #include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
 #include "GameEngine/Comp/Scene/Camera/CameraComp.h"
-#include "GameEngine/Comp/Input/PlayerControllerComp.h"
+#include "GameEngine/Comp/Input/PlayerInputComp.h"
 #include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
 #include "GameEngine/Comp/Physics/PlayerArmComp.h"
 
@@ -30,7 +30,7 @@ namespace ge
 		GSphereShapeComp* ShapeComp = nullptr;
 
 	public:
-		GPlayerControllerComp* ControllerComp = nullptr;
+		GPlayerInputComp* InputComp = nullptr;
 
 		GPlanetNavigationComp* PlanetNavigationComp = nullptr;
 

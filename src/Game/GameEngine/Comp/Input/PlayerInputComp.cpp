@@ -1,44 +1,44 @@
-#include "PlayerControllerComp.h"
+#include "PlayerInputComp.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
 namespace ge
 {
-	void GPlayerControllerComp::Initialize(GCameraComp* CameraComp, GPhysicalComp* PhysicalComp, GPlanetNavigationComp* PlanetNavigationComp, AParticleEffect* ParticleEffect)
+	void GPlayerInputComp::Initialize(GCameraComp* CameraComp, GPhysicalComp* PhysicalComp, GPlanetNavigationComp* PlanetNavigationComp, AParticleEffect* ParticleEffect)
 	{
 		this->CameraComp = CameraComp;
 		this->PhysicalComp = PhysicalComp;
 		this->PlanetNavigationComp = PlanetNavigationComp;
 		this->ParticleEffect = ParticleEffect;
 
-		GAMEWORLD->PhysicsManagerComp->AddPlayerControllerComp(this);
+		GAMEWORLD->PhysicsManagerComp->AddPlayerInputComp(this);
 	}
 
-	void GPlayerControllerComp::Update(float deltaTime)
+	void GPlayerInputComp::Update(float deltaTime)
 	{
 		GComp::Update(deltaTime);
 
 		UpdateFrameAcceleration();
 	}
 
-	void GPlayerControllerComp::Destroy()
+	void GPlayerInputComp::Destroy()
 	{
-		GAMEWORLD->PhysicsManagerComp->RemovePlayerControllerComp(this);
+		GAMEWORLD->PhysicsManagerComp->RemovePlayerInputComp(this);
 
 		GComp::Destroy();
 	}
 
-	void GPlayerControllerComp::SetInputType(EGameInputType GameInputType)
+	void GPlayerInputComp::SetInputType(EGameInputType GameInputType)
 	{
 		this->GameInputType = GameInputType;
 	}
 
-	void GPlayerControllerComp::SetLocalUp(math::MVector3 LocalUp)
+	void GPlayerInputComp::SetLocalUp(math::MVector3 LocalUp)
 	{
 		this->LocalUp = LocalUp;
 	}
 
-	void GPlayerControllerComp::ApplyInputAcceleration()
+	void GPlayerInputComp::ApplyInputAcceleration()
 	{
 		switch (PhysicalComp->GetPhysicsType())
 		{
@@ -56,40 +56,40 @@ namespace ge
 		}
 	}
 
-	math::MVector3 GPlayerControllerComp::GetJumpImpulseAcceleration()
+	math::MVector3 GPlayerInputComp::GetJumpImpulseAcceleration()
 	{
 		bIsJumpQueued = false;
 
 		return math::MVector3::UpVector().GetRotatedBy(GetGlobalTransformData().Rotation) * JumpImpulseFactor;
 	}
 
-	float GPlayerControllerComp::GetFrameAcceleration()
+	float GPlayerInputComp::GetFrameAcceleration()
 	{
 		return FrameAcceleration.GetMagnitude();
 	}
 
-	void GPlayerControllerComp::SetIsSpaceForceApplied(bool bIsSpaceForceApplied)
+	void GPlayerInputComp::SetIsSpaceForceApplied(bool bIsSpaceForceApplied)
 	{
 		this->bIsSpaceForceApplied = bIsSpaceForceApplied;
 	}
 
-	void GPlayerControllerComp::SetSpaceForce(float SpaceForce)
+	void GPlayerInputComp::SetSpaceForce(float SpaceForce)
 	{
 		this->SpaceForce = SpaceForce;
 	}
 
-	void GPlayerControllerComp::SetJumpImpulseFactor(float JumpImpulseFactor)
+	void GPlayerInputComp::SetJumpImpulseFactor(float JumpImpulseFactor)
 	{
 		this->JumpImpulseFactor = JumpImpulseFactor;
 	}
 
-	void GPlayerControllerComp::SetSurfaceForce(float SurfaceForce)
+	void GPlayerInputComp::SetSurfaceForce(float SurfaceForce)
 	{
 		this->SurfaceForce = SurfaceForce;
 	}
 
 
-	void GPlayerControllerComp::UpdateFrameAcceleration()
+	void GPlayerInputComp::UpdateFrameAcceleration()
 	{
 		FrameAcceleration = math::MVector3::ZeroVector();
 		
@@ -179,7 +179,7 @@ namespace ge
 		//PhysicalComp->AddLinearImpulse(nullptr, FrameAcceleration);
 	}
 
-	void GPlayerControllerComp::GetFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
+	void GPlayerInputComp::GetFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
 	{
 		if (App::IsKeyPressed(App::KEY_A)) // A Key
 		{
@@ -199,7 +199,7 @@ namespace ge
 		}
 	}
 
-	void GPlayerControllerComp::GetSpaceFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
+	void GPlayerInputComp::GetSpaceFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
 	{
 		if (App::IsKeyPressed(App::KEY_Q)) // Q Key
 		{
@@ -211,7 +211,7 @@ namespace ge
 		}
 	}
 
-	void GPlayerControllerComp::GetPlanetSurfaceFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
+	void GPlayerInputComp::GetPlanetSurfaceFrameAccelerationFromCursor(math::MQuaternion ForwardRotation)
 	{
 		if (App::IsKeyPressed(App::KEY_SPACE)) // Space Key
 		{
@@ -219,7 +219,7 @@ namespace ge
 		}
 	}
 
-	void GPlayerControllerComp::GetFrameAccelerationFromController(math::MQuaternion ForwardRotation)
+	void GPlayerInputComp::GetFrameAccelerationFromController(math::MQuaternion ForwardRotation)
 	{
 		if (App::GetController().GetLeftThumbStickX() > ControllerStickDeadZone) // A Key
 		{
@@ -239,7 +239,7 @@ namespace ge
 		}
 	}
 
-	void GPlayerControllerComp::GetSpaceFrameAccelerationFromController(math::MQuaternion ForwardRotation)
+	void GPlayerInputComp::GetSpaceFrameAccelerationFromController(math::MQuaternion ForwardRotation)
 	{
 		if (App::GetController().GetLeftTrigger() > ControllerTriggerDeadZone) // Q Key
 		{
@@ -251,7 +251,7 @@ namespace ge
 		}
 	}
 
-	void GPlayerControllerComp::GetPlanetSurfaceFrameAccelerationFromController(math::MQuaternion ForwardRotation)
+	void GPlayerInputComp::GetPlanetSurfaceFrameAccelerationFromController(math::MQuaternion ForwardRotation)
 	{
 		if (App::GetController().CheckButton(App::BTN_A))
 		{
