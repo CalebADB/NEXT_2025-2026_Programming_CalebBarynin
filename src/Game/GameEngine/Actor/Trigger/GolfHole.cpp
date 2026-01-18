@@ -44,9 +44,9 @@ namespace ge
     {
         static std::mt19937 RnG{ std::random_device{}() };
 
-        float RandRoll = static_cast <float> (rand()) / (static_cast <float> (RAND_MAX / math::M_DEG360));
-        float RandPitch = static_cast <float> (rand()) / (static_cast <float> (RAND_MAX / math::M_DEG360));
-        float RandYaw = static_cast <float> (rand()) / (static_cast <float> (RAND_MAX / math::M_DEG360));
+        float RandRoll = 1.0f;// static_cast <float> (rand()) / (static_cast <float> (RAND_MAX / math::M_DEG360));
+        float RandPitch = 1.0f;//static_cast <float> (rand()) / (static_cast <float> (RAND_MAX / math::M_DEG360));
+        float RandYaw = 1.0f;//static_cast <float> (rand()) / (static_cast <float> (RAND_MAX / math::M_DEG360));
 
         math::MQuaternion RadialCoord = math::MQuaternion::FromEuler(math::MVector3(RandRoll, RandPitch, RandYaw));
         math::MVector3 LocalPosition = math::MVector3::UpVector().GetRotatedBy(RadialCoord) * (PlanetRadius);

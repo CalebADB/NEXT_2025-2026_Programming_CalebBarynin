@@ -80,7 +80,7 @@ namespace ge
 		{
 		}
 		virtual void Begin();
-		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
+		void Initialize(float Length, bool bIsVisible, math::MVector3 Color, bool bIsLengthRadius);
 
 	public:
 		float GetRadius() const { return Radius; }

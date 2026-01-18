@@ -70,7 +70,7 @@ namespace ge
         {
             if (MeshComp->GetIsOcclusionPermitted())
             {
-                AddOccludedMeshData(MeshComp);
+                debug::Output(debug::EOutputType::Always, "Error: GetIsOcclusionPermitted should not be true");
                 continue;
             }
 
@@ -91,7 +91,7 @@ namespace ge
 
             const std::vector<FRenderDataTri>& RenderDataTris = MeshComp->GetRenderDataTris();
 
-            for (int TriIdx = 0; TriIdx < RenderDataTris.size(); TriIdx++)
+            for (int TriIdx = 0; TriIdx < RenderDataTris.size(); TriIdx ++)
             {
                 App::DrawTriangle(
                     RenderDataTris[TriIdx].Vertex1.Point.X, RenderDataTris[TriIdx].Vertex1.Point.Y, RenderDataTris[TriIdx].Vertex1.Point.Z, RenderDataTris[TriIdx].Vertex1.W,
@@ -99,74 +99,10 @@ namespace ge
                     RenderDataTris[TriIdx].Vertex3.Point.X, RenderDataTris[TriIdx].Vertex3.Point.Y, RenderDataTris[TriIdx].Vertex3.Point.Z, RenderDataTris[TriIdx].Vertex3.W,
                     RenderDataTris[TriIdx].Vertex1.Color.X, RenderDataTris[TriIdx].Vertex1.Color.Y, RenderDataTris[TriIdx].Vertex1.Color.Z,
                     RenderDataTris[TriIdx].Vertex2.Color.X, RenderDataTris[TriIdx].Vertex2.Color.Y, RenderDataTris[TriIdx].Vertex2.Color.Z,
-                    RenderDataTris[TriIdx].Vertex3.Color.X, RenderDataTris[TriIdx].Vertex3.Color.Y, RenderDataTris[TriIdx].Vertex3.Color.Z - 0.2f);
+                    RenderDataTris[TriIdx].Vertex3.Color.X - 0.3f, RenderDataTris[TriIdx].Vertex3.Color.Y - 0.3f, RenderDataTris[TriIdx].Vertex3.Color.Z - 0.3f);
 
             }
         }
-
-        for (FOccludedMeshData OccludedMeshData : FrameOccludedMeshDatas)
-        {
-            std::vector<FRenderDataLine> RenderDataLines = OccludedMeshData.MeshComp->GetRenderDataLines();
-
-            for (int LineIdx = 0; LineIdx < RenderDataLines.size(); LineIdx++)
-            {
-                App::DrawLine(
-                    RenderDataLines[LineIdx].Point1.X,
-                    RenderDataLines[LineIdx].Point1.Y,
-                    RenderDataLines[LineIdx].Point2.X,
-                    RenderDataLines[LineIdx].Point2.Y,
-                    RenderDataLines[LineIdx].Color.X,
-                    RenderDataLines[LineIdx].Color.Y,
-                    RenderDataLines[LineIdx].Color.Z);
-
-            }
-
-            std::vector<FRenderDataTri> RenderDataTris = OccludedMeshData.MeshComp->GetRenderDataTris();
-
-            for (int TriIdx = 0; TriIdx < RenderDataTris.size(); TriIdx++)
-            {
-                App::DrawTriangle(
-                    RenderDataTris[TriIdx].Vertex1.Point.X, RenderDataTris[TriIdx].Vertex1.Point.Y, RenderDataTris[TriIdx].Vertex1.Point.Z, RenderDataTris[TriIdx].Vertex1.W,
-                    RenderDataTris[TriIdx].Vertex2.Point.X, RenderDataTris[TriIdx].Vertex2.Point.Y, RenderDataTris[TriIdx].Vertex2.Point.Z, RenderDataTris[TriIdx].Vertex2.W,
-                    RenderDataTris[TriIdx].Vertex3.Point.X, RenderDataTris[TriIdx].Vertex3.Point.Y, RenderDataTris[TriIdx].Vertex3.Point.Z, RenderDataTris[TriIdx].Vertex3.W,
-                    RenderDataTris[TriIdx].Vertex1.Color.X, RenderDataTris[TriIdx].Vertex1.Color.Y, RenderDataTris[TriIdx].Vertex1.Color.Z,
-                    RenderDataTris[TriIdx].Vertex2.Color.X, RenderDataTris[TriIdx].Vertex2.Color.Y, RenderDataTris[TriIdx].Vertex2.Color.Z,
-                    RenderDataTris[TriIdx].Vertex3.Color.X, RenderDataTris[TriIdx].Vertex3.Color.Y, RenderDataTris[TriIdx].Vertex3.Color.Z - 0.2f);
-
-            }
-            GSphereMeshComp* SphereMeshComp = (GSphereMeshComp*)OccludedMeshData.MeshComp;
-
-            bool bShouldDrawBounds = true;
-            for (FSilhouetteNode SilhouetteNodeFirstDegree : SphereMeshComp->SilhouetteNodeTree.Nodes)
-            {
-                DrawTriangle(SilhouetteNodeFirstDegree.TriangleScreenPointA, SilhouetteNodeFirstDegree.TriangleScreenPointB, SilhouetteNodeFirstDegree.TriangleScreenPointC, math::MVector3::GetColorRed());
-                if (bShouldDrawBounds) DrawBounds(SilhouetteNodeFirstDegree.MinBounds.X, SilhouetteNodeFirstDegree.MinBounds.Y, SilhouetteNodeFirstDegree.MaxBounds.X, SilhouetteNodeFirstDegree.MaxBounds.Y, math::MVector3::GetColorGold());
-
-                for (FSilhouetteNode SilhouetteNodeSecondDegree : SilhouetteNodeFirstDegree.Nodes)
-                {
-                    DrawTriangle(SilhouetteNodeSecondDegree.TriangleScreenPointA, SilhouetteNodeSecondDegree.TriangleScreenPointB, SilhouetteNodeSecondDegree.TriangleScreenPointC, math::MVector3::GetColorRed());
-                    if (bShouldDrawBounds) DrawBounds(SilhouetteNodeSecondDegree.MinBounds.X, SilhouetteNodeSecondDegree.MinBounds.Y, SilhouetteNodeSecondDegree.MaxBounds.X, SilhouetteNodeSecondDegree.MaxBounds.Y, math::MVector3::GetColorGold());
-                    bShouldDrawBounds = false;
-                }
-            }
-
-            if (SphereMeshComp != nullptr)
-            {
-                math::MVector2 SphereScreenMin = SphereMeshComp->GetSphereScreenMin();
-                math::MVector2 SphereScreenMax = SphereMeshComp->GetSphereScreenMax();
-
-                App::Print(SphereScreenMin.X, SphereScreenMax.Y, std::string("Z: " + std::to_string(SphereMeshComp->GetSphereZValue())).c_str(), 1.0f, 0.0f, 0.0f);
-
-                DrawXAtPosition(SphereMeshComp->ScreenSphereCenter.X, SphereMeshComp->ScreenSphereCenter.Y);
-                DrawCircleAtPosition(SphereMeshComp->ScreenSphereCenter.X, SphereMeshComp->ScreenSphereCenter.Y, SphereMeshComp->MaxScreenRadius);
-                //DrawCircleAtPosition(MeshComp->ScreenSphereCenter.X, MeshComp->ScreenSphereCenter.Y, MeshComp->ScreenSphereCenter.X - MeshComp->GetSphereScreenMin().X);
-                //DrawCircleAtPosition(MeshComp->ScreenSphereCenter.X, MeshComp->ScreenSphereCenter.Y, MeshComp->GetSphereScreenMax().X - MeshComp->ScreenSphereCenter.X);
-                //DrawCircleAtPosition(MeshComp->ScreenSphereCenter.X, MeshComp->ScreenSphereCenter.Y, MeshComp->ScreenSphereCenter.Y - MeshComp->GetSphereScreenMin().Y);
-                //DrawCircleAtPosition(MeshComp->ScreenSphereCenter.X, MeshComp->ScreenSphereCenter.Y, MeshComp->GetSphereScreenMax().Y - MeshComp->ScreenSphereCenter.Y);
-            }
-        }
-
-        FrameOccludedMeshDatas.clear();
     }
 
     math::MMatrix4x4 GRenderManagerComp::GetViewMatrix() const
@@ -254,50 +190,5 @@ namespace ge
             PointC.X,
             PointC.Y,
             Color.X, Color.Y, Color.Z);
-    }
-    void GRenderManagerComp::AddOccludedMeshData(GMeshComp* MeshComp)
-    {
-        GSphereMeshComp* SphereMeshComp = (GSphereMeshComp*)MeshComp;
-
-        if (SphereMeshComp == nullptr)
-        {
-            debug::Output(debug::EOutputType::Always, "Error: Only SphereMeshComps can be Occluded");
-            return;
-        }
-
-        FOccludedMeshData OccludedMeshData = FOccludedMeshData();
-
-        OccludedMeshData.MeshComp = MeshComp;
-        OccludedMeshData.MeshZValue = SphereMeshComp->GetSphereZValue();
-        OccludedMeshData.ScreenMin = SphereMeshComp->GetSphereScreenMin();
-        OccludedMeshData.ScreenMax = SphereMeshComp->GetSphereScreenMax();
-
-        bool bIsMeshInserted = false;
-        for (int FrameOccludedMeshDataIdx = 0; FrameOccludedMeshDataIdx < FrameOccludedMeshDatas.size(); FrameOccludedMeshDataIdx++)
-        {
-            // Check Z is greater than current idx Z
-            if (FrameOccludedMeshDatas[FrameOccludedMeshDataIdx].MeshZValue
-        >
-                OccludedMeshData.MeshZValue)
-            {
-                if (FrameOccludedMeshDataIdx < FrameOccludedMeshDatas.size() - 1)
-                {
-                    if (FrameOccludedMeshDatas[FrameOccludedMeshDataIdx + 1].MeshZValue < OccludedMeshData.MeshZValue)
-                    {
-                        FrameOccludedMeshDatas.insert(FrameOccludedMeshDatas.begin() + FrameOccludedMeshDataIdx, OccludedMeshData);
-                        return;
-                    }
-                }
-                else
-                {
-                    FrameOccludedMeshDatas.insert(FrameOccludedMeshDatas.begin() + FrameOccludedMeshDataIdx, OccludedMeshData);
-                    return;
-                }
-
-            }
-
-        }
-
-        FrameOccludedMeshDatas.push_back(OccludedMeshData);
     }
 }

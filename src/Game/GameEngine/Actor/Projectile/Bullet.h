@@ -19,8 +19,7 @@ namespace ge
 	class ABullet : public AProjectile
 	{
 	private:
-		GSphereShapeComp* SphereShapeComp = nullptr;
-		float Radius = 0.0f;
+		GSphereShapeComp* ColliderComp = nullptr;
 
 	public:
 		ABullet(const std::string& Name)
@@ -30,7 +29,7 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(float Radius, math::MVector3 Velocity);
+		void Initialize(float Mass, math::MVector3 Velocity, float Radius);
 
 	protected:
 		virtual void Update(float deltaTime);

@@ -8,17 +8,16 @@ namespace ge
     {
         AProjectile::Begin();
 
-        SphereShapeComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("GolfBallShapeComp"));
-        AttachComp(PhysicalComp, SphereShapeComp);
-        PhysicalComp->AddShape(SphereShapeComp);
+        ColliderComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("GolfBallShapeComp"));
+        AttachComp(PhysicalComp, ColliderComp);
+        PhysicalComp->AddShape(ColliderComp);
     }
 
-    void ABullet::Initialize(float Radius, math::MVector3 Velocity)
+    void ABullet::Initialize(float Mass, math::MVector3 Velocity, float Radius)
     {
-        this->Radius = Radius;
-        AProjectile::Initialize(0.3f, Velocity, Radius);
+        AProjectile::Initialize(Mass, Velocity, Radius);
 
-        SphereShapeComp->Initialize(Radius, true, math::MVector3::GetColorWhite(), false);
+        ColliderComp->Initialize(Radius, false, math::MVector3::GetColorMagenta(), false);
     }
 
     void ABullet::Update(float deltaTime)

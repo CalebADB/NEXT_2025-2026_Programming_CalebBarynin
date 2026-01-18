@@ -97,6 +97,8 @@ namespace ge
                 WideString += static_cast<wchar_t>('\n');
 
                 OutputDebugStringW(WideString.c_str());
+
+                Output(EOutputType::ToScreen, "DID YOU FORGET TO BREAKPOINT ALWAYS DEBUG OUTPUT?");
             }
         }
     }

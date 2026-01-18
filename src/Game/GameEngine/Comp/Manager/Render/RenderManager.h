@@ -63,7 +63,6 @@ namespace ge
 		void DrawCircleAtPosition(float X, float Y, float Radius);
 		void DrawBounds(float MinX, float MinY, float MaxX, float MaxY, math::MVector3 Color);
 		void DrawTriangle(math::MVector3 PointA, math::MVector3 PointB, math::MVector3 PointC, math::MVector3 Color);
-		void AddOccludedMeshData(GMeshComp* MeshComp);
 	};
 };
 

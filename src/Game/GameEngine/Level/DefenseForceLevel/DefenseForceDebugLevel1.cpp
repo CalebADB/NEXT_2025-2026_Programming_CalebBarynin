@@ -26,7 +26,7 @@ namespace ge
         GolfRuleData.GoalTime = 30.0f;
 
         ADefenseForcePlanet* DefenseForcePlanet = GAMEWORLD->SpawnActor<ADefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 20.0f), math::MQuaternion::Identity());
-        DefenseForcePlanet->Initialize(1.0f, math::MVector3::ZeroVector(), 7, 1, 50, math::MVector3(0, 0, 1));
+        DefenseForcePlanet->Initialize(1.0f, math::MVector3::ZeroVector(), 3, 1, 50, math::MVector3(0, 0, 1));
 
         ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0f, 90.0f), math::MQuaternion::Identity());
         SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 1, 50, math::MVector3(0, 0, 1));

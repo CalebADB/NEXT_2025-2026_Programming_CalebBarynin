@@ -66,13 +66,21 @@ namespace ge
         AttachComp(this, MeshComp);
     }
 
-    void GCubeShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    void GCubeShapeComp::Initialize(float Length, bool bIsVisible, math::MVector3 Color, bool bIsLengthRadius)
     {
         GShapeComp::Initialize(bIsVisible, Color);
 
-        this->Radius = Radius;
+        if (bIsLengthRadius)
+        {
+            this->Radius = Length;
+        }
+        else
+        {
+            this->Radius = Length * 1.414;
+        }
+        
 
-        ((GCubeMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+        ((GCubeMeshComp*)MeshComp)->Initialize(Length, Color, bIsLengthRadius);
     }
 
     float GCubeShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
