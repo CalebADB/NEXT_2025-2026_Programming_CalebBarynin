@@ -22,11 +22,15 @@ namespace ge
         math::MQuaternion AngularDirection = math::MQuaternion::Identity();
         float PlanetRadius = 0.0f;
         float NavigatorTangentialSpeed = 0.0f;
-        math::MVector3 NavigatorTangentialFrameAcceleration = math::MVector3::ZeroVector();
+        math::MVector3 NavigatorInputImpulse = math::MVector3::ZeroVector();
 
         // Turret Track Properties
-        bool bIsOnTurretTrack = false;
+        float MinDistanceToSnap = 2.0f;
+        bool bIsSnappedToTurretTrack = false;
         math::MVector3 TurretTrackAxis = math::MVector3::ZeroVector();
+        float TurretTrackCorrectionFactor = 5.0f;
+        float TurretTrackFrictionFactor = 1.5f;
+        math::MVector3 LocalHorizontalFrameAcceleration = math::MVector3::ZeroVector();
 
 
     public:
@@ -48,10 +52,16 @@ namespace ge
         virtual void AddEmbarkedLinearImpulse(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
         virtual void Disembark(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
 
-        void AttemptSnapToTurretTrack();
+        bool GetIsSnappedToTurretTrack() const { return bIsSnappedToTurretTrack; }
+        math::MVector3 GetTurretTrackAxis();
+        bool AttemptSnapToTurretTrack();
+        void ReleaseTurretTrack();
 
-        void AddTangentialAcceleration(math::MVector3 FrameAcceleration);
+        void AddSurfaceImpulse(math::MVector3 SurfaceImpulse);
+        void SetLocalHorizontalFrameAcceleration(math::MVector3 LocalHorizontalInput);
         void ApplyTangentialAcceleration(float deltaTime);
+
+        void ApplyTurretTrackTangentialAcceleration(float deltaTime);
 
         math::MTransformData GetLocalTransformData();
 

@@ -131,7 +131,7 @@ namespace ge
         math::MQuaternion SphereRotation = GetGlobalTransformData().Rotation;
         math::MVector3 Scale = GetGlobalTransformData().Scale;
 
-        math::MVector3 CameraPosition = GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->GetGlobalTransformData().Position;
+        math::MVector3 CameraPosition = GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->GetRenderCameraGlobalTransform().Position;
         math::MVector3 RotatedLocalNorthPole = LocalNorthPole.GetRotatedBy(SphereRotation) * Radius;//math::MVector3(LocalNorthPole.X * Scale.X, LocalNorthPole.Y * Scale.Y, LocalNorthPole.Z * Scale.Z).RotatedBy(SphereRotation);
         math::MVector3 RotatedLocalSouthPole = math::MVector3::GetInverse(RotatedLocalNorthPole);
 

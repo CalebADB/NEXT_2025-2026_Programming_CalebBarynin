@@ -50,8 +50,8 @@ namespace ge
         }
 
         // Get camera orientation and position
-        math::MQuaternion CamOrientation = GameCameraComp->GetGlobalTransformData().Rotation;
-        math::MVector3 CamPosition = GameCameraComp->GetGlobalTransformData().Position; // Ensure this method exists in GSceneComp or GCameraComp
+        math::MQuaternion CamOrientation = GameCameraComp->GetRenderCameraGlobalTransform().Rotation;
+        math::MVector3 CamPosition = GameCameraComp->GetRenderCameraGlobalTransform().Position; // Ensure this method exists in GSceneComp or GCameraComp
 
         // Define camera's target based on orientation
         math::MVector3 CamDirection = math::MVector3::ForwardVector().GetRotatedBy(CamOrientation); // Assuming ForwardVector gives the forward direction in world space

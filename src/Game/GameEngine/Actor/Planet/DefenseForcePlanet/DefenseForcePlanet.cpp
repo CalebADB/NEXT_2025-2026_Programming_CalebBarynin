@@ -27,7 +27,7 @@ namespace ge
         math::MVector3 PlanetCenter = GetGlobalTransformData().Position;
         math::MVector3 LocalPlanetPosition = Position - PlanetCenter;
 
-        float DotProduct = 0.0f;
+        float DotProduct = -0.01f;
         for (GTurretTrackComp* TurretTrackComp : TurretTrackComps)
         {
             float NewDotProduct = math::MVector3::CalcDotProduct(LocalPlanetPosition.GetNormalized(), TurretTrackComp->GetAxis().GetNormalized());
@@ -36,6 +36,11 @@ namespace ge
                 DotProduct = std::abs(NewDotProduct);
                 NearestTurretTrack = TurretTrackComp;
             }
+        }
+
+        if (NearestTurretTrack == nullptr)
+        {
+            debug::Output(debug::EOutputType::Always, "Error: NearestTurretTrack is nullptr");
         }
 
         return NearestTurretTrack;

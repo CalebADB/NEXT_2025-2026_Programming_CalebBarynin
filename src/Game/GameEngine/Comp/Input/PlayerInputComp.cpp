@@ -50,7 +50,8 @@ namespace ge
 		}
 		case EPhysicsType::PlanetSurface:
 		{
-			PlanetNavigationComp->AddTangentialAcceleration(FrameAcceleration);
+			PlanetNavigationComp->AddSurfaceImpulse(FrameAcceleration);
+			PlanetNavigationComp->SetLocalHorizontalFrameAcceleration(LocalHorizontalFrameAcceleration);
 			break;
 		}
 		}
@@ -88,11 +89,10 @@ namespace ge
 		this->SurfaceForce = SurfaceForce;
 	}
 
-
 	void GPlayerInputComp::UpdateFrameAcceleration()
 	{
 		FrameAcceleration = math::MVector3::ZeroVector();
-		
+
 		if (App::IsKeyPressed(App::KEY_F)) // F Key
 		{
 			PhysicalComp->StopMovement();
@@ -153,6 +153,8 @@ namespace ge
 		}
 		}
 
+		UpdateLocalHorizontalInput();
+
 		switch (PhysicalComp->GetPhysicsType())
 		{
 		case EPhysicsType::Space:
@@ -171,6 +173,7 @@ namespace ge
 		case EPhysicsType::PlanetSurface:
 		{
 			FrameAcceleration = FrameAcceleration * SurfaceForce;
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration * SurfaceForce;
 
 			break;
 		}
@@ -258,5 +261,61 @@ namespace ge
 			bIsJumpQueued = true;
 		}
 	}
+	void GPlayerInputComp::UpdateLocalHorizontalInput()
+	{
+		LocalHorizontalFrameAcceleration = math::MVector3::ZeroVector();
 
+		switch (GameInputType)
+		{
+		case EGameInputType::Cursor:
+		{
+			GetLocalHorizontalInputFromCursor();
+			break;
+		}
+		case EGameInputType::Controller:
+		{
+			GetLocalHorizontalInputFromController();
+			break;
+		}
+		}
+	}
+
+	void GPlayerInputComp::GetLocalHorizontalInputFromCursor()
+	{
+		if (App::IsKeyPressed(App::KEY_A)) // A Key
+		{
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration - math::MVector3::LeftVector();
+		}
+		if (App::IsKeyPressed(App::KEY_W)) // W Key
+		{
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration - math::MVector3::BackwardVector();
+		}
+		if (App::IsKeyPressed(App::KEY_D)) // D Key
+		{
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration - math::MVector3::RightVector();
+		}
+		if (App::IsKeyPressed(App::KEY_S)) // S Key
+		{
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration - math::MVector3::ForwardVector();
+		}
+	}
+	void GPlayerInputComp::GetLocalHorizontalInputFromController()
+	{
+		if (App::GetController().GetLeftThumbStickX() > ControllerStickDeadZone) // A Key
+		{
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration - math::MVector3(App::GetController().GetLeftThumbStickX(), 0, 0);
+		}
+		if (App::GetController().GetLeftThumbStickY() > ControllerStickDeadZone) // W Key
+		{
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration - math::MVector3(0, 0, -App::GetController().GetLeftThumbStickY());
+		}
+		if (App::GetController().GetLeftThumbStickX() < -ControllerStickDeadZone) // D Key
+		{
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration - math::MVector3(App::GetController().GetLeftThumbStickX(), 0, 0);
+		}
+		if (App::GetController().GetLeftThumbStickY() < -ControllerStickDeadZone) // S Key
+		{
+			LocalHorizontalFrameAcceleration = LocalHorizontalFrameAcceleration - math::MVector3(0, 0, -App::GetController().GetLeftThumbStickY());
+		}
+	}
 };

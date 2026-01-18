@@ -137,7 +137,7 @@ namespace ge
 
             PlayerInputComp->ApplyInputAcceleration();
 
-            if (PlayerInputComp->IsJumpQueued())
+            if (PlayerInputComp->GetIsJumpQueued())
             {
                 GPlanetNavigationComp* PlanetNavigationComp = ((APlayer*)(PlayerInputComp->GetActorRoot()))->PlanetNavigationComp;
                 PlanetNavigationComp->Disembark(PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp(), PlayerInputComp->GetJumpImpulseAcceleration());

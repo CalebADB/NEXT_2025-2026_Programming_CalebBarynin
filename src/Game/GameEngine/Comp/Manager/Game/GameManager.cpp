@@ -228,7 +228,7 @@ namespace ge
 
 	bool GGameManagerComp::CheckActiveControllerInput()
 	{
-		if (App::GetController().CheckButton(App::BTN_Y))
+		if (App::GetController().CheckButton(App::BTN_LSTICK))
 		{
 			return true;
 		}

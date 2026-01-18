@@ -70,7 +70,7 @@ namespace ge
         math::MQuaternion GlobalRotation = GetGlobalTransformData().Rotation;
         math::MVector3 GlobalScale = GetGlobalTransformData().Scale;
 
-        math::MVector3 CameraPosition = GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->GetGlobalTransformData().Position;
+        math::MVector3 CameraPosition = GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->GetRenderCameraGlobalTransform().Position;
 
         math::MVector3 SphereToCamera = CameraPosition - GlobalCenter;
         math::MVector3 SphereToCameraDir = (SphereToCamera).GetNormalized();

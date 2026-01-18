@@ -47,6 +47,8 @@ namespace ge
     {
         AActor::Update(deltaTime);
 
+        HandleSnapToTurretTrack();
+
         math::MTransformData GTransformData = GetGlobalTransformData();
         debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s GPosition: (%.2f, %.2f, %.2f)", this->GetCharName(), GTransformData.Position.X, GTransformData.Position.Y, GTransformData.Position.Z);
         debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s GRotation: (%.2f, %.2f, %.2f)", this->GetCharName(), math::MQuaternion::ToEuler(GTransformData.Rotation).X, math::MQuaternion::ToEuler(GTransformData.Rotation).Y, math::MQuaternion::ToEuler(GTransformData.Rotation).Z);
@@ -54,8 +56,6 @@ namespace ge
         math::MTransformData LTransformData = GetLocalTransformData();
         debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s LPosition: (%.2f, %.2f, %.2f)", this->GetCharName(), LTransformData.Position.X, LTransformData.Position.Y, LTransformData.Position.Z);
         debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s LRotation: (%.2f, %.2f, %.2f)", this->GetCharName(), math::MQuaternion::ToEuler(LTransformData.Rotation).X, math::MQuaternion::ToEuler(LTransformData.Rotation).Y, math::MQuaternion::ToEuler(LTransformData.Rotation).Z);
-
-
 
         math::MTransformData CTransformData = GetActiveCamera()->GetGlobalTransformData();
         math::MVector3 CtoPRotation1 = math::MQuaternion::ToEuler(CTransformData.Rotation) - math::MQuaternion::ToEuler(GTransformData.Rotation);
@@ -76,7 +76,6 @@ namespace ge
     void APlayer::SetActiveCamera(EGameCameraType GameCameraType)
     {
         this->GameCameraType = GameCameraType;
-        HandleActiveCamera();
     }
 
     void APlayer::SetInputType(EGameInputType GameInputType)
@@ -95,21 +94,53 @@ namespace ge
         return CameraComp;
     }
 
-    void APlayer::HandleActiveCamera()
+    void APlayer::HandleSnapToTurretTrack()
     {
-        switch (GameCameraType)
-        {
-        case EGameCameraType::FirstPerson:
-        {
-            break;
-        }
-        case EGameCameraType::ThirdPerson:
-        {
-            break;
-        }
-        }
+        HandleShouldToggleSnapToTurretTrackInput();
 
-        debug::Output(debug::EOutputType::Always, "Error: GameCameraType unrecognized");
+        if (bShouldToggleSnapToTurretTrack)
+        {
+            if (!bIsSnapToTurretTrack)
+            {
+                bIsSnapToTurretTrack = PlanetNavigationComp->AttemptSnapToTurretTrack();
+
+                if (bIsSnapToTurretTrack)
+                {
+                    CameraComp->SetTurretTrackRenderData(
+                        PlanetNavigationComp->GetTurretTrackAxis(), 
+                        ((AActor*)(PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp()->GetActorRoot()))->GetGlobalTransformData().Position);
+                    CameraComp->SetIsSnapToTurretTrack(bIsSnapToTurretTrack);
+
+                    bShouldToggleSnapToTurretTrack = false;
+                }
+            }
+            else
+            {
+                PlanetNavigationComp->ReleaseTurretTrack();
+
+                bIsSnapToTurretTrack = false;
+
+                CameraComp->SetIsSnapToTurretTrack(bIsSnapToTurretTrack);
+
+                bShouldToggleSnapToTurretTrack = false;
+            }
+        }
     }
+    void APlayer::HandleShouldToggleSnapToTurretTrackInput()
+    {
 
+        if (!bIsToggleSnapToTurretTrackPressed &&
+            App::GetController().CheckButton(App::BTN_Y))
+        {
+            bIsToggleSnapToTurretTrackPressed = true;
+            bShouldToggleSnapToTurretTrack = true;
+        }
+        else if (bIsToggleSnapToTurretTrackPressed &&
+            !App::GetController().CheckButton(App::BTN_Y))
+        {
+            bIsToggleSnapToTurretTrackPressed = false;
+            bShouldToggleSnapToTurretTrack = false;
+
+        }
+    }
 };

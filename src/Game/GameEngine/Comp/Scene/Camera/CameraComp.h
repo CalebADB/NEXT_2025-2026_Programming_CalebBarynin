@@ -34,7 +34,10 @@ namespace ge
 		float FirstPersonCameraDistanceMax = 0.1f;
 		float ThirdPersonCameraDistanceMax = 10.0f;
 
-		bool bIsMouseCaptured = false;
+		bool bIsSnapToTurretTrack = false;
+		math::MVector3 TurretTrackAxis = math::MVector3::ZeroVector();
+		math::MVector3 PlanetPosition = math::MVector3::ZeroVector();
+		float TurretTrackRenderDistance = 15.0f;
 
 
 	public:
@@ -51,9 +54,14 @@ namespace ge
 	public:
 		void SetCameraInputType(EGameInputType GameInputType);
 		void SetCameraType(EGameCameraType GameCameraType);
+		void SetIsSnapToTurretTrack(bool bIsSnapToTurretTrack);
+		void SetTurretTrackRenderData(math::MVector3 TurretTrackAxis, math::MVector3 PlanetPosition);
 		math::MQuaternion GetCameraOrientation() const { return CameraOrientation; }
+		math::MTransformData GetRenderCameraGlobalTransform();
 		EGameCameraType GetCameraType();
 		void RotateCameraPitchAndYaw(float PitchRotation, float YawRotation);
+
+
 
 	private:
 		void HandleInput(float deltaTime);

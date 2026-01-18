@@ -21,7 +21,11 @@ namespace ge
 	private:
 		EGameCameraType GameCameraType = EGameCameraType::ThirdPerson;
 		GCameraComp* CameraComp = nullptr;
-		
+
+		bool bIsToggleSnapToTurretTrackPressed = false;
+		bool bShouldToggleSnapToTurretTrack = false;
+		bool bIsSnapToTurretTrack = false;
+
 	protected:
 		AParticleEffect* ParticleEffect = nullptr;
 
@@ -57,7 +61,8 @@ namespace ge
 		GCameraComp* GetActiveCamera();
 
 	private:
-		void HandleActiveCamera();
+		void HandleSnapToTurretTrack();
+		void HandleShouldToggleSnapToTurretTrackInput();
 	};
 };
 

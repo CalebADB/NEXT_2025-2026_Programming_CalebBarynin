@@ -49,7 +49,6 @@ namespace ge
         {
             if (IsZeroVector(*this))
             {
-                debug::Output(debug::EOutputType::Always, "Warning: should not be rotating. Waste of time");
                 return ZeroVector();
             }
 

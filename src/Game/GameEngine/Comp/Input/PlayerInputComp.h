@@ -23,7 +23,7 @@ namespace ge
 
         EGameInputType GameInputType = EGameInputType::Cursor;
 
-        float ControllerStickDeadZone = 0.4f;
+        float ControllerStickDeadZone = 0.1f;
         float ControllerTriggerDeadZone = 0.02f;
 
         float SurfaceForce = 0;
@@ -32,6 +32,7 @@ namespace ge
 
         math::MVector3 FrameAcceleration = math::MVector3::ZeroVector();
         math::MVector3 LocalUp = math::MVector3::ZeroVector();
+        math::MVector3 LocalHorizontalFrameAcceleration = math::MVector3::ZeroVector();
 
         bool bIsJumpQueued = false;
         float JumpImpulseFactor = 0;
@@ -52,7 +53,7 @@ namespace ge
     public:
         void SetInputType(EGameInputType GameInputType);
 
-        bool IsJumpQueued() const { return bIsJumpQueued; }
+        bool GetIsJumpQueued() const { return bIsJumpQueued; }
         void SetLocalUp(math::MVector3 LocalUp);
         void ApplyInputAcceleration();
         math::MVector3 GetJumpImpulseAcceleration();
@@ -73,6 +74,10 @@ namespace ge
         void GetFrameAccelerationFromController(math::MQuaternion ForwardRotation);
         void GetSpaceFrameAccelerationFromController(math::MQuaternion ForwardRotation);
         void GetPlanetSurfaceFrameAccelerationFromController(math::MQuaternion ForwardRotation);
+
+        void UpdateLocalHorizontalInput();
+        void GetLocalHorizontalInputFromCursor();
+        void GetLocalHorizontalInputFromController();
     };
 }
 

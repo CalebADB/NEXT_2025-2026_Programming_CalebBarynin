@@ -29,6 +29,33 @@ namespace ge
         this->GameCameraType = GameCameraType;
     }
 
+    void GCameraComp::SetIsSnapToTurretTrack(bool bIsSnapToTurretTrack)
+    {
+        this->bIsSnapToTurretTrack = bIsSnapToTurretTrack;
+    }
+
+    void GCameraComp::SetTurretTrackRenderData(math::MVector3 TurretTrackAxis, math::MVector3 PlanetPosition)
+    {
+        this->TurretTrackAxis = TurretTrackAxis;
+        this->PlanetPosition = PlanetPosition;
+    }
+
+    math::MTransformData GCameraComp::GetRenderCameraGlobalTransform()
+    {
+        if (bIsSnapToTurretTrack)
+        {
+            math::MTransformData TransformData = math::MTransformData::Identity();
+            math::MVector3 LocalPosition = TurretTrackAxis.GetNormalized() * TurretTrackRenderDistance;
+            TransformData.Position = PlanetPosition - LocalPosition;
+            TransformData.Rotation = math::MQuaternion::RotationFromVectorToVector(math::MVector3::ForwardVector(), TurretTrackAxis.GetNormalized()).GetNormalized();
+
+            return TransformData;
+        }
+
+        return GetGlobalTransformData();
+    }
+
+
     EGameCameraType GCameraComp::GetCameraType()
     {
         return GameCameraType;
