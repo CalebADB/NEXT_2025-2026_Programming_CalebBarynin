@@ -3,154 +3,49 @@
   "WorkspaceRootPath": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel2.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\GameLevel.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\GameLevel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\utility||{3B902123-F8A7-4915-9F01-361F908088D0}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\GolfHole.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Utilities\\UtilitiesMath.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BD395EA3-5B21-3D45-B975-79753CD25E33}|ContestAPI.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\ContestAPI\\SimpleController.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerInputComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Utilities\\UtilitiesDebug.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\MeshComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vector||{3B902123-F8A7-4915-9F01-361F908088D0}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Object.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Actor.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel2.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Utilities\\UtilitiesDebug.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Wheatley.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E0CD4BB-497A-32FB-83AC-6CA100519DE7}|Game.vcxproj|C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Utilities\\UtilitiesMath.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -160,11 +55,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 7,
               "Title": "UtilitiesDebug.h",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Utilities\\UtilitiesDebug.h",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Utilities\\UtilitiesDebug.h",
@@ -178,7 +73,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 14,
               "Title": "UtilitiesMath.h",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Utilities\\UtilitiesMath.h",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Utilities\\UtilitiesMath.h",
@@ -191,52 +86,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "PhysicsManager.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h",
-              "ViewState": "AgIAADQAAAAAAAAAAAAIwEAAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T01:41:02.226Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "PhysicsManager.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp",
-              "ViewState": "AgIAACMCAAAAAAAAAAAkwDECAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T19:19:50.899Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "DefenseForceDebugLevel1.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel1.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel1.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel1.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel1.cpp",
-              "ViewState": "AgIAAB8AAAAAAAAAAAArwDEAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T07:35:10.531Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "DefenseForceDebugLevel2.cpp",
               "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel2.cpp",
               "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel2.cpp",
               "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel2.cpp",
               "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceDebugLevel2.cpp",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAACUAAAAwAAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAmwBkAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-01-18T01:43:46.261Z",
               "IsPinned": true,
@@ -244,161 +100,115 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
-              "Title": "DefenseForcePlanet.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.h",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "GameLevel.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\GameLevel.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Level\\GameLevel.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\GameLevel.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Level\\GameLevel.h",
+              "ViewState": "AgIAADUAAAAAAAAAAAAmwEMAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T14:13:16.639Z",
-              "IsPinned": true
+              "WhenOpened": "2026-01-19T18:36:05.786Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GameLevel.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\GameLevel.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Level\\GameLevel.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\GameLevel.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Level\\GameLevel.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-19T18:30:18.704Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DefenseForceLevel1.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.cpp",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABYAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-19T18:26:00.537Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MrBluey.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-01-19T18:35:28.885Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MrBluey.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAmwIoAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-19T18:35:21.243Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GameManager.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAACwAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-01-19T18:42:27.76Z",
+              "IsPinned": true,
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "DefenseForcePlanet.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Planet\\DefenseForcePlanet\\DefenseForcePlanet.cpp",
-              "ViewState": "AgIAACkAAAAAAAAAAAArwD0AAAAvAAAAAAAAAA==",
+              "Title": "GameManager.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAmwL0AAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T14:14:27.863Z",
+              "WhenOpened": "2026-01-19T18:42:38.234Z",
               "IsPinned": true,
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "TurretTrackComp.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.h",
-              "ViewState": "AgIAAC0AAAAAAAAAAAApwEAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 8,
+              "Title": "GameData.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h",
+              "ViewState": "AgIAALMAAAAAAAAAAAAmwMgAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-17T19:52:18.268Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "TurretTrackComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretTrackComp.cpp",
-              "ViewState": "AgIAADIAAAAAAAAAAAArwD4AAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-17T19:52:29.473Z",
+              "WhenOpened": "2026-01-19T18:35:49.716Z",
               "IsPinned": true,
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "Turret.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.h",
-              "ViewState": "AgIAACkAAAAAAAAAAAArwDgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-18T22:19:13.557Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "Turret.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\Turret.cpp",
-              "ViewState": "AgIAABoAAAAAAAAAAAAkwCgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T22:39:54.131Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "Bullet.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.h",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABUAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-18T22:33:37.46Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "Bullet.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\Bullet.cpp",
-              "ViewState": "AgIAACAAAAAAAAAAAAAkwC4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T22:37:40.398Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "TurretMuzzleComp.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.h",
-              "ViewState": "AgIAAAQAAAAAAAAAAADgvxAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T16:12:24.759Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "TurretMuzzleComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\TurretMuzzleComp.cpp",
-              "ViewState": "AgIAABsAAAAAAAAAAADwvyIAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T22:54:11.673Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "PlayerTurretArmComp.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.h",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAB8AAAA5AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T15:49:46.687Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "PlayerTurretArmComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Turret\\PlayerTurretArmComp.cpp",
-              "ViewState": "AgIAAC8AAAAAAAAAAADgvzoAAABDAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T15:59:42.324Z",
-              "IsPinned": true
             },
             {
               "$type": "Bookmark",
@@ -430,391 +240,54 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "PlayerBuildingArmComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.cpp",
-              "ViewState": "AgIAAGYAAAAAAAAAAAAYwHYAAAAoAAAAAAAAAA==",
+              "DocumentIndex": 11,
+              "Title": "PhysicsManager.cpp",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.cpp",
+              "ViewState": "AgIAACMCAAAAAAAAAAAkwDECAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T16:47:56.748Z",
+              "WhenOpened": "2026-01-18T19:19:50.899Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "CameraComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Camera\\CameraComp.cpp",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAACEAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T05:56:01.658Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "BlueyBlasterTurret.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.h",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA4AAAAZAAAAAAAAAA==",
+              "DocumentIndex": 12,
+              "Title": "PhysicsManager.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Physics\\PhysicsManager.h",
+              "ViewState": "AgIAADQAAAAAAAAAAAAIwEAAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-18T22:20:24.182Z"
+              "WhenOpened": "2026-01-19T01:41:02.226Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "BlueyBlasterTurret.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\BlueyBlasterTurret.cpp",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAABAAAACAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T22:20:16.25Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "PinkyBlasterTurret.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.h",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABoAAAAKAAAAAAAAAA==",
+              "DocumentIndex": 13,
+              "Title": "Wheatley.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Wheatley.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Wheatley.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Wheatley.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Wheatley.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-18T22:20:29.092Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "PinkyBlasterTurret.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Turret\\PinkyBlasterTurret.cpp",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAA4AAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T22:20:01.874Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "BlueyBullet.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.h",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAB0AAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-18T22:26:16.353Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "BlueyBullet.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\BlueyBullet.cpp",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T22:26:28.996Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 44,
-              "Title": "PinkyBullet.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.h",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAAB0AAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-18T22:35:38.056Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "PinkyBullet.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Projectile\\PinkyBullet.cpp",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T22:35:35.363Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 42,
-              "Title": "PhysicalComp.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.h",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAAFEAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T14:18:50.919Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 43,
-              "Title": "PhysicalComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PhysicalComp.cpp",
-              "ViewState": "AgIAAC0BAAAAAAAAAAAUwDYBAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-18T23:11:00.694Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 48,
-              "Title": "GameManager.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.h",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T14:02:09.444Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 49,
-              "Title": "GameManager.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameManager.cpp",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAiwCoAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T14:02:20.439Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 47,
-              "Title": "GameData.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Manager\\Game\\GameData.h",
-              "ViewState": "AgIAACoAAAAAAAAAAAAAAFEAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T14:03:58.415Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 46,
-              "Title": "World.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\World\\World.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\World\\World.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\World\\World.h",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAACcAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T15:01:52.053Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 40,
-              "Title": "Actor.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Actor.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Actor.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Actor.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Actor.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T15:48:31.185Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 38,
-              "Title": "Object.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Object.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Object.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Object.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Object.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T15:48:39.292Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "PlanetNavigationComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PlanetNavigationComp.cpp",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAkwGYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T15:52:16.958Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Player.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Player.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Player.h",
-              "ViewState": "AgIAACAAAAAAAAAAAAArwDAAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T16:20:18.806Z"
+              "WhenOpened": "2026-01-19T18:36:59.543Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "Player.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\Player.cpp",
-              "ViewState": "AgIAAJEAAAAAAAAAAAAkwKwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T16:20:16.178Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "SphereMeshComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\SphereMeshComp.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T16:26:22.893Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "utility",
-              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\utility",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\utility",
-              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\utility",
-              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\utility",
-              "ViewState": "AgIAAPcCAAAAAAAAAAAYwAEDAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-01-19T16:29:17.218Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "MeshComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\MeshComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\MeshComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\MeshComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Scene\\Mesh\\MeshComp.cpp",
-              "ViewState": "AgIAACgAAAAAAAAAAAAkwDYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T16:29:57.936Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "vector",
-              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vector",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vector",
-              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vector",
-              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include\\vector",
-              "ViewState": "AgIAAA0HAAAAAAAAAAAkwBsHAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-01-19T16:31:34.683Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "PlayerInputComp.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerInputComp.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Input\\PlayerInputComp.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Input\\PlayerInputComp.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Input\\PlayerInputComp.cpp",
-              "ViewState": "AgIAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T16:48:55.431Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "SimpleController.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\ContestAPI\\SimpleController.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\ContestAPI\\SimpleController.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\ContestAPI\\SimpleController.cpp",
-              "RelativeToolTip": "..\\..\\src\\ContestAPI\\SimpleController.cpp",
-              "ViewState": "AgIAABoAAAAAAAAAAADgvyoAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T16:50:49.792Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "PlanetStore.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.h",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAkwCEAAAAOAAAAAAAAAA==",
+              "Title": "DefenseForceLevel1.h",
+              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.h",
+              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.h",
+              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.h",
+              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Level\\DefenseForceLevel\\DefenseForceLevel1.h",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAmwBUAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T17:38:49.513Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "PlanetStore.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Trigger\\PlanetStore.cpp",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAkwCAAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T17:38:53.473Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "GolfHole.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\GolfHole.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Trigger\\GolfHole.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Trigger\\GolfHole.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Trigger\\GolfHole.cpp",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACIAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T17:49:42.081Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "MrBluey.cpp",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Actor\\Player\\MrBluey.cpp",
-              "ViewState": "AgIAAGsAAAAAAAAAAAAUwHgAAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-19T17:50:07.46Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "PlayerBuildingArmComp.h",
-              "DocumentMoniker": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.h",
-              "RelativeDocumentMoniker": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.h",
-              "ToolTip": "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.h",
-              "RelativeToolTip": "..\\..\\src\\Game\\GameEngine\\Comp\\Physics\\PlayerBuildingArmComp.h",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAADIAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-01-19T18:14:52.335Z",
+              "WhenOpened": "2026-01-19T18:44:02.314Z",
               "EditorCaption": ""
             }
           ]

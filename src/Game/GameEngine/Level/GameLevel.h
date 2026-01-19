@@ -6,6 +6,7 @@
 #include "GameEngine/Object.h"
 
 #include "GameEngine/Comp/Manager/Game/GameData.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Actor/Player/Wheatley.h"
 #include "GameEngine/Actor/Player/Player.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
@@ -29,7 +30,10 @@ namespace ge
 		GolfCourse3,
 		GolfCourse4,
 		GolfCourse5,
-		GolfCourse6
+		GolfCourse6,
+		DefenseForce1,
+		DefenseForce2,
+		DefenseForce3
 	};
 
 	class GGameLevel : public GObject
@@ -38,9 +42,10 @@ namespace ge
 		GGameData* GameGlobals = nullptr;
 
 	protected:
-		FGolfRuleData GolfRuleData;
-		bool bIsGolfLevel = false;
-		bool bIsGolfLevelFinished = false;
+		FDefenseForceRuleData DefenseForceRuleData;
+		bool bIsDefenseForceLevel = false;
+		
+		bool bIsDefenseForceLevelFinished = false;
 		APlayer* Player = nullptr;
 
 		std::map<EGameLevelType, GUILevelSelectButtonComp*> LevelSelectButtonCompMap;
@@ -65,11 +70,11 @@ namespace ge
 	protected:
 		void BuildDefaultPlayer();
 		AWheatley* BuildWheatley(GGameData* GameData, AGolfHole* GolfHole);
-
+		AMrBluey* BuildMrBluey(GGameData* GameData, math::MVector3 Position);
 	public:
 		APlayer* GetPlayer();
 		std::map<EGameLevelType, GUILevelSelectButtonComp*> GetLevelSelectButtonCompMap() { return LevelSelectButtonCompMap; };
-		bool GetIsGolfLevel() { return bIsGolfLevel; };
+		bool GetIsDefenseForceLevel() { return bIsDefenseForceLevel; };
 		bool GetShouldDisplayWinScreen();
 
 	};

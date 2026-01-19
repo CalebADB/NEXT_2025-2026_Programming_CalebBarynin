@@ -2,45 +2,41 @@
 
 namespace ge
 {
-	void AMrBluey::Initialize(GGameData* GameData, FGolfRuleData GolfRuleData, AGolfHole* GolfHole, float Mass, math::MVector3 Velocity, math::MVector3 Color)
+	void AMrBluey::Initialize(GGameData* GameData, FDefenseForceRuleData DefenseForceRuleData, float Mass, math::MVector3 Velocity, math::MVector3 Color)
 	{
-		this->GolfRuleData = GolfRuleData;
-		this->GolfHole = GolfHole;
+		this->DefenseForceRuleData = DefenseForceRuleData;
 		this->GameData = GameData;
 
-		APlayer::Initialize(Mass, Velocity, Radius, Color);
+		APlayer::Initialize(Mass, Velocity, MrBlueyRadius, math::MVector3::GetColorMrBluey());
 
-		SetJetpackThrust(GameData->Wheatley.JetpackThrust);
-		SetSpaceBootsImpulse(GameData->Wheatley.JumpImpulse);
-		SetSpaceBootsSpeed(GameData->Wheatley.SurfaceThrust);
-
-		PlayerArmComp->SetMaxThrowMagnitude(GameData->Wheatley.MaxThrowImpulse);
-		PlayerArmComp->SetWindUpRate(GameData->Wheatley.WindUpRate);
+		SetJetpackThrust(GameData->MrBluey.JetpackThrust);
+		SetSpaceBootsImpulse(GameData->MrBluey.JumpImpulse);
+		SetSpaceBootsSpeed(GameData->MrBluey.SurfaceThrust);
 	}
 
 	void AMrBluey::SpendMoney(float Money)
 	{
-		GameData->Wheatley.Money -= Money;
+		GameData->MrBluey.Money -= Money;
 	}
 
 	void AMrBluey::ReceiveMoney(float Money)
 	{
-		GameData->Wheatley.Money += Money;
+		GameData->MrBluey.Money += Money;
 	}
 
 	void AMrBluey::SetMaxFuelLevel(float MaxFuelLevel)
 	{
-		GameData->Wheatley.MaxFuelLevel = MaxFuelLevel;
+		GameData->MrBluey.MaxFuelLevel = MaxFuelLevel;
 	}
 
 	void AMrBluey::SetFuelLevel(float FuelLevel)
 	{
-		GameData->Wheatley.FuelLevel = FuelLevel;
+		GameData->MrBluey.FuelLevel = FuelLevel;
 	}
 
 	void AMrBluey::SetFuelTankVersion(int FuelTankVersion)
 	{
-		GameData->Wheatley.FuelTankVersion = FuelTankVersion;
+		GameData->MrBluey.FuelTankVersion = FuelTankVersion;
 	}
 
 	void AMrBluey::SetJetpackThrust(float JetpackThrust)
@@ -58,23 +54,23 @@ namespace ge
 	void AMrBluey::UpgradeFuelTank(float Price, int NewVersion, float NewMaxFuelLevel)
 	{
 		SpendMoney(Price);
-		GameData->Wheatley.FuelTankVersion = NewVersion;
-		GameData->Wheatley.MaxFuelLevel = NewMaxFuelLevel;
+		GameData->MrBluey.FuelTankVersion = NewVersion;
+		GameData->MrBluey.MaxFuelLevel = NewMaxFuelLevel;
 	}
 
 	void AMrBluey::UpgradeFuelTankCPU(float Price, int NewVersion, float NewWindUpRate)
 	{
 		SpendMoney(Price);
-		GameData->Wheatley.FuelTankCPUVersion = NewVersion;
-		GameData->Wheatley.FuelEfficiency = NewWindUpRate;
+		GameData->MrBluey.FuelTankCPUVersion = NewVersion;
+		GameData->MrBluey.FuelEfficiency = NewWindUpRate;
 
 	}
 
 	void AMrBluey::UpgradeJetpack(float Price, int NewVersion, float NewJetpackThrust)
 	{
 		SpendMoney(Price);
-		GameData->Wheatley.JetpackVersion = NewVersion;
-		GameData->Wheatley.JetpackThrust = NewJetpackThrust;
+		GameData->MrBluey.JetpackVersion = NewVersion;
+		GameData->MrBluey.JetpackThrust = NewJetpackThrust;
 
 		SetJetpackThrust(NewJetpackThrust);
 	}
@@ -82,8 +78,8 @@ namespace ge
 	void AMrBluey::UpgradeSpaceBoots(float Price, int NewVersion, float NewJumpImpulse)
 	{
 		SpendMoney(Price);
-		GameData->Wheatley.SpaceBootsVersion = NewVersion;
-		GameData->Wheatley.JumpImpulse = NewJumpImpulse;
+		GameData->MrBluey.SpaceBootsVersion = NewVersion;
+		GameData->MrBluey.JumpImpulse = NewJumpImpulse;
 
 		SetSpaceBootsImpulse(NewJumpImpulse);
 
@@ -92,8 +88,8 @@ namespace ge
 	void AMrBluey::UpgradeArmServos(float Price, int NewVersion, float NewMaxThrowImpulse)
 	{
 		SpendMoney(Price);
-		GameData->Wheatley.ArmServosVersion = NewVersion;
-		GameData->Wheatley.MaxThrowImpulse = NewMaxThrowImpulse;
+		GameData->MrBluey.ArmServosVersion = NewVersion;
+		GameData->MrBluey.MaxThrowImpulse = NewMaxThrowImpulse;
 
 		PlayerArmComp->SetMaxThrowMagnitude(NewMaxThrowImpulse);
 	}
@@ -101,8 +97,8 @@ namespace ge
 	void AMrBluey::UpgradeArmServosCPU(float Price, int NewVersion, float NewWindUpRate)
 	{
 		SpendMoney(Price);
-		GameData->Wheatley.ArmServosCPUVersion = NewVersion;
-		GameData->Wheatley.WindUpRate = NewWindUpRate;
+		GameData->MrBluey.ArmServosCPUVersion = NewVersion;
+		GameData->MrBluey.WindUpRate = NewWindUpRate;
 
 		PlayerArmComp->SetWindUpRate(NewWindUpRate);
 	}
@@ -132,14 +128,14 @@ namespace ge
 			return;
 		}
 
-		if (GameData->Wheatley.FuelLevel <= 0.0f)
+		if (GameData->MrBluey.FuelLevel <= 0.0f)
 		{
 			InputComp->SetIsSpaceForceApplied(false);
 			return;
 		}
 
 		float JetpackFrameAcceleration = InputComp->GetFrameAcceleration();
-		float FuelVolumeUsed = (JetpackFrameAcceleration / GameData->Wheatley.FuelEfficiency) * deltaTime;
-		GameData->Wheatley.FuelLevel -= FuelVolumeUsed;
+		float FuelVolumeUsed = (JetpackFrameAcceleration / GameData->MrBluey.FuelEfficiency) * deltaTime;
+		GameData->MrBluey.FuelLevel -= FuelVolumeUsed;
 	}
 }

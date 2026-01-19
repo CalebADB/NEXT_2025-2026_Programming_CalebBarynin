@@ -41,6 +41,16 @@ namespace ge
 		}
 	};
 
+	struct FDefenseForceRuleData
+	{
+		float LevelReward = 50.0f;
+		int Par = 1;
+		float ParBonus = 50.0f;
+		float GoalTime = 60.0f;
+		float TimeBonus = 1.0f;
+	};
+
+
 	class GGameData : public GObject
 	{
 	public:
@@ -188,6 +198,67 @@ namespace ge
 			ArmServosCPUEfficiencyBase
 		);
 
+		struct FMrBlueyData
+		{
+			float Money = 20000.0f;
+
+			int GolfCoursesUnlocked = 3;
+
+			int FuelTankVersion = 1;
+			int FuelTankCPUVersion = 1;
+			int JetpackVersion = 1;
+			int SpaceBootsVersion = 1;
+			int ArmServosVersion = 1;
+			int ArmServosCPUVersion = 1;
+
+			float MaxFuelLevel = 0.0f;
+			float FuelLevel = 0.0f;
+			float FuelEfficiency = 0.0f;
+
+			float JetpackThrust = 0.0f;
+
+			float JumpImpulse = 0.0f;
+			float SurfaceThrust = 0.0f;
+
+			float MaxThrowImpulse = 0.0f;
+			float WindUpRate = 0.0f;
+
+			FMrBlueyData::FMrBlueyData(
+				float MaxFuelLevel,
+				float FuelLevel,
+				float FuelEfficiency,
+				float JetpackThrust,
+				float JumpImpulse,
+				float SurfaceThrust,
+				float MaxThrowImpulse,
+				float WindUpRate)
+			{
+				this->MaxFuelLevel = MaxFuelLevel;
+				this->FuelLevel = FuelLevel;
+				this->FuelEfficiency = FuelEfficiency;
+				this->JetpackThrust = JetpackThrust;
+				this->JumpImpulse = JumpImpulse;
+				this->SurfaceThrust = SurfaceThrust;
+				this->MaxThrowImpulse = MaxThrowImpulse;
+				this->WindUpRate = WindUpRate;
+			}
+
+			FMrBlueyData::FMrBlueyData()
+			{
+
+			}
+
+		};
+		FMrBlueyData MrBluey = FMrBlueyData(
+			FuelTankStorageBase,
+			FuelTankStorageBase * 0.8f,
+			FuelTankCPUEfficiencyBase,
+			JetpackThrustBase,
+			SpaceBootsThrustBase,
+			20.0f,
+			ArmServosThrustBase,
+			ArmServosCPUEfficiencyBase
+		);
 		GGameData(const std::string& Name)
 			:
 			GObject(Name)

@@ -13,8 +13,6 @@
 
 namespace ge
 {
-
-
     void GGameLevel::Begin()
     {
         GObject::Begin();
@@ -31,6 +29,9 @@ namespace ge
         LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::GolfCourse4, nullptr));
         LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::GolfCourse5, nullptr));
         LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::GolfCourse6, nullptr));
+        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForce1, nullptr));
+        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForce2, nullptr));
+        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForce3, nullptr));
     }
 
     void GGameLevel::Initialize(GGameData* GameData)
@@ -71,6 +72,21 @@ namespace ge
         return Wheatley;
     }
 
+    AMrBluey* GGameLevel::BuildMrBluey(GGameData* GameData, math::MVector3 Position)
+    {
+        AMrBluey* MrBluey = GAMEWORLD->SpawnActor<AMrBluey>(std::string("MrBluey"), GAMEWORLD, Position, math::MQuaternion::Identity());
+        MrBluey->Initialize(
+            GameData,
+            GolfRuleData,
+            GolfHole,
+            1.0f, math::MVector3(0, 0.0f, 0), math::MVector3::GetColorDarkGold()
+        );
+        Player = MrBluey;
+
+        return MrBluey;
+    }
+
+
     APlayer* GGameLevel::GetPlayer()
     {
         if (Player == nullptr)
@@ -95,14 +111,14 @@ namespace ge
             return false;
         }
 
-        if (bIsGolfLevelFinished)
+        if (bIsDefenseForceLevelFinished)
         {
             return false;
         }
 
         if (Wheatley->GetIsGameWon())
         {
-            bIsGolfLevelFinished = true;
+            bIsDefenseForceLevelFinished = true;
         }
 
         return Wheatley->GetIsGameWon();

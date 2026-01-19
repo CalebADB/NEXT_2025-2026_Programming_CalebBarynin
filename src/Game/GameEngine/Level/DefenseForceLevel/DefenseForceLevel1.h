@@ -14,12 +14,12 @@
 
 namespace ge
 {
-	class DefenseForceLevel1 : public GGameLevel
+	class GDefenseForceLevel1 : public GGameLevel
 	{
 	private:
 
 	public:
-		DefenseForceLevel1(const std::string& Name)
+		GDefenseForceLevel1(const std::string& Name)
 			:
 			GGameLevel(Name)
 		{
@@ -30,3 +30,4 @@ namespace ge
 };
 
 #endif //_GDEFENSEFORCELEVEL1_H
+

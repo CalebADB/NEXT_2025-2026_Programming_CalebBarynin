@@ -4,7 +4,6 @@
 #include "GameEngine/Utilities/UtilitiesMath.h"
 
 #include "GameEngine/Actor/Player/Player.h"
-#include "GameEngine/Actor/Player/Wheatley.h"
 
 #include "GameEngine/Comp/Manager/Game/GameData.h"
 #include "GameEngine/Actor/Trigger/GolfHole.h"
@@ -14,13 +13,12 @@ namespace ge
 	class AMrBluey : public APlayer
 	{
 	private:
-		const float Radius = 1.0f;
+		const float MrBlueyRadius = 1.0f;
 		
 		bool bIsGameWon = false;
 
 		GGameData* GameData = nullptr;
-		FGolfRuleData GolfRuleData = FGolfRuleData();
-		AGolfHole* GolfHole = nullptr;
+		FDefenseForceRuleData DefenseForceRuleData = FDefenseForceRuleData();
 
 		float LevelTime = 0.0f;
 
@@ -31,14 +29,14 @@ namespace ge
 		{
 		};
 
-		void Initialize(GGameData* GameData, FGolfRuleData GolfRuleData, AGolfHole* GolfHole, float Mass, math::MVector3 Velocity, math::MVector3 Color);
+		void Initialize(GGameData* GameData, FDefenseForceRuleData DefenseForceRuleData, float Mass, math::MVector3 Velocity, math::MVector3 Color);
 
 	public:
-		float GetMoney() { return GameData->Wheatley.Money; };
-		float GetMaxFuelLevel() { return GameData->Wheatley.MaxFuelLevel; };
-		float GetFuelLevel() { return GameData->Wheatley.FuelLevel; };
-		float GetFuelTankVersion() { return GameData->Wheatley.FuelTankVersion; };
-		float GetFuelLevelRatio() { return GameData->Wheatley.FuelLevel / GameData->Wheatley.MaxFuelLevel; };
+		float GetMoney() { return GameData->MrBluey.Money; };
+		float GetMaxFuelLevel() { return GameData->MrBluey.MaxFuelLevel; };
+		float GetFuelLevel() { return GameData->MrBluey.FuelLevel; };
+		float GetFuelTankVersion() { return GameData->MrBluey.FuelTankVersion; };
+		float GetFuelLevelRatio() { return GameData->MrBluey.FuelLevel / GameData->MrBluey.MaxFuelLevel; };
 
 		bool GetIsHoldingGolfBall() { return PlayerArmComp->GetIsHoldingGolfBall(); };
 		bool GetIsOnValidLaunchPlanet() { return PlayerArmComp->GetIsOnValidLaunchPlanet(); };
@@ -49,11 +47,11 @@ namespace ge
 		float GetLevelTime() { return LevelTime; };
 		bool GetIsGameWon() { return bIsGameWon; };
 
-		int GetLevelReward() { return GolfRuleData.LevelReward; };
-		int GetPar() { return GolfRuleData.Par; };
-		int GetParBonus() { return GolfRuleData.ParBonus; };
-		int GetGoalTime() { return GolfRuleData.GoalTime; };
-		int GetTimeBonus() { return GolfRuleData.TimeBonus; };
+		int GetLevelReward() { return DefenseForceRuleData.LevelReward; };
+		int GetPar() { return DefenseForceRuleData.Par; };
+		int GetParBonus() { return DefenseForceRuleData.ParBonus; };
+		int GetGoalTime() { return DefenseForceRuleData.GoalTime; };
+		int GetTimeBonus() { return DefenseForceRuleData.TimeBonus; };
 
 		void SpendMoney(float Money);
 		void ReceiveMoney(float Money);

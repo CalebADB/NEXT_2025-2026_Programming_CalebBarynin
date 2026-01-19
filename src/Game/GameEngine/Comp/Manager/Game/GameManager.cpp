@@ -286,7 +286,7 @@ namespace ge
 		case EGameLevelType::StoreMenu:
 			GameLevel = GAMEWORLD->NewObject<GStoreMenuGameLevel>("StoreMenuGameLevel"); break;
 		case EGameLevelType::GolfCourse1:
-			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel1>("DefenseForceDebugLevel1"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel1>("DefenseForceLevel1"); break;
 		case EGameLevelType::GolfCourse2:
 			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
 		case EGameLevelType::GolfCourse3:
@@ -301,9 +301,9 @@ namespace ge
 
 		GameLevel->Initialize(GameData);
 
-		UIManagerComp->LoadOverlay(GameLevel->UIInteractiveOverlayComp, GameLevel->UIPassiveOverlayComp, (GameLevel->GetIsGolfLevel() ? EUIInteractiveState::Passive : EUIInteractiveState::Interactive));
+		UIManagerComp->LoadOverlay(GameLevel->UIInteractiveOverlayComp, GameLevel->UIPassiveOverlayComp, (GameLevel->GetIsDefenseForceLevel() ? EUIInteractiveState::Passive : EUIInteractiveState::Interactive));
 
-		if (GameLevel->GetIsGolfLevel())
+		if (GameLevel->GetIsDefenseForceLevel())
 		{
 			RenderManagerComp->AssignGameCamera(GameLevel->GetPlayer()->GetActiveCamera());
 		}
@@ -339,14 +339,14 @@ namespace ge
 			return;
 		}
 
-		AWheatley* Wheatley = (AWheatley*)GameLevel->GetPlayer();
+		AMrBluey* MrBluey = (AMrBluey*)GameLevel->GetPlayer();
 
-		if (Wheatley != nullptr)
+		if (MrBluey != nullptr)
 		{
-			GameData->Wheatley.Money = Wheatley->GetMoney();
-			GameData->Wheatley.MaxFuelLevel = Wheatley->GetMaxFuelLevel();
-			GameData->Wheatley.FuelLevel = Wheatley->GetFuelLevel();
-			GameData->Wheatley.FuelTankVersion = Wheatley->GetFuelTankVersion();
+			GameData->Wheatley.Money = MrBluey->GetMoney();
+			GameData->Wheatley.MaxFuelLevel = MrBluey->GetMaxFuelLevel();
+			GameData->Wheatley.FuelLevel = MrBluey->GetFuelLevel();
+			GameData->Wheatley.FuelTankVersion = MrBluey->GetFuelTankVersion();
 		}
 
 	}
