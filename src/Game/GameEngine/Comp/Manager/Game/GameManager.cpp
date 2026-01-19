@@ -41,6 +41,11 @@ namespace ge
 		return GameLevel->GetPlayer();
 	}
 
+	GGameData* GGameManagerComp::GetGameData()
+	{
+		return GameData;
+	}
+
 	void GGameManagerComp::HandleGameInput(float deltaTime)
 	{
 		HandleInputType();

@@ -8,7 +8,7 @@ namespace ge
     {
         ATrigger::Begin();
 
-        ColliderComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("GolfBallShapeComp"));
+        ColliderComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("TurretColliderComp"));
         AttachComp(PhysicalComp, ColliderComp);
         PhysicalComp->AddShape(ColliderComp);
 
@@ -27,17 +27,39 @@ namespace ge
         math::MTransformData TransformData = math::MTransformData::Identity();
         TransformData.Translate(MuzzleDisplacment);
         MuzzleComp->SetLocalTransformData(TransformData);
+
+        bIsTurretInit = true;
     }
 
     void ATurret::Update(float deltaTime)
     {
         AActor::Update(deltaTime);
 
+        if (!bIsTurretInit) return;
+
+        HandleLifeTime(deltaTime);
     }
+
     void ATurret::Render()
     {
         AActor::Render();
     }
 
+    void ATurret::SetGameEntityData(FGameEntityData GameEntityData)
+    {
+        PhysicalComp->GetGameEntityComp()->SetGameEntityData(GameEntityData);
+    }
 
+    void ATurret::HandleLifeTime(float deltaTime)
+    {
+        GGameEntityComp* GameEntityComp = PhysicalComp->GetGameEntityComp();
+        if (GameEntityComp == nullptr)
+        {
+            debug::Output(debug::EOutputType::Always, "Error: GameEntityComp is nullptr. How?");
+        }
+        else if (GameEntityComp->GetShouldBeDead())
+        {
+            Destroy();
+        }
+    }
 };

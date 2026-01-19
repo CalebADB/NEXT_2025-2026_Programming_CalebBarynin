@@ -11,6 +11,7 @@
 
 #include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
 #include "GameEngine/Comp/Manager/Game/GameData.h"
+#include "GameEngine/Comp/Manager/Game/GameEntityComp.h"
 
 namespace ge 
 {
@@ -36,6 +37,9 @@ namespace ge
     public:
         const float MAX_SPEED = 15.0f;
 
+    private:
+        bool bIsPhysicalCompInit = false;
+
     protected:
         float MaxCollisionBound = 0.0;
         std::list<GShapeComp*> Shapes;
@@ -52,7 +56,7 @@ namespace ge
         math::MVector3 Velocity = math::MVector3::ZeroVector();
         math::MVector3 PlanetSurfaceVelocity = math::MVector3::ZeroVector();
 
-
+        GGameEntityComp* GameEntityComp = nullptr;
 
     public:
         GPhysicalComp(const std::string& Name) 
@@ -91,6 +95,8 @@ namespace ge
         bool CheckOngoingCollisionBufferFrames(GPhysicalComp* InstigatingPhysicalComp);
         void HandleOngoingCollisions();
         void StopMovement();
+
+        GGameEntityComp* GetGameEntityComp();
     };
 
     class GPlanetPhysicalComp : public GPhysicalComp

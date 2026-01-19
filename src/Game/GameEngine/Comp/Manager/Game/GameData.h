@@ -17,8 +17,68 @@ namespace ge
 		ThirdPerson
 	};
 
+	class FGameEntityData
+	{
+	public:
+		float Health = 0.0f;
+		float Damage = 0.0f;
+		int Cost = 0.0f;
+		int Reward = 0.0f;
+
+		FGameEntityData::FGameEntityData() {};
+
+		FGameEntityData::FGameEntityData(
+			float Health,
+			float Damage,
+			int Cost,
+			int Reward)
+			:
+			Health(Health),
+			Damage(Damage),
+			Cost(Cost),
+			Reward(Reward)
+		{
+		}
+	};
+
 	class GGameData : public GObject
 	{
+	public:
+		// Mr Bluey Team
+		FGameEntityData BlueyBlasterTurretEntityData = FGameEntityData(
+			1000.0f,
+			1000.0f,
+			200,
+			0);
+			
+		FGameEntityData BlueyBlasterBulletEntityData = FGameEntityData(
+			50.0f,
+			60.0f,
+			0,
+			0);
+
+		// Dr Pinky Team
+		FGameEntityData PinkyBlasterTurretEntityData = FGameEntityData(
+			500.0f,
+			500.0f,
+			200,
+			500);
+
+		FGameEntityData PinkyBlasterBulletEntityData = FGameEntityData(
+			50.0f,
+			60.0f,
+			0,
+			20);
+
+		// Planets
+		FGameEntityData BrownDefenseForcePlanetEntityData = FGameEntityData(
+			5000.0f,
+			5000.0f,
+			0,
+			0);
+
+
+
 	public:
 		const float GolfCourse1Reward = 50.0f;
 		const float GolfCourse2Reward = 120.0f;

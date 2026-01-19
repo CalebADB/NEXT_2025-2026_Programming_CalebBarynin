@@ -23,6 +23,8 @@ namespace ge
 	class ATurret : public ATrigger
 	{
 	private:
+		bool bIsTurretInit = false;
+
 		GSphereShapeComp* ColliderComp = nullptr;
 
 		GTurretMuzzleComp* MuzzleComp = nullptr;
@@ -48,13 +50,12 @@ namespace ge
 		virtual void Update(float deltaTime);
 		virtual void Render();
 
+		void SetGameEntityData(FGameEntityData GameEntityData);
+
 	public:
 
-	protected:
-
-
 	private:
-
+		void HandleLifeTime(float deltaTime);
 
 
 	};

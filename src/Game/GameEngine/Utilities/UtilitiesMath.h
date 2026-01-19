@@ -133,6 +133,18 @@ namespace ge
 
                 return true;
             }
+            static bool IsZeroVectorWithTolerance(const MVector3& Vector, float Tolerance = 0.001f)
+            {
+                if ((Vector.X <= -Tolerance || Tolerance <= Vector.X) ||
+                    (Vector.Y <= -Tolerance || Tolerance <= Vector.Y) ||
+                    (Vector.Z <= -Tolerance || Tolerance <= Vector.Z))
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
             static bool IsOnSameSideAsNormal(const MVector3& Vector, const MVector3& PlaneNormal)
             {
                 float dotProduct = CalcDotProduct(Vector, PlaneNormal);

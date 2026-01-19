@@ -285,6 +285,8 @@ namespace ge
         case EPhysicalType::Prop: HandlePropCollisionImpact((GPropPhysicalComp*)PhysicalComp2, PhysicalComp1, math::MVector3::GetInverse(Impulse)); break;
         case EPhysicalType::Trigger: HandleTriggerCollision((GTriggerPhysicalComp*)PhysicalComp2, PhysicalComp1); break;
         }
+
+        HandleGameEntityCollision(PhysicalComp1, PhysicalComp2);
     }
 
     void GPhysicsManagerComp::HandlePlanetCollisionImpact(GPlanetPhysicalComp* TargetPhysicalComp)
@@ -552,5 +554,29 @@ namespace ge
         }
 
         Trigger->CheckMarkedPhysicalComps(InstigatingPhysicalComp);
+    }
+    void GPhysicsManagerComp::HandleGameEntityCollision(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2)
+    {
+        if ((PhysicalComp1->GetCollisionMask() == ECollisionMask::Bluey && PhysicalComp2->GetCollisionMask() == ECollisionMask::Pinky) ||
+            (PhysicalComp1->GetCollisionMask() == ECollisionMask::Pinky && PhysicalComp2->GetCollisionMask() == ECollisionMask::Bluey))
+        {
+            GGameEntityComp* GameEntityComp1 = PhysicalComp1->GetGameEntityComp();
+            GGameEntityComp* GameEntityComp2 = PhysicalComp2->GetGameEntityComp();
+
+            if (!GameEntityComp1->GetIsGameEntityDataSet() ||
+                !GameEntityComp2->GetIsGameEntityDataSet())
+            {
+                return;
+            }
+
+            if (GameEntityComp1->GetShouldBeDead() ||
+                GameEntityComp2->GetShouldBeDead())
+            {
+                return;
+            }
+            debug::Output(debug::EOutputType::ToScreen, "GameEntityComp1_%s and GameEntityComp2_%s", GameEntityComp1->GetActorRoot()->GetCharName(), GameEntityComp2->GetActorRoot()->GetCharName());
+            GameEntityComp1->TakeDamage(GameEntityComp2->GetDamage());
+            GameEntityComp2->TakeDamage(GameEntityComp1->GetDamage());
+        }
     }
 };

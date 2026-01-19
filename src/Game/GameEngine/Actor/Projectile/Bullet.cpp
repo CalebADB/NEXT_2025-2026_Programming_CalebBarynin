@@ -8,7 +8,7 @@ namespace ge
     {
         AProjectile::Begin();
 
-        ColliderComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("GolfBallShapeComp"));
+        ColliderComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("BulletColliderComp"));
         AttachComp(PhysicalComp, ColliderComp);
         PhysicalComp->AddShape(ColliderComp);
     }
@@ -22,11 +22,15 @@ namespace ge
         ColliderComp->Initialize(ColliderRadius, B_SHOULD_DRAW_COLLIDER, math::MVector3::GetColorColliderMask(CollisionMask), false);
         ColliderComp->SetIsWireframe(true);
         PhysicalComp->SetCollisionMask(CollisionMask);
+
+        bIsBulletInit = true;
     }
 
     void ABullet::Update(float deltaTime)
     {
         AProjectile::Update(deltaTime);
+
+        if (!bIsBulletInit) return;
 
         HandleLifeTime(deltaTime);
     }
@@ -35,14 +39,38 @@ namespace ge
     {
         AProjectile::Render();
     }
-    
+
+    void ABullet::SetGameEntityData(FGameEntityData GameEntityData)
+    {
+        PhysicalComp->GetGameEntityComp()->SetGameEntityData(GameEntityData);
+    }
+
     void ABullet::HandleLifeTime(float deltaTime)
     {
+        if (PhysicalComp->GetMass() < 0.001) return;
+
+        //if (PhysicalComp->GetMass() < 0.001)
+        //{
+        //    debug::Output(debug::EOutputType::ToScreen, "Error: Broken PhysicalComp Frame");
+        //    return;
+        //}
         LifeTime -= deltaTime;
 
         if (LifeTime < 0.0f)
         {
-            this->Destroy();
+            Destroy();
+        }
+        else 
+        {
+            GGameEntityComp* GameEntityComp = PhysicalComp->GetGameEntityComp();
+            if (GameEntityComp == nullptr)
+            {
+                debug::Output(debug::EOutputType::Always, "Error: GameEntityComp is nullptr. How?");
+            }
+            else if (GameEntityComp->GetShouldBeDead())
+            {
+                Destroy();
+            }
         }
     }
 };

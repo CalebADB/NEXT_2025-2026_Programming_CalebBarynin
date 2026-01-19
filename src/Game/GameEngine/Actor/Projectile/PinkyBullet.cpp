@@ -17,6 +17,7 @@ namespace ge
         ABullet::Initialize(ECollisionMask::Pinky, Mass, Velocity, Size);
 
         CubeMeshComp->Initialize(Size * 2.0f, math::MVector3::GetColorPinkyBullet(), true);
+        SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->PinkyBlasterBulletEntityData);
     }
 
     void APinkyBullet::Update(float deltaTime)

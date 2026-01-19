@@ -14,12 +14,14 @@ namespace ge
 
     void APinkyBlasterTurret::Initialize()
     {
-        ATurret::Initialize(ECollisionMask::Pinky, SphereShapeOffset, math::MVector3::UpVector(), EBulletType::PinkyBlaster, 1.0f, 20.0f);
+        ATurret::Initialize(ECollisionMask::Pinky, SphereShapeOffset, math::MVector3::UpVector(), EBulletType::PinkyBlaster, 6.0f, 20.0f);
 
         SphereBodyMeshComp->Initialize(SphereShapeOffset, math::MVector3::GetColorPinkyBlaster(), false);
         math::MTransformData TransformData = math::MTransformData::Identity();
         TransformData.Translate(math::MVector3::UpVector() * SphereShapeOffset);
         SphereBodyMeshComp->SetLocalTransformData(TransformData);
+        SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->PinkyBlasterTurretEntityData);
+
     }
 
     void APinkyBlasterTurret::Update(float deltaTime)

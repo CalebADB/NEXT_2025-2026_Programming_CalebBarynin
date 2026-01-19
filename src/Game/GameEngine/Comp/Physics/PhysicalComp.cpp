@@ -7,6 +7,9 @@ namespace ge
 	void GPhysicalComp::Begin()
 	{
 		GComp::Begin();
+
+		GameEntityComp = GAMEWORLD->NewComp<GGameEntityComp>(std::string("GameEntityComp"));
+		AttachComp(this, GameEntityComp);
 	}
 
 	void GPhysicalComp::Initialize(float Mass, math::MVector3 Velocity)
@@ -304,6 +307,11 @@ namespace ge
 	void GPhysicalComp::StopMovement()
 	{
 		Velocity = math::MVector3::ZeroVector();
+	}
+
+	GGameEntityComp* GPhysicalComp::GetGameEntityComp()
+	{
+		return GameEntityComp;
 	}
 
 	void GPlanetPhysicalComp::Begin()

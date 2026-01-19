@@ -8,7 +8,6 @@
 #include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
 #include "GameEngine/Comp/Manager/Game/GameData.h"
 
-
 namespace ge
 {
 	enum struct EBulletType
@@ -21,6 +20,8 @@ namespace ge
 	class ABullet : public AProjectile
 	{
 	private:
+		bool bIsBulletInit = false;
+
 		GSphereShapeComp* ColliderComp = nullptr;
 
 		ECollisionMask CollisionMask = ECollisionMask::Null;
@@ -34,13 +35,14 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(ECollisionMask CollisionMask, float Mass, math::MVector3 Velocity, float ColliderRadius, float LifeTime = 15.0f);
+		void Initialize(ECollisionMask CollisionMask, float Mass, math::MVector3 Velocity, float ColliderRadius, float LifeTime = 5.0f);
 
 	protected:
 		virtual void Update(float deltaTime);
 		virtual void Render();
 
 	public:
+		void SetGameEntityData(FGameEntityData GameEntityData);
 
 	private:
 		void HandleLifeTime(float deltaTime);

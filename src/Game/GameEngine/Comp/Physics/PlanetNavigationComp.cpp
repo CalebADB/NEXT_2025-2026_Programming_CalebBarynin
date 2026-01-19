@@ -98,7 +98,7 @@ namespace ge
 		math::MVector3 NavigatorTangentialVelocity = math::MVector3::ProjectOntoPlane(NavigatorVelocity, NavigatorUp);
 
 		math::MVector3 DebugNavigatorTangentialVelocity = math::MVector3(1.0f, 2.0, 3.14f);
-		if (math::MVector3::IsZeroVector(NavigatorTangentialVelocity))
+		if (math::MVector3::IsZeroVectorWithTolerance(NavigatorTangentialVelocity, 0.001f))
 		{
 			NavigatorTangentialVelocity = NavigatorUp.GetRotatedBy(math::MQuaternion::FromEuler(math::MVector3(0.1f, 0.1f, 0.1f))).GetNormalized() * 0.1f;
 			DebugNavigatorTangentialVelocity = NavigatorTangentialVelocity;

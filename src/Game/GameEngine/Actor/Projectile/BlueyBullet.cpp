@@ -17,6 +17,7 @@ namespace ge
         ABullet::Initialize(ECollisionMask::Bluey, Mass, Velocity, Size);
 
         CubeMeshComp->Initialize(Size * 2.0f, math::MVector3::GetColorBlueyBullet(), true);
+        SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->BlueyBlasterBulletEntityData);
     }
 
     void ABlueyBullet::Update(float deltaTime)

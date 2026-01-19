@@ -34,9 +34,13 @@ namespace ge
 		GTurretTrackComp* GetNearestTurretTrackComp(math::MVector3 Position);
 		bool AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position);
 
+		void SetGameEntityData(FGameEntityData GameEntityData);
 
 	protected:
 
+
+	private:
+		void HandleGameEntityData();
 	};
 };
 

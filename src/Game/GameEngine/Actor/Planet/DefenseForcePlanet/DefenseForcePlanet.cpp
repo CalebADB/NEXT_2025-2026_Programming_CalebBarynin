@@ -13,6 +13,8 @@ namespace ge
     void ADefenseForcePlanet::Initialize(float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color)
     {
         ASpherePlanet::Initialize(1.0f, math::MVector3::ZeroVector(), SurfaceRadius, GravityStrength, GravityReachRadius, Color);
+
+        SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->BrownDefenseForcePlanetEntityData);
     }
 
     void ADefenseForcePlanet::Update(float deltaTime)
@@ -69,5 +71,10 @@ namespace ge
         }
         
         return false;
+    }
+
+    void ADefenseForcePlanet::SetGameEntityData(FGameEntityData GameEntityData)
+    {
+        PhysicalComp->GetGameEntityComp()->SetGameEntityData(GameEntityData);
     }
 }

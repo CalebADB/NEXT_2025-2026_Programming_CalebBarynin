@@ -62,6 +62,7 @@ namespace ge
 		void HandlePropCollisionImpact(GPropPhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
 		void HandleTriggerCollision(GTriggerPhysicalComp* TargetPhysicalComp, GPhysicalComp* InstigatingPhysicalComp);
 
+		void HandleGameEntityCollision(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2);
 	};
 };
 
