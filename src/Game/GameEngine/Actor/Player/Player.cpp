@@ -41,6 +41,12 @@ namespace ge
         PlayerBuildingArmComp->Initialize(CameraComp);
         PlayerTurretArmComp->Initialize(CameraComp);
     }
+
+    void APlayer::Destroy()
+    {
+        AActor::Destroy();
+    }
+
     void APlayer::Update(float deltaTime)
     {
         AActor::Update(deltaTime);

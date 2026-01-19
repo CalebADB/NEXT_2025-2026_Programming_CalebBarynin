@@ -8,7 +8,7 @@ namespace ge
     class AWorld;
     extern AWorld* GAMEWORLD;
 
-    inline bool B_SHOULD_DRAW_COLLIDER = true;
+    inline bool B_SHOULD_DRAW_COLLIDER = false;
 };
 
 #endif //_UTILITIESGLOBALS_H

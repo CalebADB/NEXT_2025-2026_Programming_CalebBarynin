@@ -24,6 +24,10 @@ namespace ge
 		ATurret* Turret = nullptr;
 
 		math::MQuaternion SphericalLocation = math::MQuaternion::Identity();
+		
+		math::MQuaternion RotationalOffset = math::MQuaternion::Identity();
+
+		float RadianSpeed = 0.0f;
 		float Distance = 0.0f;
 	};
 
@@ -60,7 +64,7 @@ namespace ge
 		math::MVector3 GetNearestBlueyTrackLocalPosition(math::MVector3 Position);
 		math::MVector3 GetNearestTrackLocalPosition(math::MVector3 Position);
 		bool AttemptPlaceBlueyTurret(ETurretType TurretType, math::MVector3 Position);
-		void PlacePinkyTurret(ETurretType TurretType, math::MVector3 Position);
+		void PlacePinkyTurret(ETurretType TurretType, math::MVector3 Position, float DegreeSpeed = 0.0f, float DegreeOffset = 0.0f);
 
 	private:
 		void UpdateTurrets(float deltaTime);

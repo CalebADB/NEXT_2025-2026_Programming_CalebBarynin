@@ -167,7 +167,7 @@ namespace ge
 			(NavigatorUp + (LocalizedImpulse.GetNormalized())).GetMagnitude(), NavigatorUp.GetMagnitude());
 
 
-		if ((NavigatorUp - (Impulse)).GetMagnitude() > NavigatorUp.GetMagnitude())
+		if (false)// (NavigatorUp - (Impulse)).GetMagnitude() > NavigatorUp.GetMagnitude())
 		{
 			math::MVector3 NavigatorTangentialVelocity = math::MVector3::ProjectOntoPlane(Impulse, NavigatorUp);
 			if (math::MVector3::IsZeroVector(NavigatorTangentialVelocity))

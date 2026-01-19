@@ -30,19 +30,28 @@ namespace ge
         BrownDefenseForcePlanet->Initialize();
 
         // Bluey
-        BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::BlueyBlaster, math::MVector3(5.0f, 2.0f, 0.0f));
+        //BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::BlueyBlaster, math::MVector3(5.0f, 2.0f, 0.0f));
         // Shotgun
         // Spray
         // Laser
 
         // Pink
-        BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster, math::MVector3(20.0f, 14.0f, 1.0f));
+        int PinkyBlasterTurretCount = 9;
+        for (int Idx = 0; Idx < PinkyBlasterTurretCount; Idx++)
+        {
+            float Radius = 20.0f;
+            if (Idx % 2) Radius = 25.0f;
+            
+            BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster,
+                math::MVector3::UpVector().GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::ForwardVector(), Idx * (math::M_DEG360 / PinkyBlasterTurretCount))) * Radius,
+                10.0f, -45.0f);
+        }
         // Wall Turrets
         // Canon 
 
 
-
         AMrBluey* MrBluey = BuildMrBluey(GameData, math::MVector3(10.0f, 10.0f, 10.0f));
+        MrBluey->PlayerBuildingArmComp->UnlockDefenseForcePlanet(BrownDefenseForcePlanet);
 
         APlanetStore* PlanetStore = GAMEWORLD->SpawnActor<APlanetStore>(std::string("PlanetStore"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 0.0f), math::MQuaternion::Identity());
         PlanetStore->Initialize(MrBluey->GetName(), BrownDefenseForcePlanet, math::MVector3::BackwardVector(), 2.0f);

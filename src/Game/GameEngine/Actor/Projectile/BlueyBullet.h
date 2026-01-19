@@ -16,7 +16,7 @@ namespace ge
 
 		math::MVector3 Color = math::MVector3::GetColorBlueyBullet();
 		float Mass = 0.3f;
-		float Size = 1.3f;
+		float Size = 0.4f;
 
 	public:
 		ABlueyBullet(const std::string& Name)

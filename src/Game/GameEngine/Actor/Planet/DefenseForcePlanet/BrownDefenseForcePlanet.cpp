@@ -24,5 +24,10 @@ namespace ge
     void ABrownDefenseForcePlanet::Update(float deltaTime)
     {
         ADefenseForcePlanet::Update(deltaTime);
+
+        if (GetActorRoot() == nullptr)
+        {
+            debug::Output(debug::EOutputType::Always, "DebugCameraComp is nullptr");
+        }
     }
 }

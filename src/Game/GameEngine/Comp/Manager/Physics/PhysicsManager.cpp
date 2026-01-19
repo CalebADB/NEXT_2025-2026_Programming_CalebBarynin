@@ -578,7 +578,7 @@ namespace ge
             PhysicalComp1->SetHealth(Health1);
             PhysicalComp2->SetHealth(Health2);
 
-            debug::Output(debug::EOutputType::ToScreen, "D1_%.02f NH1_%.02f, D2_%.02f NH2_%.02f.  PC1_%s Collided With PC2_%s", Damage1, Damage2, PhysicalComp1->GetHealth(), PhysicalComp2->GetHealth(), PhysicalComp1->GetActorRoot()->GetCharName(), PhysicalComp2->GetActorRoot()->GetCharName());
+            //debug::Output(debug::EOutputType::ToScreen, "D1_%.02f NH1_%.02f, D2_%.02f NH2_%.02f.  PC1_%s Collided With PC2_%s", Damage1, Damage2, PhysicalComp1->GetHealth(), PhysicalComp2->GetHealth(), PhysicalComp1->GetActorRoot()->GetCharName(), PhysicalComp2->GetActorRoot()->GetCharName());
 
             if (Health1 <= 0.0f)
             {

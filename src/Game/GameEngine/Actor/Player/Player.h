@@ -56,9 +56,12 @@ namespace ge
 		virtual void Begin();
 		void Initialize(float Mass, math::MVector3 Velocity, float PlayerRadius, math::MVector3 Color);
 
+		virtual void Destroy();
+
 	protected:
 		virtual void Update(float deltaTime);
 		virtual void Render();
+
 
 	public:
 		void SetActiveCamera(EGameCameraType GameCameraType);

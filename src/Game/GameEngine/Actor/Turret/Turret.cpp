@@ -23,7 +23,7 @@ namespace ge
         ColliderComp->SetIsWireframe(true);
         PhysicalComp->SetCollisionMask(CollisionMask);
 
-        MuzzleComp->Initialize(BulletType, ReloadPeriod, ExitSpeed);
+        MuzzleComp->Initialize(BulletType, ReloadPeriod, ExitSpeed, MuzzleDisplacment);
         math::MTransformData TransformData = math::MTransformData::Identity();
         TransformData.Translate(MuzzleDisplacment);
         MuzzleComp->SetLocalTransformData(TransformData);

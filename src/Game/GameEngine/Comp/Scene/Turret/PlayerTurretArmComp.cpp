@@ -17,7 +17,7 @@ namespace ge
 	{
 		this->CameraComp = CameraComp;
 
-		TurretMuzzleComp->Initialize(EBulletType::BlueyBlaster, 0.7f, 20.0f, math::MVector3::ForwardVector());
+		TurretMuzzleComp->Initialize(EBulletType::BlueyBlaster, 0.2f, 20.0f, math::MVector3::ForwardVector());
 		ThirdPersonMuzzleRotationDisplacement = math::MQuaternion::RotationFromVectorToVector(math::MVector3::ForwardVector(), math::MVector3(0.0f, 0.2f, 2.0f)).GetNormalized();
 	}
 

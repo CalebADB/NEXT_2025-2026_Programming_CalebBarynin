@@ -46,7 +46,7 @@ namespace ge
         return NearestTurretTrack;
     }
 
-    bool ADefenseForcePlanet::AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position)
+    bool ADefenseForcePlanet::AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position, float DegreeSpeed, float DegreeOffset)
     {
         GTurretTrackComp* NearestTurretTrackComp = GetNearestTurretTrackComp(Position);
         if (NearestTurretTrackComp == nullptr)
@@ -63,7 +63,7 @@ namespace ge
         }
         case ETurretType::PinkyBlaster:
         {
-            NearestTurretTrackComp->PlacePinkyTurret(TurretType, Position);
+            NearestTurretTrackComp->PlacePinkyTurret(TurretType, Position, DegreeSpeed, DegreeOffset);
             return true;
         }
         }

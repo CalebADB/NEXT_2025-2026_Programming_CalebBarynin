@@ -101,7 +101,7 @@ namespace ge
             static MVector3 GetColorBlueyStore() { return MVector3::GetColorRGB(40, 150, 200); }
 
             static MVector3 GetColorDrPinky() { return MVector3::GetColorRGB(150, 106, 4); }
-            static MVector3 GetColorPinkyBullet() { return MVector3::GetColorRGB(220, 190, 0); }
+            static MVector3 GetColorPinkyBullet() { return MVector3::GetColorRGB(220, 150, 60); }
             static MVector3 GetColorPinkyBlaster() { return MVector3::GetColorRGB(100, 30, 30); }
             static MVector3 GetColorPinkyGrey() { return MVector3::GetColorRGB(240, 120, 110); }
 

@@ -13,6 +13,10 @@ namespace ge
 		SetSpaceBootsImpulse(GameData->MrBluey.JumpImpulse);
 		SetSpaceBootsSpeed(GameData->MrBluey.SurfaceThrust);
 
+		PhysicalComp->SetHealth(100000.0f);
+		PhysicalComp->SetDamage(100.0f);
+		PhysicalComp->SetReward(0);
+
 		PhysicalComp->SetCollisionMask(ECollisionMask::Bluey);
 	}
 

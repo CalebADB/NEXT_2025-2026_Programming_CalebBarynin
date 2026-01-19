@@ -172,6 +172,18 @@ namespace ge
             return;
         }
 
+        if (!math::MVector3::IsValid(GetOwner()->GetGlobalTransformData().Position))
+        {
+            debug::Output(debug::EOutputType::Always, "Error: Owner GlobalTransformData is invalid");
+
+        }
+
+        if (!math::MVector3::IsValid(LocalTransformData.Position))
+        {
+            debug::Output(debug::EOutputType::Always, "Error: LocalTransformData is invalid");
+            LocalTransformData.Position = math::MVector3::ZeroVector();
+        }
+
         GlobalTransformData = GetOwner()->GetGlobalTransformData().TransformedBy(LocalTransformData);
     }
 };

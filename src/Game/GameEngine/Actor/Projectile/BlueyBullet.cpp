@@ -17,6 +17,9 @@ namespace ge
         ABullet::Initialize(ECollisionMask::Bluey, Mass, Velocity, Size);
 
         CubeMeshComp->Initialize(Size * 2.0f, math::MVector3::GetColorBlueyBullet(), true);
+        math::MTransformData TransformData = math::MTransformData::Identity();
+        TransformData.Rotation = math::MQuaternion::RotationFromVectorToVector(math::MVector3::UpVector(), math::MVector3::OneVector()).GetNormalized();
+        CubeMeshComp->SetLocalTransformData(TransformData);
     }
 
     void ABlueyBullet::Update(float deltaTime)
@@ -24,7 +27,7 @@ namespace ge
         ABullet::Update(deltaTime);
 
         math::MTransformData TransformData = GetLocalTransformData();
-        TransformData.Rotate(math::MQuaternion::FromEuler(math::MVector3::RightVector() * deltaTime));
+        TransformData.Rotate(math::MQuaternion::FromEuler(math::MVector3(1.0f, 1.3f,0.3f) * deltaTime));
 
         SetLocalTransformData(TransformData);
     }
