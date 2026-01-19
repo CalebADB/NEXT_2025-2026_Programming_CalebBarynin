@@ -40,7 +40,7 @@ namespace ge
         // Laser
 
         // Pink
-        BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster, math::MVector3(20.0f, 0.0f, 0.0f));
+        BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster, math::MVector3(20.0f, 1.0f, 1.0f));
         // Wall Turrets
         // Canon 
 

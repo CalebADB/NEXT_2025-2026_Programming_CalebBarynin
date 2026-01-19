@@ -23,7 +23,6 @@ namespace ge
 		std::vector<GPhysicalComp*> PhysicalComps;
 		std::list<GPlanetNavigationComp*> PlanetNavigationComps;
 		std::list<GGravityWellComp*> GravityWellComps;
-		GOctree* Octree = nullptr;
 
 	public:
 		GPhysicsManagerComp(const std::string& Name)
@@ -49,8 +48,8 @@ namespace ge
 		void HandleForces(float deltaTime);
 		void HandleDisplacement(float deltaTime);
 
-		void ResetTriggerCollisions();
 		void CheckCollisions();
+		void ResetTriggerCollisions();
 
 	private:
 		math::MVector3 GetGravityAtPosition(math::MVector3 Position);

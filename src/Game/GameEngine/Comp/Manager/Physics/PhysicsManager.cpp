@@ -14,14 +14,9 @@ namespace ge
     void GPhysicsManagerComp::Begin()
     {
         GManagerComp::Begin();
-
-        Octree = GAMEWORLD->NewObject<GOctree>("Octree");
-        Octree->Initialize(math::MVector3::ZeroVector(), 2000.0f);
     }
     void GPhysicsManagerComp::Destroy()
     {
-        Octree->Destroy();
-
         GManagerComp::Destroy();
     }
     void GPhysicsManagerComp::AddPlayerInputComp(GPlayerInputComp* PlayerInputComp)
@@ -31,7 +26,6 @@ namespace ge
     void GPhysicsManagerComp::AddPhysicalComp(GPhysicalComp* PhysicalComp)
     {
         PhysicalComps.push_back(PhysicalComp);
-        Octree->Insert(PhysicalComp);
     }
 
     void GPhysicsManagerComp::AddPlanetNavigationComp(GPlanetNavigationComp* PlanetNavigationComp)
@@ -74,7 +68,6 @@ namespace ge
         {
             if (*it == PhysicalComp)
             {
-                Octree->Remove(PhysicalComp);
                 PhysicalComps.erase(it);
                 return;
             }
@@ -219,15 +212,31 @@ namespace ge
         }
     }
 
-    math::MVector3 GPhysicsManagerComp::GetGravityAtPosition(math::MVector3 Position)
-    {
-        math::MVector3 Gravity = math::MVector3::ZeroVector();
 
-        for (GGravityWellComp* GravityWellComp : GravityWellComps)
+
+    void GPhysicsManagerComp::CheckCollisions()
+    {
+        ResetTriggerCollisions();
+        // Iterate through all physical components
+        for (GPhysicalComp* PhysicalComp1 : PhysicalComps)
         {
-            Gravity = Gravity + GravityWellComp->GetGravityAtPosition(Position);
+            for (GPhysicalComp* PhysicalComp2 : PhysicalComps)
+            {
+                if (PhysicalComp1 == PhysicalComp2) continue;
+
+                if (PhysicalComp1->GetCollisionMask() == PhysicalComp2->GetCollisionMask()) continue;
+
+                if (!GPhysicalComp::CalcCollision(PhysicalComp1, PhysicalComp2)) continue;
+
+                HandleCollision(PhysicalComp1, PhysicalComp2);
+            }
         }
-        return Gravity;
+
+        //for (GPhysicalComp* PhysicalComp : PhysicalComps)
+        //{
+        //    PhysicalComp->HandleOngoingCollisions();
+        //}
+
     }
 
     void GPhysicsManagerComp::ResetTriggerCollisions()
@@ -242,28 +251,15 @@ namespace ge
         }
     }
 
-    void GPhysicsManagerComp::CheckCollisions()
+    math::MVector3 GPhysicsManagerComp::GetGravityAtPosition(math::MVector3 Position)
     {
-        ResetTriggerCollisions();
-        // Iterate through all physical components
-        for (int PhysicalComp1Idx = 0; PhysicalComp1Idx < PhysicalComps.size(); PhysicalComp1Idx++)
+        math::MVector3 Gravity = math::MVector3::ZeroVector();
+
+        for (GGravityWellComp* GravityWellComp : GravityWellComps)
         {
-            GPhysicalComp* PhysicalComp1 = PhysicalComps[PhysicalComp1Idx];
-            for (GPhysicalComp* PhysicalComp2 : Octree->GetPossibleCollisions(PhysicalComp1))
-            {
-                if (PhysicalComp1 == PhysicalComp2) continue;
-
-                if (!GPhysicalComp::CalcCollision(PhysicalComp1, PhysicalComp2)) continue;
-
-                HandleCollision(PhysicalComp1, PhysicalComp2);
-            }
+            Gravity = Gravity + GravityWellComp->GetGravityAtPosition(Position);
         }
-
-        for (GPhysicalComp* PhysicalComp : PhysicalComps)
-        {
-            //PhysicalComp->HandleOngoingCollisions();
-        }
-
+        return Gravity;
     }
 
     void GPhysicsManagerComp::HandleCollision(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2)

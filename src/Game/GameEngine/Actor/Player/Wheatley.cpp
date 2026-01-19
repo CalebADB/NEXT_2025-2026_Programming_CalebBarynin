@@ -16,6 +16,8 @@ namespace ge
 
 		PlayerArmComp->SetMaxThrowMagnitude(GameData->Wheatley.MaxThrowImpulse);
 		PlayerArmComp->SetWindUpRate(GameData->Wheatley.WindUpRate);
+
+		PhysicalComp->SetCollisionMask(ECollisionMask::Bluey);
 	}
 
 	void AWheatley::SpendMoney(float Money)
