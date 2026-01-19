@@ -316,6 +316,11 @@ namespace ge
 		this->Damage = Damage;
 	}
 
+	void GPhysicalComp::SetReward(float Reward)
+	{
+		this->Reward = Reward;
+	}
+
 	float GPhysicalComp::GetHealth()
 	{
 		return Health;
@@ -324,6 +329,11 @@ namespace ge
 	float GPhysicalComp::GetDamage()
 	{
 		return Damage;
+	}
+
+	int GPhysicalComp::GetReward()
+	{
+		return Reward;
 	}
 
 	void GPlanetPhysicalComp::Begin()

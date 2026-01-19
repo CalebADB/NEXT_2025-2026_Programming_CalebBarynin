@@ -42,7 +42,7 @@ namespace ge
         {
             APinkyBullet* Bullet = GAMEWORLD->SpawnActor<APinkyBullet>(std::string("PinkyBlasterBullet"), GAMEWORLD, TransformData.Position, TransformData.Rotation);
             Bullet->Initialize(BulletVelocity);
-            Bullet->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->BlueyBlasterBulletEntityData);
+            Bullet->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->PinkyBlasterBulletEntityData);
             break;
         }
         }

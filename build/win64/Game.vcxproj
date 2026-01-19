@@ -128,7 +128,6 @@
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
@@ -197,7 +196,6 @@
       <DebugInformationFormat>
       </DebugInformationFormat>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
@@ -266,7 +264,6 @@
       <DebugInformationFormat>
       </DebugInformationFormat>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
@@ -334,7 +331,6 @@
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>

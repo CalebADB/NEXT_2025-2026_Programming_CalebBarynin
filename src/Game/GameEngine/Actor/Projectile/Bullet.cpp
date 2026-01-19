@@ -28,12 +28,6 @@ namespace ge
     {
         AProjectile::Update(deltaTime);
 
-        if (PhysicalComp == nullptr)
-        {
-            return;
-        }
-        
-        debug::Output(debug::EOutputType::ToScreenFrameLife_C, "PC1_%d ", PhysicalComp->DebugProjectilePhysicalComp());
         HandleLife(deltaTime);
     }
 
@@ -46,7 +40,8 @@ namespace ge
     {
         this->GameEntityData = GameEntityData;
         PhysicalComp->SetHealth(GameEntityData.Health);
-        PhysicalComp->SetDamage(GameEntityData.Damage);
+        PhysicalComp->SetDamage(GameEntityData.Damage); 
+        PhysicalComp->SetReward(GameEntityData.Reward);
     }
     
     void ABullet::HandleLife(float deltaTime)
@@ -57,9 +52,5 @@ namespace ge
         {
             Destroy();
         }
-        //else if (PhysicalComp->GetHealth() <= 0.0f)
-        //{
-        //    Destroy();
-        //}
     }
 };

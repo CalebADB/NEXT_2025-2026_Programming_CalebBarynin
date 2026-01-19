@@ -14,6 +14,8 @@ namespace ge
 		AActor* Owner = nullptr;
 		std::list<AActor*> AttachedActors;
 
+		bool bIsPhysicalCompInPhysicsManager = false;
+
 	public:
 		AActor(const std::string& Name) 
 			:
@@ -32,6 +34,9 @@ namespace ge
 		void DestroyAttachedActors();
 		bool DettachActor(AActor* Actor);
 		AActor* GetOwner() const;
+
+		bool GetPhysicalCompInPhysicsManager();
+		void SetPhysicalCompInPhysicsManager(bool bIsPhysicalCompInPhysicsManager);
 
 	protected:
 		void CalcGlobalTransformData();

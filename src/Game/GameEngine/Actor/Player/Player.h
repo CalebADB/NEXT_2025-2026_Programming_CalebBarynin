@@ -26,6 +26,8 @@ namespace ge
 		bool bShouldToggleSnapToTurretTrack = false;
 		bool bIsSnapToTurretTrack = false;
 
+		int Money = 0;
+
 	protected:
 		AParticleEffect* ParticleEffect = nullptr;
 
@@ -59,6 +61,8 @@ namespace ge
 		void SetInputType(EGameInputType GameInputType);
 		void SetCameraType(EGameCameraType GameCameraType);
 		GCameraComp* GetActiveCamera();
+
+		void CollectReward(int Reward);
 
 	private:
 		void HandleSnapToTurretTrack();

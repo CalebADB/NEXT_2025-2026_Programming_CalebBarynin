@@ -49,6 +49,8 @@ namespace ge
 
         HandleSnapToTurretTrack();
 
+        debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Player_%s has Money_%d", this->GetCharName(), Money);
+
         math::MTransformData GTransformData = GetGlobalTransformData();
         debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s GPosition: (%.2f, %.2f, %.2f)", this->GetCharName(), GTransformData.Position.X, GTransformData.Position.Y, GTransformData.Position.Z);
         debug::Output(debug::EOutputType::ToScreenFrameLife_A, "%20s GRotation: (%.2f, %.2f, %.2f)", this->GetCharName(), math::MQuaternion::ToEuler(GTransformData.Rotation).X, math::MQuaternion::ToEuler(GTransformData.Rotation).Y, math::MQuaternion::ToEuler(GTransformData.Rotation).Z);
@@ -92,6 +94,11 @@ namespace ge
     GCameraComp* APlayer::GetActiveCamera()
     {
         return CameraComp;
+    }
+
+    void APlayer::CollectReward(int Reward)
+    {
+        Money += Reward;
     }
 
     void APlayer::HandleSnapToTurretTrack()

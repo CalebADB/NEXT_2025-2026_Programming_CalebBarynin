@@ -155,6 +155,16 @@ namespace ge
         return Owner;
     }
 
+    bool AActor::GetPhysicalCompInPhysicsManager()
+    {
+        return bIsPhysicalCompInPhysicsManager;
+    }
+
+    void AActor::SetPhysicalCompInPhysicsManager(bool bIsPhysicalCompInPhysicsManager)
+    {
+        this->bIsPhysicalCompInPhysicsManager = bIsPhysicalCompInPhysicsManager;
+    }
+
     void AActor::CalcGlobalTransformData()
     {
         if (GetOwner() == nullptr)

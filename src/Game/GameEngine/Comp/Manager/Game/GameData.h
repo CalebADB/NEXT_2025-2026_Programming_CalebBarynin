@@ -52,7 +52,7 @@ namespace ge
 			0);
 			
 		FGameEntityData BlueyBlasterBulletEntityData = FGameEntityData(
-			50.0f,
+			500.0f,
 			60.0f,
 			0,
 			0);

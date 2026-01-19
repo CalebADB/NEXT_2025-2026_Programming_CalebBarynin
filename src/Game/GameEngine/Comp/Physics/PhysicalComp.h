@@ -55,6 +55,7 @@ namespace ge
         // Game
         float Health = 2.0f;
         float Damage = 1.0f;
+        int Reward = 1;
 
     public:
         GPhysicalComp(const std::string& Name) 
@@ -97,8 +98,10 @@ namespace ge
         // Game
         void SetHealth(float Health);
         void SetDamage(float Damage);
+        void SetReward(float Reward);
         float GetHealth();
         float GetDamage();
+        int GetReward();
     };
 
     class GPlanetPhysicalComp : public GPhysicalComp

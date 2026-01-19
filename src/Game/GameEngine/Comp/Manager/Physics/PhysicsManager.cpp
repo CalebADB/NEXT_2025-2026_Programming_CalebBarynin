@@ -2,6 +2,7 @@
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
+#include "GameEngine/Actor/Actor.h"
 #include "GameEngine/Actor/Planet/Planet.h"
 #include "GameEngine/Actor/Player/Player.h"
 #include "GameEngine/Actor/PressureWave/PressureWave.h"
@@ -26,6 +27,9 @@ namespace ge
     void GPhysicsManagerComp::AddPhysicalComp(GPhysicalComp* PhysicalComp)
     {
         PhysicalComps.push_back(PhysicalComp);
+
+        AActor* Actor = (AActor*)(PhysicalComp->GetActorRoot());
+        Actor->SetPhysicalCompInPhysicsManager(true);
     }
 
     void GPhysicsManagerComp::AddPlanetNavigationComp(GPlanetNavigationComp* PlanetNavigationComp)
@@ -557,8 +561,7 @@ namespace ge
     }
     void GPhysicsManagerComp::HandleGameEntityCollision(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2)
     {
-        if ((PhysicalComp1->GetCollisionMask() == ECollisionMask::Bluey && PhysicalComp2->GetCollisionMask() == ECollisionMask::Pinky) ||
-            (PhysicalComp1->GetCollisionMask() == ECollisionMask::Pinky && PhysicalComp2->GetCollisionMask() == ECollisionMask::Bluey))
+        if ((PhysicalComp1->GetCollisionMask() == ECollisionMask::Bluey && PhysicalComp2->GetCollisionMask() == ECollisionMask::Pinky))
         {
             float Health1 = PhysicalComp1->GetHealth();
             float Health2 = PhysicalComp2->GetHealth();
@@ -571,10 +574,26 @@ namespace ge
             float Damage1 = PhysicalComp1->GetDamage();
             float Damage2 = PhysicalComp2->GetDamage();
 
-            PhysicalComp1->SetHealth(Health1 - Damage2);
-            PhysicalComp1->SetHealth(Health2 - Damage1);
+            Health1 -= Damage2;
+            Health2 -= Damage1;
+
+            PhysicalComp1->SetHealth(Health1);
+            PhysicalComp2->SetHealth(Health2);
 
             //debug::Output(debug::EOutputType::ToScreen, "D1_%.02f NH1_%.02f, D2_%.02f NH2_%.02f.  PC1_%s Collided With PC2_%s", Damage1, Damage2, PhysicalComp1->GetHealth(), PhysicalComp2->GetHealth(), PhysicalComp1->GetActorRoot()->GetCharName(), PhysicalComp2->GetActorRoot()->GetCharName());
+
+            if (Health1 <= 0.0f)
+            {
+                ((AActor*)(PhysicalComp1->GetActorRoot()))->Destroy();
+            }
+
+            if (Health2 <= 0.0f)
+            {
+                GAMEWORLD->GameManagerComp->GetPlayer()->CollectReward(PhysicalComp2->GetReward());                 
+                ((AActor*)(PhysicalComp2->GetActorRoot()))->Destroy();
+            }
+
+
             //GGameEntityComp* GameEntityComp1 = PhysicalComp1->GetGameEntityComp();
             //GGameEntityComp* GameEntityComp2 = PhysicalComp2->GetGameEntityComp();
 
