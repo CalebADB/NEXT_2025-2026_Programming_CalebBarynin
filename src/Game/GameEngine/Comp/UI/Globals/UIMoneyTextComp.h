@@ -3,14 +3,14 @@
 
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
 
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 
 namespace ge
 {
 	class GUIMoneyTextComp : public GUITextComp
 	{
 	private:
-		AWheatley* Wheatley = nullptr;
+		AMrBluey* MrBluey = nullptr;
 
 	public:
 		GUIMoneyTextComp(const std::string& Name)
@@ -19,7 +19,7 @@ namespace ge
 		{
 		};
 
-		void Initialize(AWheatley* Wheatley);
+		void Initialize(AMrBluey* MrBluey);
 
 		virtual void UpdateUI();
 	};

@@ -189,22 +189,22 @@ namespace ge
 		else if (App::IsKeyPressed(App::KEY_L) && App::IsKeyPressed(App::KEY_1))
 		{
 			bShouldSwitchLevels = true;
-			NextGameLevelType = EGameLevelType::GolfCourse1;
+			NextGameLevelType = EGameLevelType::DefenseForceLevel1;
 		}
 		else if (App::IsKeyPressed(App::KEY_L) && App::IsKeyPressed(App::KEY_2)) 
 		{
 			bShouldSwitchLevels = true;
-			NextGameLevelType = EGameLevelType::GolfCourse2;
+			NextGameLevelType = EGameLevelType::DefenseForceLevel2;
 		}
 		else if (App::IsKeyPressed(App::KEY_L) && App::IsKeyPressed(App::KEY_3)) 
 		{
 			bShouldSwitchLevels = true;
-			NextGameLevelType = EGameLevelType::GolfCourse3;
+			NextGameLevelType = EGameLevelType::DefenseForceLevel3;
 		}
 		else if (App::IsKeyPressed(App::KEY_L) && App::IsKeyPressed(App::KEY_4)) 
 		{
 			bShouldSwitchLevels = true;
-			NextGameLevelType = EGameLevelType::GolfCourse4;
+			NextGameLevelType = EGameLevelType::DefenseForceLevel4;
 		}
 	}
 
@@ -280,23 +280,17 @@ namespace ge
 		case EGameLevelType::Debug2:
 			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
 		case EGameLevelType::Debug3:
-			GameLevel = GAMEWORLD->NewObject<GDebug3GameLevel>("Debug3GameLevel"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
 		case EGameLevelType::TitleMenu:
 			GameLevel = GAMEWORLD->NewObject<GTitleMenuGameLevel>("TitleMenuGameLevel"); break;
 		case EGameLevelType::StoreMenu:
 			GameLevel = GAMEWORLD->NewObject<GStoreMenuGameLevel>("StoreMenuGameLevel"); break;
-		case EGameLevelType::GolfCourse1:
+		case EGameLevelType::DefenseForceLevel1:
 			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel1>("DefenseForceLevel1"); break;
-		case EGameLevelType::GolfCourse2:
-			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
-		case EGameLevelType::GolfCourse3:
-			GameLevel = GAMEWORLD->NewObject<GGolfCourse3GameLevel>("GolfCourse3GameLevel"); break;
-		case EGameLevelType::GolfCourse4:
-			return; // GameLevel = GAMEWORLD->NewObject<GGolfCourse4GameLevel>("GolfCourse4GameLevel"); break;
-		case EGameLevelType::GolfCourse5:
-			return; // GameLevel = GAMEWORLD->NewObject<GGolfCourse5GameLevel>("GolfCourse5GameLevel"); break;
-		case EGameLevelType::GolfCourse6:
-			return; // GameLevel = GAMEWORLD->NewObject<GGolfCourse6GameLevel>("GolfCourse6GameLevel"); break;
+		case EGameLevelType::DefenseForceLevel2:
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel1>("DefenseForceLevel1"); break;
+		case EGameLevelType::DefenseForceLevel3:
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel1>("DefenseForceLevel1"); break;
 		}
 
 		GameLevel->Initialize(GameData);
@@ -343,10 +337,10 @@ namespace ge
 
 		if (MrBluey != nullptr)
 		{
-			GameData->Wheatley.Money = MrBluey->GetMoney();
-			GameData->Wheatley.MaxFuelLevel = MrBluey->GetMaxFuelLevel();
-			GameData->Wheatley.FuelLevel = MrBluey->GetFuelLevel();
-			GameData->Wheatley.FuelTankVersion = MrBluey->GetFuelTankVersion();
+			GameData->MrBluey.Money = MrBluey->GetMoney();
+			GameData->MrBluey.MaxFuelLevel = MrBluey->GetMaxFuelLevel();
+			GameData->MrBluey.FuelLevel = MrBluey->GetFuelLevel();
+			GameData->MrBluey.FuelTankVersion = MrBluey->GetFuelTankVersion();
 		}
 
 	}

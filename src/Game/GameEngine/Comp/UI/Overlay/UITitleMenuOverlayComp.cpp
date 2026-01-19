@@ -20,9 +20,9 @@ namespace ge
 		AttachComp(this, BackgroundTitleBoxComp);
 		UIComps.push_back(BackgroundTitleBoxComp);
 
-		BackgroundGolfCourseBoxComp = GAMEWORLD->NewComp<GUIBoxComp>("BackgroundGolfCourseBoxComp");;
-		AttachComp(this, BackgroundGolfCourseBoxComp);
-		UIComps.push_back(BackgroundGolfCourseBoxComp);
+		BackgroundDefenseForceLevelBoxComp = GAMEWORLD->NewComp<GUIBoxComp>("BackgroundDefenseForceLevelBoxComp");;
+		AttachComp(this, BackgroundDefenseForceLevelBoxComp);
+		UIComps.push_back(BackgroundDefenseForceLevelBoxComp);
 
 		BackgroundUnlockBoxComp = GAMEWORLD->NewComp<GUIBoxComp>("BackgroundFrameUnlockBoxComp");;
 		AttachComp(this, BackgroundUnlockBoxComp);
@@ -57,40 +57,40 @@ namespace ge
 		AttachComp(this, StoreMenuLevelSelectButtonComp);
 		UIComps.push_back(StoreMenuLevelSelectButtonComp);
 
-		GolfCourse1LevelSelectButtonComp = GAMEWORLD->NewComp<GUIGolfCourseSelectButtonComp>("GolfCourse1LevelSelectButtonComp");
-		AttachComp(this, GolfCourse1LevelSelectButtonComp);
-		UIComps.push_back(GolfCourse1LevelSelectButtonComp);
+		DefenseForceLevel1LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel1LevelSelectButtonComp");
+		AttachComp(this, DefenseForceLevel1LevelSelectButtonComp);
+		UIComps.push_back(DefenseForceLevel1LevelSelectButtonComp);
 
-		GolfCourse2LevelSelectButtonComp = GAMEWORLD->NewComp<GUIGolfCourseSelectButtonComp>("GolfCourse2LevelSelectButtonComp");
-		AttachComp(this, GolfCourse2LevelSelectButtonComp);
-		UIComps.push_back(GolfCourse2LevelSelectButtonComp);
+		DefenseForceLevel2LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel2LevelSelectButtonComp");
+		AttachComp(this, DefenseForceLevel2LevelSelectButtonComp);
+		UIComps.push_back(DefenseForceLevel2LevelSelectButtonComp);
 
-		GolfCourse3LevelSelectButtonComp = GAMEWORLD->NewComp<GUIGolfCourseSelectButtonComp>("GolfCourse3LevelSelectButtonComp");
-		AttachComp(this, GolfCourse3LevelSelectButtonComp);
-		UIComps.push_back(GolfCourse3LevelSelectButtonComp);
+		DefenseForceLevel3LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel3LevelSelectButtonComp");
+		AttachComp(this, DefenseForceLevel3LevelSelectButtonComp);
+		UIComps.push_back(DefenseForceLevel3LevelSelectButtonComp);
 
-		GolfCourse4LevelSelectButtonComp = GAMEWORLD->NewComp<GUIGolfCourseSelectButtonComp>("GolfCourse4LevelSelectButtonComp");
-		AttachComp(this, GolfCourse4LevelSelectButtonComp);
-		UIComps.push_back(GolfCourse4LevelSelectButtonComp);
+		DefenseForceLevel4LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel4LevelSelectButtonComp");
+		AttachComp(this, DefenseForceLevel4LevelSelectButtonComp);
+		UIComps.push_back(DefenseForceLevel4LevelSelectButtonComp);
 
-		GolfCourse5LevelSelectButtonComp = GAMEWORLD->NewComp<GUIGolfCourseSelectButtonComp>("GolfCourse5LevelSelectButtonComp");
-		AttachComp(this, GolfCourse5LevelSelectButtonComp);
-		UIComps.push_back(GolfCourse5LevelSelectButtonComp);
+		DefenseForceLevel5LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel5LevelSelectButtonComp");
+		AttachComp(this, DefenseForceLevel5LevelSelectButtonComp);
+		UIComps.push_back(DefenseForceLevel5LevelSelectButtonComp);
 
-		GolfCourse6LevelSelectButtonComp = GAMEWORLD->NewComp<GUIGolfCourseSelectButtonComp>("GolfCourse6LevelSelectButtonComp");;
-		AttachComp(this, GolfCourse6LevelSelectButtonComp);
-		UIComps.push_back(GolfCourse6LevelSelectButtonComp);
+		DefenseForceLevel6LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel6LevelSelectButtonComp");;
+		AttachComp(this, DefenseForceLevel6LevelSelectButtonComp);
+		UIComps.push_back(DefenseForceLevel6LevelSelectButtonComp);
 	}
 
 	void GUITitleMenuOverlayComp::Initialize(
-		AWheatley* Wheatley,
+		AMrBluey* MrBluey,
 		GUILevelSelectButtonComp*& StoreMenuLevelSelectButtonCompPtr,  
-		GUILevelSelectButtonComp*& GolfCourse1LevelSelectButtonCompPtr,
-		GUILevelSelectButtonComp*& GolfCourse2LevelSelectButtonCompPtr,
-		GUILevelSelectButtonComp*& GolfCourse3LevelSelectButtonCompPtr,
-		GUILevelSelectButtonComp*& GolfCourse4LevelSelectButtonCompPtr,
-		GUILevelSelectButtonComp*& GolfCourse5LevelSelectButtonCompPtr,
-		GUILevelSelectButtonComp*& GolfCourse6LevelSelectButtonCompPtr,
+		GUILevelSelectButtonComp*& DefenseForceLevel1LevelSelectButtonCompPtr,
+		GUILevelSelectButtonComp*& DefenseForceLevel2LevelSelectButtonCompPtr,
+		GUILevelSelectButtonComp*& DefenseForceLevel3LevelSelectButtonCompPtr,
+		GUILevelSelectButtonComp*& DefenseForceLevel4LevelSelectButtonCompPtr,
+		GUILevelSelectButtonComp*& DefenseForceLevel5LevelSelectButtonCompPtr,
+		GUILevelSelectButtonComp*& DefenseForceLevel6LevelSelectButtonCompPtr,
 		float Course1Reward,
 		float Course2Reward,
 		float Course3Reward,
@@ -102,37 +102,37 @@ namespace ge
 	{
 		DebugLogComp->Initialize();
 
-		MoneyTextComp->Initialize(Wheatley);
-		FuelScalarBarComp->Initialize(Wheatley);
+		MoneyTextComp->Initialize(MrBluey);
+		FuelScalarBarComp->Initialize(MrBluey);
 
 		StoreMenuLevelSelectButtonComp->Initialize(math::MVector2(100.0f, 60.0f), CursorComp);
-		GolfCourse1LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 450.0f), CursorComp, 1, Course1Reward);
-		GolfCourse2LevelSelectButtonComp->Initialize(math::MVector2(240.0f, 425.0f), CursorComp, 2, Course2Reward);
-		GolfCourse3LevelSelectButtonComp->Initialize(math::MVector2(424.0f, 400.0f), CursorComp, 3, Course3Reward);
-		GolfCourse4LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 300.0f), CursorComp, 4, Course4Reward);
-		GolfCourse5LevelSelectButtonComp->Initialize(math::MVector2(240.0f, 275.0f), CursorComp, 5, Course5Reward);
-		GolfCourse6LevelSelectButtonComp->Initialize(math::MVector2(424.0f, 250.0f), CursorComp, 6, Course6Reward);
+		DefenseForceLevel1LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 450.0f), CursorComp, 1, Course1Reward);
+		DefenseForceLevel2LevelSelectButtonComp->Initialize(math::MVector2(240.0f, 425.0f), CursorComp, 2, Course2Reward);
+		DefenseForceLevel3LevelSelectButtonComp->Initialize(math::MVector2(424.0f, 400.0f), CursorComp, 3, Course3Reward);
+		DefenseForceLevel4LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 300.0f), CursorComp, 4, Course4Reward);
+		DefenseForceLevel5LevelSelectButtonComp->Initialize(math::MVector2(240.0f, 275.0f), CursorComp, 5, Course5Reward);
+		DefenseForceLevel6LevelSelectButtonComp->Initialize(math::MVector2(424.0f, 250.0f), CursorComp, 6, Course6Reward);
 
 		StoreMenuLevelSelectButtonCompPtr = StoreMenuLevelSelectButtonComp;
-		GolfCourse1LevelSelectButtonCompPtr = GolfCourse1LevelSelectButtonComp;
-		GolfCourse2LevelSelectButtonCompPtr = GolfCourse2LevelSelectButtonComp;
-		GolfCourse3LevelSelectButtonCompPtr = GolfCourse3LevelSelectButtonComp;
-		GolfCourse4LevelSelectButtonCompPtr = GolfCourse4LevelSelectButtonComp;
-		GolfCourse5LevelSelectButtonCompPtr = GolfCourse5LevelSelectButtonComp;
-		GolfCourse6LevelSelectButtonCompPtr = GolfCourse6LevelSelectButtonComp;
+		DefenseForceLevel1LevelSelectButtonCompPtr = DefenseForceLevel1LevelSelectButtonComp;
+		DefenseForceLevel2LevelSelectButtonCompPtr = DefenseForceLevel2LevelSelectButtonComp;
+		DefenseForceLevel3LevelSelectButtonCompPtr = DefenseForceLevel3LevelSelectButtonComp;
+		DefenseForceLevel4LevelSelectButtonCompPtr = DefenseForceLevel4LevelSelectButtonComp;
+		DefenseForceLevel5LevelSelectButtonCompPtr = DefenseForceLevel5LevelSelectButtonComp;
+		DefenseForceLevel6LevelSelectButtonCompPtr = DefenseForceLevel6LevelSelectButtonComp;
 
 		switch (CourseUnlockedCount)
 		{
 		case 1:
-			GolfCourse2LevelSelectButtonComp->SetButtonActiveState(false); 
+			DefenseForceLevel2LevelSelectButtonComp->SetButtonActiveState(false); 
 		case 2:
-			GolfCourse3LevelSelectButtonComp->SetButtonActiveState(false); 
+			DefenseForceLevel3LevelSelectButtonComp->SetButtonActiveState(false); 
 		case 3:
-			GolfCourse4LevelSelectButtonComp->SetButtonActiveState(false); 
+			DefenseForceLevel4LevelSelectButtonComp->SetButtonActiveState(false); 
 		case 4:
-			GolfCourse5LevelSelectButtonComp->SetButtonActiveState(false); 
+			DefenseForceLevel5LevelSelectButtonComp->SetButtonActiveState(false); 
 		case 5:
-			GolfCourse6LevelSelectButtonComp->SetButtonActiveState(false); 
+			DefenseForceLevel6LevelSelectButtonComp->SetButtonActiveState(false); 
 		}
 
 		InitializeBackground();
@@ -148,7 +148,7 @@ namespace ge
 			5, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 
-		TitleTextComp->SetBaseText({ {"Wheatley Plays Golf!"} });
+		TitleTextComp->SetBaseText({ {"MrBluey Plays DefenseForce!"} });
 		TitleTextComp->SetParamText({ {""} });
 	}
 
@@ -159,8 +159,8 @@ namespace ge
 		float LeftComponentsLength = 650.0f;
 
 		float UnlockBoxHeight = 180.0f;
-		float GolfCourseBoxHeight = 400.0f;
-		float TitleBoxHeight = APP_INIT_WINDOW_HEIGHT - GolfCourseBoxHeight - UnlockBoxHeight;
+		float DefenseForceLevelBoxHeight = 400.0f;
+		float TitleBoxHeight = APP_INIT_WINDOW_HEIGHT - DefenseForceLevelBoxHeight - UnlockBoxHeight;
 
 		BackgroundBoxComp->Initialize(
 			math::MVector2(0.0f, 0.0f), // Position
@@ -169,14 +169,14 @@ namespace ge
 		);
 
 		BackgroundTitleBoxComp->Initialize(
-			math::MVector2(FrameBorder, UnlockBoxHeight + GolfCourseBoxHeight + FrameBorder), // Position
+			math::MVector2(FrameBorder, UnlockBoxHeight + DefenseForceLevelBoxHeight + FrameBorder), // Position
 			math::MVector2(LeftComponentsLength - (2 * FrameBorder), TitleBoxHeight - (2 * FrameBorder)), // Size
 			false, 1, math::MVector3::GetColorFrameBackgroundBorder(), true, math::MVector3::GetColorFrameBackground()// Box
 		);
 		
-		BackgroundGolfCourseBoxComp->Initialize(
+		BackgroundDefenseForceLevelBoxComp->Initialize(
 			math::MVector2(FrameBorder, UnlockBoxHeight + FrameBorder), // Position
-			math::MVector2(LeftComponentsLength - (2 * FrameBorder), GolfCourseBoxHeight - (2 * FrameBorder)), // Size
+			math::MVector2(LeftComponentsLength - (2 * FrameBorder), DefenseForceLevelBoxHeight - (2 * FrameBorder)), // Size
 			false, 5, math::MVector3::GetColorFrameBackgroundBorder(), true, math::MVector3::GetColorFrameBackground()// Box
 		);
 		

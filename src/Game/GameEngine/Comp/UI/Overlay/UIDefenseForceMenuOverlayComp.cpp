@@ -1,10 +1,10 @@
-#include "UIGolfMenuOverlayComp.h"
+#include "UIDefenseForceMenuOverlayComp.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
 namespace ge
 {
-	void GUIGolfMenuOverlayComp::Begin()
+	void GUIDefenseForceMenuOverlayComp::Begin()
 	{
 		GUIOverlayComp::Begin();
 
@@ -38,7 +38,7 @@ namespace ge
 		AttachComp(this, StoreMenuButtonComp);
 		UIComps.push_back(StoreMenuButtonComp);
 
-		RestartButtonComp = GAMEWORLD->NewComp<GUIRestartGolfCourseButtonComp>("RestartButtonComp");
+		RestartButtonComp = GAMEWORLD->NewComp<GUIRestartDefenseForceLevelButtonComp>("RestartButtonComp");
 		AttachComp(this, RestartButtonComp);
 		UIComps.push_back(RestartButtonComp);
 
@@ -49,8 +49,8 @@ namespace ge
 
 	}
 
-	void GUIGolfMenuOverlayComp::Initialize(
-		AWheatley* Wheatley, 
+	void GUIDefenseForceMenuOverlayComp::Initialize(
+		AMrBluey* MrBluey, 
 		GUILevelSelectButtonComp*& TitleMenuButtonCompPtr,
 		GUILevelSelectButtonComp*& StoreMenuButtonCompPtr,
 		GUILevelSelectButtonComp*& RestartButtonCompPtr
@@ -58,14 +58,14 @@ namespace ge
 	{
 		DebugLogComp->Initialize();
 
-		MoneyTextComp->Initialize(Wheatley);
-		FuelScalarBarComp->Initialize(Wheatley);
+		MoneyTextComp->Initialize(MrBluey);
+		FuelScalarBarComp->Initialize(MrBluey);
 
 		TitleMenuButtonComp->Initialize(math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - 20.0f - 50.0f), CursorComp);
 		StoreMenuButtonComp->Initialize(math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - 20.0f - 50.0f - 10.0f - 50.0f), CursorComp);
 		RestartButtonComp->Initialize(math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - 20.0f - 50.0f - 10.0f - 50.0f - 10.0f - 50.0f), CursorComp);
 
-		WinScreenComp->Initialize(Wheatley, CursorComp);
+		WinScreenComp->Initialize(MrBluey, CursorComp);
 
 		TitleMenuButtonCompPtr = TitleMenuButtonComp;
 		StoreMenuButtonCompPtr = StoreMenuButtonComp;
@@ -74,7 +74,7 @@ namespace ge
 		InitializeBackground();
 
 	}
-	void GUIGolfMenuOverlayComp::InitializeBackground()
+	void GUIDefenseForceMenuOverlayComp::InitializeBackground()
 	{
 		BackgroundBoxComp->Initialize(
 			math::MVector2(0.0f, 0.0f), // Position

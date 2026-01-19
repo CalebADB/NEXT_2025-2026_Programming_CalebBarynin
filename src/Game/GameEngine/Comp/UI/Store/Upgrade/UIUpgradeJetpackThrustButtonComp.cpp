@@ -2,9 +2,9 @@
 
 namespace ge
 {
-	void GUIUpgradeJetpackThrustButtonComp::Initialize(AWheatley* Wheatley, GGameData* GameData, GUICursorComp* CursorComp)
+	void GUIUpgradeJetpackThrustButtonComp::Initialize(AMrBluey* MrBluey, GGameData* GameData, GUICursorComp* CursorComp)
 	{
-		this->Wheatley = Wheatley;
+		this->MrBluey = MrBluey;
 		this->GameData = GameData;
 
 		GUIStoreUpgradeButtonComp::Initialize(math::MVector2(1.0f, 1.0f), CursorComp, "Jetpack", "Space Thrust", 
@@ -18,17 +18,17 @@ namespace ge
 	{
 		GUIStoreUpgradeButtonComp::UpdateUI();
 
-		SetValues(GameData->Wheatley.JetpackVersion, GameData->Wheatley.JetpackThrust);
+		SetValues(GameData->MrBluey.JetpackVersion, GameData->MrBluey.JetpackThrust);
 	}
 	void GUIUpgradeJetpackThrustButtonComp::Trigger()
 	{
 		GUIStoreUpgradeButtonComp::Trigger();
 
-		if (NewItemPrice > GameData->Wheatley.Money)
+		if (NewItemPrice > GameData->MrBluey.Money)
 		{
 			return;
 		}
 
-		Wheatley->UpgradeJetpack(NewItemPrice, ItemVersion + 1, NewItemCapacity);
+		MrBluey->UpgradeJetpack(NewItemPrice, ItemVersion + 1, NewItemCapacity);
 	}
 }

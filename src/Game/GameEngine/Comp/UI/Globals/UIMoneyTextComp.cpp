@@ -2,9 +2,9 @@
 
 namespace ge
 {
-	void GUIMoneyTextComp::Initialize(AWheatley* Wheatley)
+	void GUIMoneyTextComp::Initialize(AMrBluey* MrBluey)
 	{
-		this->Wheatley = Wheatley;
+		this->MrBluey = MrBluey;
 
 		float Length = 175.0f;
 		float Height = 30.0f;
@@ -24,7 +24,7 @@ namespace ge
 
 		std::vector<std::vector<std::string>> ParamStrings = {};
 
-		std::string MoneyCountString = std::to_string(Wheatley->GetMoney());
+		std::string MoneyCountString = std::to_string(MrBluey->GetMoney());
 		size_t DecimalPosition = MoneyCountString.find('.');
 		std::vector<std::string> ParamString = { MoneyCountString.substr(0, DecimalPosition + 3) };
 

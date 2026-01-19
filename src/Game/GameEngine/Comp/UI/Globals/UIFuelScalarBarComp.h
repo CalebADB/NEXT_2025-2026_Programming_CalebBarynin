@@ -6,7 +6,7 @@
 #include "GameEngine/Comp/UI/Elements/UIScalarBarComp.h"
 
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Comp/UI/Cursor/UICursorComp.h"
 
 
@@ -20,7 +20,7 @@ namespace ge
 
 		GUITextComp* FuelTitleTextComp = nullptr;
 
-		AWheatley* Wheatley = nullptr;
+		AMrBluey* MrBluey = nullptr;
 
 		float FuelTankStorageBase = 0.0f;
 
@@ -37,7 +37,7 @@ namespace ge
 
 		virtual void Begin();
 
-		void Initialize(AWheatley* Wheatley);
+		void Initialize(AMrBluey* MrBluey);
 
 		virtual void UpdateUI();
 		virtual void RenderUI();

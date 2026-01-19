@@ -17,13 +17,13 @@ namespace ge
 		CalculationTextComp = GAMEWORLD->NewComp<GUITextComp>("CalculationTextComp");
 		AttachComp(this, CalculationTextComp);
 
-		CollectMoneyButtonComp = GAMEWORLD->NewComp<UICollectGolfMoneyComp>("CollectMoneyButtonComp");
+		CollectMoneyButtonComp = GAMEWORLD->NewComp<UICollectDefenseForceMoneyComp>("CollectMoneyButtonComp");
 		AttachComp(this, CollectMoneyButtonComp);
 	}
 
-	void GUIWinScreenComp::Initialize(AWheatley* Wheatley, GUICursorComp* CursorComp)
+	void GUIWinScreenComp::Initialize(AMrBluey* MrBluey, GUICursorComp* CursorComp)
 	{
-		this->Wheatley = Wheatley;
+		this->MrBluey = MrBluey;
 
 		float BackgroundWidth = (APP_INIT_WINDOW_WIDTH) / 2.0f;
 		float BackgroundHeight = (APP_INIT_WINDOW_HEIGHT) / 2.0f;
@@ -52,7 +52,7 @@ namespace ge
 		);
 
 		CollectMoneyButtonComp->Initialize(
-			Wheatley,
+			MrBluey,
 			math::MVector2(BackgroundX + FrameSpacing, BackgroundY + FrameSpacing),
 			math::MVector2(BackgroundWidth - (FrameSpacing * 2), 60),
 			CursorComp,
@@ -84,7 +84,7 @@ namespace ge
 	{
 		GUIComp::UpdateUI();
 
-		if (Wheatley->GetIsGameWon())
+		if (MrBluey->GetIsGameWon())
 		{
 			if (!bIsMoneyCalculated)
 			{
@@ -108,7 +108,7 @@ namespace ge
 	{
 		GUIComp::RenderUI();
 
-		if (!Wheatley->GetIsGameWon())
+		if (!MrBluey->GetIsGameWon())
 		{
 			return;
 		}
@@ -120,13 +120,13 @@ namespace ge
 
 	void GUIWinScreenComp::SetValues()
 	{
-		float LevelReward = Wheatley->GetLevelReward();
-		int UnderPar = (((0) < (Wheatley->GetPar() - Wheatley->GetThrowCount())) ? (0) : (Wheatley->GetPar() - Wheatley->GetThrowCount())); // (((a) < (b)) ? (a) : (b))
-		float ParBonus = Wheatley->GetParBonus();
-		float ParTotal = (float)UnderPar * ParBonus;
-		float UnderTime = std::fmaxf(0, Wheatley->GetGoalTime() - Wheatley->GetLevelTime());
-		float TimeBonus = Wheatley->GetTimeBonus();
-		float TimeTotal = UnderTime * TimeBonus;
+		float LevelReward = 0.0f;
+		int UnderPar = 0;
+		float ParBonus = 0.0f;
+		float ParTotal = 0.0f;
+		float UnderTime = 0.0f;
+		float TimeBonus = 0.0f;
+		float TimeTotal = 0.0f;
 		Total = LevelReward + ParTotal + TimeTotal;
 		
 		CalculationTextComp->SetParamText({

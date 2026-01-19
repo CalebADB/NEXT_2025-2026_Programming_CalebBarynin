@@ -1,10 +1,10 @@
-#include "UIGolfLevelInfoComp.h"
+#include "UIDefenseForceLevelInfoComp.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
 namespace ge
 {
-	void GUIGolfLevelInfoComp::Begin()
+	void GUIDefenseForceLevelInfoComp::Begin()
 	{
 		GUIComp::Begin();
 
@@ -12,9 +12,9 @@ namespace ge
 		AttachComp(this, TextComp);
 
 	}
-	void GUIGolfLevelInfoComp::Initialize(AWheatley* Wheatley)
+	void GUIDefenseForceLevelInfoComp::Initialize(AMrBluey* MrBluey)
 	{
-		this->Wheatley = Wheatley;
+		this->MrBluey = MrBluey;
 
 		TextComp->Initialize(
 			math::MVector2(APP_INIT_WINDOW_WIDTH - Width - Spacing , Spacing), // Position
@@ -30,19 +30,19 @@ namespace ge
 			}
 		);
 	}
-	void GUIGolfLevelInfoComp::UpdateUI()
+	void GUIDefenseForceLevelInfoComp::UpdateUI()
 	{
 		GUIComp::UpdateUI();
 
-		SetValues(Wheatley->GetPar(), Wheatley->GetThrowCount(), Wheatley->GetLevelTime(), Wheatley->GetGoalTime());
+		SetValues(0, 0, 0.0f, 0.0f);
 	}
-	void GUIGolfLevelInfoComp::RenderUI()
+	void GUIDefenseForceLevelInfoComp::RenderUI()
 	{
 		GUIComp::RenderUI();
 
 		TextComp->RenderUI();
 	}
-	void GUIGolfLevelInfoComp::SetValues(int Par, int ThrowCount, float GameTime, float GoalTime)
+	void GUIDefenseForceLevelInfoComp::SetValues(int Par, int ThrowCount, float GameTime, float GoalTime)
 	{
 		TextComp->SetParamText(
 			{

@@ -90,12 +90,12 @@ namespace ge
 
 
 	public:
-		const float GolfCourse1Reward = 50.0f;
-		const float GolfCourse2Reward = 120.0f;
-		const float GolfCourse3Reward = 300.0f;
-		const float GolfCourse4Reward = 500.0f;
-		const float GolfCourse5Reward = 800.0f;
-		const float GolfCourse6Reward = 1500.0f;
+		const float DefenseForceLevel1Reward = 50.0f;
+		const float DefenseForceLevel2Reward = 120.0f;
+		const float DefenseForceLevel3Reward = 300.0f;
+		const float DefenseForceLevel4Reward = 500.0f;
+		const float DefenseForceLevel5Reward = 800.0f;
+		const float DefenseForceLevel6Reward = 1500.0f;
 
 		const float FuelPrice = 0.7;
 
@@ -135,74 +135,11 @@ namespace ge
 		const float ArmServosCPUUpgradePriceBase = 100.0f;
 		const float ArmServosCPUUpgradeImprovementRate = 0.4f;
 
-		struct FWheatleyData
-		{
-			float Money = 20000.0f;
-
-			int GolfCoursesUnlocked = 3;
-
-			int FuelTankVersion = 1;
-			int FuelTankCPUVersion = 1;
-			int JetpackVersion = 1;
-			int SpaceBootsVersion = 1;
-			int ArmServosVersion = 1;
-			int ArmServosCPUVersion = 1;
-
-			float MaxFuelLevel = 0.0f;
-			float FuelLevel = 0.0f;
-			float FuelEfficiency = 0.0f;
-
-			float JetpackThrust = 0.0f;
-
-			float JumpImpulse = 0.0f;
-			float SurfaceThrust = 0.0f;
-
-			float MaxThrowImpulse = 0.0f;
-			float WindUpRate = 0.0f;
-
-			FWheatleyData::FWheatleyData(
-				float MaxFuelLevel,
-				float FuelLevel,
-				float FuelEfficiency,
-				float JetpackThrust,
-				float JumpImpulse,
-				float SurfaceThrust,
-				float MaxThrowImpulse,
-				float WindUpRate)
-			{
-				this->MaxFuelLevel = MaxFuelLevel;
-				this->FuelLevel = FuelLevel;
-				this->FuelEfficiency = FuelEfficiency;
-				this->JetpackThrust = JetpackThrust;
-				this->JumpImpulse = JumpImpulse;
-				this->SurfaceThrust = SurfaceThrust;
-				this->MaxThrowImpulse = MaxThrowImpulse;
-				this->WindUpRate = WindUpRate;
-			}
-
-			FWheatleyData::FWheatleyData()
-			{
-
-			}
-
-		};
-		
-		FWheatleyData Wheatley = FWheatleyData(
-			FuelTankStorageBase,
-			FuelTankStorageBase * 0.8f,
-			FuelTankCPUEfficiencyBase,
-			JetpackThrustBase,
-			SpaceBootsThrustBase,
-			20.0f,
-			ArmServosThrustBase,
-			ArmServosCPUEfficiencyBase
-		);
-
 		struct FMrBlueyData
 		{
 			float Money = 20000.0f;
 
-			int GolfCoursesUnlocked = 3;
+			int DefenseForceLevelsUnlocked = 3;
 
 			int FuelTankVersion = 1;
 			int FuelTankCPUVersion = 1;

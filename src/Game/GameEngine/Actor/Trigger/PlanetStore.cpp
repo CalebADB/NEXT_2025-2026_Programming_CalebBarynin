@@ -10,7 +10,7 @@ namespace ge
     {
         ATrigger::Begin();
 
-        SphereShapeComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("GolfHoleSphereShapeComp"));
+        SphereShapeComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("PlanetStoreSphereShapeComp"));
         AttachComp(PhysicalComp, SphereShapeComp);
         PhysicalComp->AddShape(SphereShapeComp);
     }

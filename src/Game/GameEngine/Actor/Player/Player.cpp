@@ -26,9 +26,6 @@ namespace ge
         InputComp = GAMEWORLD->NewComp<GPlayerInputComp>(std::string("PlayerInputComp"));
         AttachComp(this, InputComp);
 
-        PlayerArmComp = GAMEWORLD->NewComp<GPlayerArmComp >(std::string("PlayerArmComp"));
-        AttachComp(this, PlayerArmComp);
-
         PlayerBuildingArmComp = GAMEWORLD->NewComp<GPlayerBuildingArmComp>(std::string("PlayerBuildingArmComp"));
         AttachComp(this, PlayerBuildingArmComp);
 
@@ -41,7 +38,6 @@ namespace ge
         ShapeComp->Initialize(PlayerRadius, true, Color, true);
         PlanetNavigationComp->Initialize(PhysicalComp, PlayerRadius);
         InputComp->Initialize(CameraComp, PhysicalComp, PlanetNavigationComp, ParticleEffect);
-        PlayerArmComp->Initialize(CameraComp, PlanetNavigationComp);
         PlayerBuildingArmComp->Initialize(CameraComp);
         PlayerTurretArmComp->Initialize(CameraComp);
     }

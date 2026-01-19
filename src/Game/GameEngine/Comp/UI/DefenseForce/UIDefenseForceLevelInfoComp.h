@@ -1,31 +1,31 @@
-#ifndef _GUIGOLFLEVELINFOCOMP_H
-#define _GUIGOLFLEVELINFOCOMP_H
+#ifndef _GUIDEFENSEFORCELEVELINFOCOMP_H
+#define _GUIDEFENSEFORCELEVELINFOCOMP_H
 
 #include "GameEngine/Comp/UI/UIComp.h"
 
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 
 namespace ge
 {
-	class GUIGolfLevelInfoComp : public GUIComp
+	class GUIDefenseForceLevelInfoComp : public GUIComp
 	{
 	private:
 		GUITextComp* TextComp = nullptr;
 
-		AWheatley* Wheatley = nullptr;
+		AMrBluey* MrBluey = nullptr;
 		float Spacing = 20.0f;
 		float Height = 60.0f;
 		float Width = 150.0f;
 	public:
-		GUIGolfLevelInfoComp(const std::string& Name)
+		GUIDefenseForceLevelInfoComp(const std::string& Name)
 			:
 			GUIComp(Name)
 		{
 		}
 
 		virtual void Begin();
-		void Initialize(AWheatley* Wheatley);
+		void Initialize(AMrBluey* MrBluey);
 
 		virtual void UpdateUI();
 		virtual void RenderUI();		
@@ -35,4 +35,4 @@ namespace ge
 	};
 };
 
-#endif //_GUIGOLFLEVELINFOCOMP_H
+#endif //_GUIDEFENSEFORCELEVELINFOCOMP_H

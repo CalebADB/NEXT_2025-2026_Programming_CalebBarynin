@@ -12,7 +12,6 @@
 #include "GameEngine/Comp/Scene/Camera/CameraComp.h"
 #include "GameEngine/Comp/Input/PlayerInputComp.h"
 #include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
-#include "GameEngine/Comp/Physics/PlayerArmComp.h"
 #include "GameEngine/Comp/Physics/PlayerBuildingArmComp.h"
 #include "GameEngine/Comp/Scene/Turret/PlayerTurretArmComp.h"
 
@@ -43,8 +42,6 @@ namespace ge
 		GPlanetNavigationComp* PlanetNavigationComp = nullptr;
 
 		GPlayerInputComp* InputComp = nullptr;
-
-		GPlayerArmComp* PlayerArmComp = nullptr;
 
 		GPlayerBuildingArmComp* PlayerBuildingArmComp = nullptr;
 

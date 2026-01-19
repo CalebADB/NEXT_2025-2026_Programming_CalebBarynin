@@ -1,5 +1,5 @@
-#ifndef _GUIGOLFMENUOVERLAYCOMP_H
-#define _GUIGOLFMENUOVERLAYCOMP_H
+#ifndef _GUIDEFENSEFORCEMENUOVERLAYCOMP_H
+#define _GUIDEFENSEFORCEMENUOVERLAYCOMP_H
 
 #include "GameEngine/Comp/UI/Overlay/UIOverlayComp.h"
 
@@ -8,14 +8,14 @@
 #include "GameEngine/Comp/UI/Globals/UIFuelScalarBarComp.h"
 #include "GameEngine/Comp/UI/Level/UITitleMenuSelectButtonComp.h"
 #include "GameEngine/Comp/UI/Level/UIStoreMenuSelectButtonComp.h"
-#include "GameEngine/Comp/UI/Level/UIRestartGolfCourseButtonComp.h"
-#include "GameEngine/Comp/UI/Golf/UIWinScreenComp.h"
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Comp/UI/Level/UIRestartDefenseForceLevelButtonComp.h"
+#include "GameEngine/Comp/UI/DefenseForce/UIWinScreenComp.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
 
 namespace ge
 {
-	class GUIGolfMenuOverlayComp : public GUIOverlayComp
+	class GUIDefenseForceMenuOverlayComp : public GUIOverlayComp
 	{
 	private:
 		GUIBoxComp* BackgroundBoxComp = nullptr;
@@ -25,12 +25,12 @@ namespace ge
 
 		GUITitleMenuSelectButtonComp* TitleMenuButtonComp = nullptr;
 		GUIStoreMenuSelectButtonComp* StoreMenuButtonComp = nullptr;
-		GUIRestartGolfCourseButtonComp* RestartButtonComp = nullptr;
+		GUIRestartDefenseForceLevelButtonComp* RestartButtonComp = nullptr;
 
 		GUIWinScreenComp* WinScreenComp = nullptr;
 
 	public:
-		GUIGolfMenuOverlayComp(const std::string& Name)
+		GUIDefenseForceMenuOverlayComp(const std::string& Name)
 			:
 			GUIOverlayComp(Name)
 		{
@@ -39,7 +39,7 @@ namespace ge
 		virtual void Begin();
 
 		void Initialize(
-			AWheatley* Wheatley,
+			AMrBluey* MrBluey,
 			GUILevelSelectButtonComp*& TitleMenuButtonCompPtr,
 			GUILevelSelectButtonComp*& StoreMenuButtonCompPtr,
 			GUILevelSelectButtonComp*& RestartButtonCompPtr

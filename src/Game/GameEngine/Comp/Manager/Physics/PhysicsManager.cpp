@@ -372,8 +372,6 @@ namespace ge
         }
         case EPhysicalType::Projectile:
         {
-            Player->PlayerArmComp->AttemptPickUpGolfBall(InstigatingPhysicalComp);
-
             switch (TargetPhysicalComp->GetPhysicsType())
             {
             case EPhysicsType::Space: TargetPhysicalComp->AddLinearImpulse(InstigatingPhysicalComp, Impulse); break;

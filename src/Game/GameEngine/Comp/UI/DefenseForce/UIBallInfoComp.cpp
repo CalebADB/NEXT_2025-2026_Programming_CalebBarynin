@@ -20,10 +20,10 @@ namespace ge
 		AttachComp(this, ThrowMagnitudeBarComp);
 
 	}
-	void GUIBallInfoComp::Initialize(AWheatley* Wheatley)
+	void GUIBallInfoComp::Initialize(AMrBluey* MrBluey)
 	{
-		this->Wheatley = Wheatley;
-		MaxThrowMagnitude = Wheatley->GetMaxThrowMagnitude();
+		this->MrBluey = MrBluey;
+		MaxThrowMagnitude = 1.0f;
 
 		CarryingBallTextComp->Initialize(
 			math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - Height - 20.0f), // Position
@@ -66,9 +66,9 @@ namespace ge
 	{
 		GUIComp::UpdateUI();
 
-		ThrowMagnitudeBarComp->SetScalar(Wheatley->GetThrowMagnitude() / MaxThrowMagnitude);
+		ThrowMagnitudeBarComp->SetScalar(1.0f / 1.0f);
 
-		SetValues(Wheatley->GetIsHoldingGolfBall(), Wheatley->GetIsOnValidLaunchPlanet());
+		SetValues(false, false);
 	}
 
 	void GUIBallInfoComp::RenderUI()

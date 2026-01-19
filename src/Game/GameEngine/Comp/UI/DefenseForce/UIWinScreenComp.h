@@ -7,8 +7,8 @@
 
 #include "GameEngine/Comp/UI/Elements/UIBoxComp.h"
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
-#include "GameEngine/Comp/UI/Golf/UICollectGolfMoneyComp.h"
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Comp/UI/DefenseForce/UICollectDefenseForceMoneyComp.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Comp/UI/Cursor/UICursorComp.h"
 
 namespace ge
@@ -22,9 +22,9 @@ namespace ge
 
 		GUITextComp* CalculationTextComp = nullptr;
 
-		UICollectGolfMoneyComp* CollectMoneyButtonComp = nullptr;
+		UICollectDefenseForceMoneyComp* CollectMoneyButtonComp = nullptr;
 
-		AWheatley* Wheatley = nullptr;
+		AMrBluey* MrBluey = nullptr;
 
 		bool bIsMoneyCalculated = false;
 
@@ -37,7 +37,7 @@ namespace ge
 		{
 		}
 		virtual void Begin();
-		void Initialize(AWheatley* Wheatley, GUICursorComp* CursorComp);
+		void Initialize(AMrBluey* MrBluey, GUICursorComp* CursorComp);
 
 		virtual void UpdateUI();
 		virtual void RenderUI();

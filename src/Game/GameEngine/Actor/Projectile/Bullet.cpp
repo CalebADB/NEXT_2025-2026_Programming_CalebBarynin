@@ -8,7 +8,7 @@ namespace ge
     {
         AProjectile::Begin();
 
-        ColliderComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("GolfBallShapeComp"));
+        ColliderComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("DefenseForceBallShapeComp"));
         AttachComp(PhysicalComp, ColliderComp);
         PhysicalComp->AddShape(ColliderComp);
     }

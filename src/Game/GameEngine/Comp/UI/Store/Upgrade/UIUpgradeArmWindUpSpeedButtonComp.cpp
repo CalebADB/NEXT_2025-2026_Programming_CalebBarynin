@@ -2,9 +2,9 @@
 
 namespace ge
 {
-	void GUIUpgradeArmWindUpSpeedButtonComp::Initialize(AWheatley* Wheatley, GGameData* GameData, GUICursorComp* CursorComp)
+	void GUIUpgradeArmWindUpSpeedButtonComp::Initialize(AMrBluey* MrBluey, GGameData* GameData, GUICursorComp* CursorComp)
 	{
-		this->Wheatley = Wheatley;
+		this->MrBluey = MrBluey;
 		this->GameData = GameData;
 
 		GUIStoreUpgradeButtonComp::Initialize(math::MVector2(2.0f, 0.0f), CursorComp, "Arm CPU", "Wind-Up Rate", 
@@ -18,17 +18,17 @@ namespace ge
 	{
 		GUIStoreUpgradeButtonComp::UpdateUI();
 
-		SetValues(GameData->Wheatley.ArmServosCPUVersion, GameData->Wheatley.WindUpRate);
+		SetValues(GameData->MrBluey.ArmServosCPUVersion, GameData->MrBluey.WindUpRate);
 	}
 	void GUIUpgradeArmWindUpSpeedButtonComp::Trigger()
 	{
 		GUIStoreUpgradeButtonComp::Trigger();
 
-		if (NewItemPrice > GameData->Wheatley.Money)
+		if (NewItemPrice > GameData->MrBluey.Money)
 		{
 			return;
 		}
 
-		Wheatley->UpgradeArmServosCPU(NewItemPrice, ItemVersion + 1, NewItemCapacity);
+		MrBluey->UpgradeArmServosCPU(NewItemPrice, ItemVersion + 1, NewItemCapacity);
 	}
 }

@@ -11,11 +11,11 @@ namespace ge
 		FuelTitleTextComp = GAMEWORLD->NewComp<GUITextComp>("FuelTitleTextComp");
 		AttachComp(this, FuelTitleTextComp);
 	}
-	void GUIFuelScalarBarComp::Initialize(AWheatley* Wheatley)
+	void GUIFuelScalarBarComp::Initialize(AMrBluey* MrBluey)
 	{
-		this->Wheatley = Wheatley;
+		this->MrBluey = MrBluey;
 
-		BarLength = Wheatley->GetMaxFuelLevel() * BarScale;
+		BarLength = MrBluey->GetMaxFuelLevel() * BarScale;
 		
 		GUIScalarBarComp::Initialize(
 			math::MVector2(APP_INIT_WINDOW_WIDTH - 20.0f, APP_INIT_WINDOW_HEIGHT - BarHeight - 60.0f), // Position
@@ -39,7 +39,7 @@ namespace ge
 	{
 		GUIScalarBarComp::UpdateUI();
 
-		SetScalar(Wheatley->GetFuelLevelRatio());
+		SetScalar(MrBluey->GetFuelLevelRatio());
 		UpdateBarLength();
 
 	}
@@ -51,7 +51,7 @@ namespace ge
 	}
 	void GUIFuelScalarBarComp::UpdateBarLength()
 	{
-		BarLength = Wheatley->GetMaxFuelLevel() * BarScale;
+		BarLength = MrBluey->GetMaxFuelLevel() * BarScale;
 		SetSize(math::MVector2(BarLength, BarHeight));
 	}
 	void GUIFuelScalarBarComp::SetSize(math::MVector2 Size)

@@ -6,7 +6,6 @@
 #include "GameEngine/Actor/Player/Player.h"
 
 #include "GameEngine/Comp/Manager/Game/GameData.h"
-#include "GameEngine/Actor/Trigger/GolfHole.h"
 
 namespace ge
 {
@@ -37,13 +36,7 @@ namespace ge
 		float GetFuelLevel() { return GameData->MrBluey.FuelLevel; };
 		float GetFuelTankVersion() { return GameData->MrBluey.FuelTankVersion; };
 		float GetFuelLevelRatio() { return GameData->MrBluey.FuelLevel / GameData->MrBluey.MaxFuelLevel; };
-
-		bool GetIsHoldingGolfBall() { return PlayerArmComp->GetIsHoldingGolfBall(); };
-		bool GetIsOnValidLaunchPlanet() { return PlayerArmComp->GetIsOnValidLaunchPlanet(); };
-		int GetThrowCount() { return PlayerArmComp->GetThrowCount(); };
-		float GetThrowMagnitude() { return PlayerArmComp->GetThrowMagnitude(); };
-		float GetMaxThrowMagnitude() { return PlayerArmComp->GetMaxThrowMagnitude(); };
-		
+	
 		float GetLevelTime() { return LevelTime; };
 		bool GetIsGameWon() { return bIsGameWon; };
 

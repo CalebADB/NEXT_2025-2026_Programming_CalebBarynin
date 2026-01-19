@@ -15,7 +15,7 @@
 #include "GameEngine/Comp/UI/Store/Upgrade/UIUpgradeJumpThrustButtonComp.h"
 #include "GameEngine/Comp/UI/Store/Upgrade/UIUpgradeArmThrustButtonComp.h"
 #include "GameEngine/Comp/UI/Store/Upgrade/UIUpgradeArmWindUpSpeedButtonComp.h"
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
 
 
@@ -54,7 +54,7 @@ namespace ge
 
 		virtual void Begin();
 
-		void Initialize(AWheatley* Wheatley, GUILevelSelectButtonComp*& TitleMenuLevelSelectButtonCompPtr, GGameData* GameData);//float FuelPrice, float FuelTankUpgradePriceBase, float FuelTankUpgradePriceRate, float FuelTankStorageBase, float FuelTankUpgradeImprovementRate, int FuelTankUpgradeMaxVersion);
+		void Initialize(AMrBluey* MrBluey, GUILevelSelectButtonComp*& TitleMenuLevelSelectButtonCompPtr, GGameData* GameData);//float FuelPrice, float FuelTankUpgradePriceBase, float FuelTankUpgradePriceRate, float FuelTankStorageBase, float FuelTankUpgradeImprovementRate, int FuelTankUpgradeMaxVersion);
 
 	private:
 		void InitializeBackground();

@@ -11,7 +11,7 @@ namespace ge
 	{
 		GComp::Begin();
 
-		TorusShapeComp = GAMEWORLD->NewComp<GTorusShapeComp>(std::string("GolfBallShapeComp"));
+		TorusShapeComp = GAMEWORLD->NewComp<GTorusShapeComp>(std::string("DefenseForceBallShapeComp"));
 		AttachComp(this, TorusShapeComp);
 	}
 

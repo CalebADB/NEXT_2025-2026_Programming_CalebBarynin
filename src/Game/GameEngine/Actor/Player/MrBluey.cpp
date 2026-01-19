@@ -12,6 +12,8 @@ namespace ge
 		SetJetpackThrust(GameData->MrBluey.JetpackThrust);
 		SetSpaceBootsImpulse(GameData->MrBluey.JumpImpulse);
 		SetSpaceBootsSpeed(GameData->MrBluey.SurfaceThrust);
+
+		PhysicalComp->SetCollisionMask(ECollisionMask::Bluey);
 	}
 
 	void AMrBluey::SpendMoney(float Money)
@@ -90,8 +92,6 @@ namespace ge
 		SpendMoney(Price);
 		GameData->MrBluey.ArmServosVersion = NewVersion;
 		GameData->MrBluey.MaxThrowImpulse = NewMaxThrowImpulse;
-
-		PlayerArmComp->SetMaxThrowMagnitude(NewMaxThrowImpulse);
 	}
 
 	void AMrBluey::UpgradeArmServosCPU(float Price, int NewVersion, float NewWindUpRate)
@@ -99,8 +99,6 @@ namespace ge
 		SpendMoney(Price);
 		GameData->MrBluey.ArmServosCPUVersion = NewVersion;
 		GameData->MrBluey.WindUpRate = NewWindUpRate;
-
-		PlayerArmComp->SetWindUpRate(NewWindUpRate);
 	}
 
 	void AMrBluey::Update(float deltaTime)
@@ -109,14 +107,12 @@ namespace ge
 
 		LevelTime += deltaTime;
 
-		if (GolfHole != nullptr
-			&&
-			GolfHole->GetIsBallHoled())
+		if (false)
 		{
 			bIsGameWon = true;
 		}
 
-		if (GolfHole != nullptr)
+		if (false)
 		{
 			HandleFuel(deltaTime);
 		}

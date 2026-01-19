@@ -3,7 +3,7 @@
 
 #include "GameEngine/Comp/UI/Store/UIStoreBuyButtonComp.h"
 
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Comp/UI/Cursor/UICursorComp.h"
 
 namespace ge
@@ -11,7 +11,7 @@ namespace ge
 	class GUIAddFuelButtonComp : public GUIStoreBuyButtonComp
 	{
 	private:
-		AWheatley* Wheatley = nullptr;
+		AMrBluey* MrBluey = nullptr;
 		float FuelPrice = 0.0f;
 
 	public:
@@ -21,7 +21,7 @@ namespace ge
 		{
 		}
 
-		void Initialize(AWheatley* Wheatley, GUICursorComp* CursorComp, float FuelPrice);
+		void Initialize(AMrBluey* MrBluey, GUICursorComp* CursorComp, float FuelPrice);
 
 		virtual void UpdateUI();
 

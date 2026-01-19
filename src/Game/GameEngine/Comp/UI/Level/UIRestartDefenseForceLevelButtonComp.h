@@ -1,5 +1,5 @@
-#ifndef _GUIRESTARTGOLFCOURSEBUTTONCOMP_H
-#define _GUIRESTARTGOLFCOURSEBUTTONCOMP_H
+#ifndef _GUIRESTARTDefenseForceLevelBUTTONCOMP_H
+#define _GUIRESTARTDefenseForceLevelBUTTONCOMP_H
 
 #include "GameEngine/Utilities/UtilitiesMath.h"
 
@@ -9,10 +9,10 @@
 
 namespace ge
 {
-	class GUIRestartGolfCourseButtonComp : public GUILevelSelectButtonComp
+	class GUIRestartDefenseForceLevelButtonComp : public GUILevelSelectButtonComp
 	{
 	public:
-		GUIRestartGolfCourseButtonComp(const std::string& Name)
+		GUIRestartDefenseForceLevelButtonComp(const std::string& Name)
 			:
 			GUILevelSelectButtonComp(Name)
 		{
@@ -22,4 +22,4 @@ namespace ge
 	};
 };
 
-#endif //_GUIRESTARTGOLFCOURSEBUTTONCOMP_H
+#endif //_GUIRESTARTDefenseForceLevelBUTTONCOMP_H

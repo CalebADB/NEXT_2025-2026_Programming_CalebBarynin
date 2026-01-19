@@ -20,7 +20,7 @@ namespace ge
 		AttachComp(this, BackgroundTitleBoxComp);
 		UIComps.push_back(BackgroundTitleBoxComp);
 
-		BackgroundBuyBoxComp = GAMEWORLD->NewComp<GUIBoxComp>("BackgroundGolfCourseBoxComp");;
+		BackgroundBuyBoxComp = GAMEWORLD->NewComp<GUIBoxComp>("BackgroundDefenseForceLevelBoxComp");;
 		AttachComp(this, BackgroundBuyBoxComp);
 		UIComps.push_back(BackgroundBuyBoxComp);
 
@@ -81,22 +81,22 @@ namespace ge
 
 
 	}
-	void GUIStoreMenuOverlayComp::Initialize(AWheatley* Wheatley, GUILevelSelectButtonComp*& TitleMenuLevelSelectButtonCompPtr, GGameData* GameData)
+	void GUIStoreMenuOverlayComp::Initialize(AMrBluey* MrBluey, GUILevelSelectButtonComp*& TitleMenuLevelSelectButtonCompPtr, GGameData* GameData)
 	{
 		DebugLogComp->Initialize();
 
-		MoneyTextComp->Initialize(Wheatley);
-		FuelScalarBarComp->Initialize(Wheatley);
+		MoneyTextComp->Initialize(MrBluey);
+		FuelScalarBarComp->Initialize(MrBluey);
 		TitleMenuLevelSelectButtonComp->Initialize(math::MVector2(60.0f, APP_INIT_WINDOW_HEIGHT - 100.0f), CursorComp);
-		FillFuelButtonComp->Initialize(Wheatley, CursorComp, GameData->FuelPrice);
-		AddFuelButtonComp->Initialize(Wheatley, CursorComp, GameData->FuelPrice);
+		FillFuelButtonComp->Initialize(MrBluey, CursorComp, GameData->FuelPrice);
+		AddFuelButtonComp->Initialize(MrBluey, CursorComp, GameData->FuelPrice);
 
-		UpgradeFuelTankButtonComp->Initialize(Wheatley, GameData, CursorComp); 
-		UpgradeFuelEfficiencyButtonComp->Initialize(Wheatley, GameData, CursorComp);
-		UpgradeJetpackThrustButtonComp->Initialize(Wheatley, GameData, CursorComp);
-		UpgradeJumpThrustButtonComp->Initialize(Wheatley, GameData, CursorComp);
-		UpgradeArmThrustButtonComp->Initialize(Wheatley, GameData, CursorComp);
-		UpgradeArmWindUpSpeedButtonComp->Initialize(Wheatley, GameData, CursorComp);
+		UpgradeFuelTankButtonComp->Initialize(MrBluey, GameData, CursorComp); 
+		UpgradeFuelEfficiencyButtonComp->Initialize(MrBluey, GameData, CursorComp);
+		UpgradeJetpackThrustButtonComp->Initialize(MrBluey, GameData, CursorComp);
+		UpgradeJumpThrustButtonComp->Initialize(MrBluey, GameData, CursorComp);
+		UpgradeArmThrustButtonComp->Initialize(MrBluey, GameData, CursorComp);
+		UpgradeArmWindUpSpeedButtonComp->Initialize(MrBluey, GameData, CursorComp);
 
 
 		TitleMenuLevelSelectButtonCompPtr = TitleMenuLevelSelectButtonComp;

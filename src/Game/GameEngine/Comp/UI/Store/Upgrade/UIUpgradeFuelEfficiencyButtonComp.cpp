@@ -2,9 +2,9 @@
 
 namespace ge
 {
-	void GUIUpgradeFuelEfficiencyButtonComp::Initialize(AWheatley* Wheatley, GGameData* GameData, GUICursorComp* CursorComp)
+	void GUIUpgradeFuelEfficiencyButtonComp::Initialize(AMrBluey* MrBluey, GGameData* GameData, GUICursorComp* CursorComp)
 	{
-		this->Wheatley = Wheatley;
+		this->MrBluey = MrBluey;
 		this->GameData = GameData;
 
 		GUIStoreUpgradeButtonComp::Initialize(math::MVector2(0.0f, 0.0f), CursorComp, "Fuel Tank CPU", "Fuel Efficiency", 
@@ -18,17 +18,17 @@ namespace ge
 	{
 		GUIStoreUpgradeButtonComp::UpdateUI();
 
-		SetValues(GameData->Wheatley.FuelTankCPUVersion, GameData->Wheatley.FuelEfficiency);
+		SetValues(GameData->MrBluey.FuelTankCPUVersion, GameData->MrBluey.FuelEfficiency);
 	}
 	void GUIUpgradeFuelEfficiencyButtonComp::Trigger()
 	{
 		GUIStoreUpgradeButtonComp::Trigger();
 
-		if (NewItemPrice > GameData->Wheatley.Money)
+		if (NewItemPrice > GameData->MrBluey.Money)
 		{
 			return;
 		}
 
-		Wheatley->UpgradeFuelTankCPU(NewItemPrice, ItemVersion + 1, NewItemCapacity);
+		MrBluey->UpgradeFuelTankCPU(NewItemPrice, ItemVersion + 1, NewItemCapacity);
 	}
 }

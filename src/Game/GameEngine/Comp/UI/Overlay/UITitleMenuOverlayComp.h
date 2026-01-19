@@ -9,8 +9,8 @@
 #include "GameEngine/Comp/UI/Globals/UIMoneyTextComp.h"
 #include "GameEngine/Comp/UI/Globals/UIFuelScalarBarComp.h"
 #include "GameEngine/Comp/UI/Level/UIStoreMenuSelectButtonComp.h"
-#include "GameEngine/Comp/UI/Level/UIGolfCourseSelectButtonComp.h"
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Comp/UI/Level/UIDefenseForceLevelSelectButtonComp.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
 
 namespace ge
@@ -20,7 +20,7 @@ namespace ge
 	private:
 		GUIBoxComp* BackgroundBoxComp = nullptr;
 		GUIBoxComp* BackgroundTitleBoxComp = nullptr;
-		GUIBoxComp* BackgroundGolfCourseBoxComp = nullptr;
+		GUIBoxComp* BackgroundDefenseForceLevelBoxComp = nullptr;
 		GUIBoxComp* BackgroundUnlockBoxComp = nullptr;
 		GUIBoxComp* BackgroundTutorialBoxComp = nullptr;
 
@@ -30,12 +30,12 @@ namespace ge
 		GUIFuelScalarBarComp* FuelScalarBarComp = nullptr;
 		
 		GUIStoreMenuSelectButtonComp* StoreMenuLevelSelectButtonComp = nullptr;
-		GUIGolfCourseSelectButtonComp* GolfCourse1LevelSelectButtonComp = nullptr;
-		GUIGolfCourseSelectButtonComp* GolfCourse2LevelSelectButtonComp = nullptr;
-		GUIGolfCourseSelectButtonComp* GolfCourse3LevelSelectButtonComp = nullptr;
-		GUIGolfCourseSelectButtonComp* GolfCourse4LevelSelectButtonComp = nullptr;
-		GUIGolfCourseSelectButtonComp* GolfCourse5LevelSelectButtonComp = nullptr;
-		GUIGolfCourseSelectButtonComp* GolfCourse6LevelSelectButtonComp = nullptr;
+		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel1LevelSelectButtonComp = nullptr;
+		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel2LevelSelectButtonComp = nullptr;
+		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel3LevelSelectButtonComp = nullptr;
+		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel4LevelSelectButtonComp = nullptr;
+		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel5LevelSelectButtonComp = nullptr;
+		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel6LevelSelectButtonComp = nullptr;
 
 
 	public:
@@ -48,14 +48,14 @@ namespace ge
 		virtual void Begin();
 
 		void Initialize(
-			AWheatley* Wheatley,
+			AMrBluey* MrBluey,
 			GUILevelSelectButtonComp*& StoreMenuLevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& GolfCourse1LevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& GolfCourse2LevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& GolfCourse3LevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& GolfCourse4LevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& GolfCourse5LevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& GolfCourse6LevelSelectButtonCompPtr,
+			GUILevelSelectButtonComp*& DefenseForceLevel1LevelSelectButtonCompPtr,
+			GUILevelSelectButtonComp*& DefenseForceLevel2LevelSelectButtonCompPtr,
+			GUILevelSelectButtonComp*& DefenseForceLevel3LevelSelectButtonCompPtr,
+			GUILevelSelectButtonComp*& DefenseForceLevel4LevelSelectButtonCompPtr,
+			GUILevelSelectButtonComp*& DefenseForceLevel5LevelSelectButtonCompPtr,
+			GUILevelSelectButtonComp*& DefenseForceLevel6LevelSelectButtonCompPtr,
 			float Course1Reward,
 			float Course2Reward,
 			float Course3Reward,

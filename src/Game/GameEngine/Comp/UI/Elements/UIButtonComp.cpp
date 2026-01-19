@@ -116,7 +116,7 @@ namespace ge
 	}
 	void GUIButtonComp::Trigger()
 	{
-		debug::Output(debug::EOutputType::Always, "BOOM");
+		debug::Output(debug::EOutputType::ToScreen, "BOOM");
 	}
 	bool GUIButtonComp::GetIsCursorInButton()
 	{

@@ -1,10 +1,10 @@
-#include "UIGolfNavOverlayComp.h"
+#include "UIDefenseForceNavOverlayComp.h"
 
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
 namespace ge
 {
-	void GUIGolfNavOverlayComp::Begin()
+	void GUIDefenseForceNavOverlayComp::Begin()
 	{
 		GUIOverlayComp::Begin();
 
@@ -26,18 +26,18 @@ namespace ge
 		AttachComp(this, BallInfoComp);
 		UIComps.push_back(BallInfoComp);
 
-		LevelInfoComp = GAMEWORLD->NewComp<GUIGolfLevelInfoComp>("LevelInfoComp");
+		LevelInfoComp = GAMEWORLD->NewComp<GUIDefenseForceLevelInfoComp>("LevelInfoComp");
 		AttachComp(this, LevelInfoComp);
 		UIComps.push_back(LevelInfoComp);
 	}
-	void GUIGolfNavOverlayComp::Initialize(AWheatley* Wheatley)
+	void GUIDefenseForceNavOverlayComp::Initialize(AMrBluey* MrBluey)
 	{
 		DebugLogComp->Initialize();
 
-		MoneyTextComp->Initialize(Wheatley);
-		FuelScalarBarComp->Initialize(Wheatley);
+		MoneyTextComp->Initialize(MrBluey);
+		FuelScalarBarComp->Initialize(MrBluey);
 
-		BallInfoComp->Initialize(Wheatley);
-		LevelInfoComp->Initialize(Wheatley);
+		BallInfoComp->Initialize(MrBluey);
+		LevelInfoComp->Initialize(MrBluey);
 	}
 }

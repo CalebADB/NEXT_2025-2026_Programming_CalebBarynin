@@ -5,7 +5,7 @@
 
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
 #include "GameEngine/Comp/UI/Elements/UIScalarBarComp.h"
-#include "GameEngine/Actor/Player/Wheatley.h"
+#include "GameEngine/Actor/Player/MrBluey.h"
 
 namespace ge
 {
@@ -25,7 +25,7 @@ namespace ge
 
 		float ThrowMagnitudeBarStretch = 4.0f;
 
-		AWheatley* Wheatley = nullptr;
+		AMrBluey* MrBluey = nullptr;
 		float MaxThrowMagnitude = 1.0f;
 
 	public:
@@ -35,7 +35,7 @@ namespace ge
 		{
 		}
 		virtual void Begin();
-		void Initialize(AWheatley* Wheatley);
+		void Initialize(AMrBluey* MrBluey);
 
 		virtual void UpdateUI();
 		virtual void RenderUI();
