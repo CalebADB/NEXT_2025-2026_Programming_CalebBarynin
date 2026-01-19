@@ -50,6 +50,8 @@ namespace ge
         AActor::Update(deltaTime);
 
         HandleSnapToTurretTrack();
+        HandlePlanetStore();
+        
 
         debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Player_%s has Money_%d", this->GetCharName(), Money);
 
@@ -101,6 +103,11 @@ namespace ge
     void APlayer::CollectReward(int Reward)
     {
         Money += Reward;
+    }
+
+    void APlayer::AddPlanetStore(APlanetStore* PlanetStore)
+    {
+        PlanetStores.push_back(PlanetStore);
     }
 
     void APlayer::HandleSnapToTurretTrack()
@@ -155,6 +162,15 @@ namespace ge
             bIsToggleSnapToTurretTrackPressed = false;
             bShouldToggleSnapToTurretTrack = false;
 
+        }
+    }
+    void APlayer::HandlePlanetStore()
+    {
+        for (APlanetStore* PlanetStore : PlanetStores)
+        {
+            if (!PlanetStore->GetIsTurretPurchased()) continue;
+
+            PlayerBuildingArmComp->TakeTurretFrame(PlanetStore->CollectPurchase());
         }
     }
 };

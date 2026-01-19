@@ -8,6 +8,7 @@
 #include "GameEngine/Actor/Effect/ParticleEffect.h"
 #include "GameEngine/Comp/Physics/PhysicalComp.h"
 #include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
+#include "GameEngine/Actor/Trigger/PlanetStore.h"
 #include "GameEngine/Comp/Scene/Camera/CameraComp.h"
 #include "GameEngine/Comp/Input/PlayerInputComp.h"
 #include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
@@ -35,6 +36,8 @@ namespace ge
 
 		GPlayerPhysicalComp* PhysicalComp = nullptr;
 		GSphereShapeComp* ShapeComp = nullptr;
+
+		std::vector<APlanetStore*> PlanetStores;
 
 	public:
 		GPlanetNavigationComp* PlanetNavigationComp = nullptr;
@@ -67,10 +70,13 @@ namespace ge
 		GCameraComp* GetActiveCamera();
 
 		void CollectReward(int Reward);
+		void AddPlanetStore(APlanetStore* PlanetStore);
 
 	private:
 		void HandleSnapToTurretTrack();
 		void HandleShouldToggleSnapToTurretTrackInput();
+
+		void HandlePlanetStore();
 	};
 };
 
