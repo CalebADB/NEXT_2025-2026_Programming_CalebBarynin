@@ -8,21 +8,18 @@ namespace ge
     {
         ATurret::Begin();
 
-        SphereShapeComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("GolfHoleShapeComp"));
-        AttachComp(this, SphereShapeComp);
+        SphereBodyMeshComp = GAMEWORLD->NewComp<GSphereMeshComp>(std::string("SphereBodyMeshComp"));
+        AttachComp(this, SphereBodyMeshComp);
     }
 
     void ABlueyBlasterTurret::Initialize()
     {
-        ATurret::Initialize(math::MVector3::UpVector(), EBulletType::BlueyBlaster, 1.0f, 20.0f);
+        ATurret::Initialize(ECollisionMask::Bluey, SphereShapeOffset, math::MVector3::UpVector(), EBulletType::BlueyBlaster, 1.0f, 20.0f);
 
-
-        SphereShapeComp->Initialize(SphereShapeOffset, true, math::MVector3::GetColorBlueyBlaster(), false);
-
+        SphereBodyMeshComp->Initialize(SphereShapeOffset, math::MVector3::GetColorBlueyBlaster(), false);
         math::MTransformData TransformData = math::MTransformData::Identity();
         TransformData.Translate(math::MVector3::UpVector() * SphereShapeOffset);
-
-        SphereShapeComp->SetLocalTransformData(TransformData);
+        SphereBodyMeshComp->SetLocalTransformData(TransformData);
     }
 
     void ABlueyBlasterTurret::Update(float deltaTime)

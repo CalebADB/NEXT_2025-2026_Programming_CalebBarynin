@@ -46,7 +46,6 @@ namespace ge
         if (bIsLengthRadius)
         {
             CenterOffset = (Length * 0.707f) / 2.0f;
-            debug::Output(debug::EOutputType::Always, "no code for Length is Radius");
         }
         else
         {

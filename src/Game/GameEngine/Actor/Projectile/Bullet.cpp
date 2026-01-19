@@ -13,13 +13,15 @@ namespace ge
         PhysicalComp->AddShape(ColliderComp);
     }
 
-    void ABullet::Initialize(float Mass, math::MVector3 Velocity, float Radius, float LifeTime)
+    void ABullet::Initialize(ECollisionMask CollisionMask, float Mass, math::MVector3 Velocity, float ColliderRadius, float LifeTime)
     {
         this->LifeTime = LifeTime;
 
-        AProjectile::Initialize(Mass, Velocity, Radius);
+        AProjectile::Initialize(Mass, Velocity, ColliderRadius);
 
-        ColliderComp->Initialize(Radius, false, math::MVector3::GetColorMagenta(), false);
+        ColliderComp->Initialize(ColliderRadius, B_SHOULD_DRAW_COLLIDER, math::MVector3::GetColorColliderMask(CollisionMask), false);
+        ColliderComp->SetIsWireframe(true);
+        PhysicalComp->SetCollisionMask(CollisionMask);
     }
 
     void ABullet::Update(float deltaTime)

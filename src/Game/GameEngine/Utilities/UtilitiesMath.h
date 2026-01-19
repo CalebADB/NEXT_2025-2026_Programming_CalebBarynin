@@ -7,6 +7,13 @@
 
 namespace ge
 {
+    enum struct ECollisionMask
+    {
+        Bluey,
+        Pinky,
+        Null
+    };
+
     namespace math
     {
 
@@ -66,12 +73,15 @@ namespace ge
             static MVector3 BackwardVector() { return MVector3(0, 0, -1); }
 
             static MVector3 GetColorRGB(float R, float G, float B) { return MVector3(R / 255.0f, G / 255.0f, B / 255.0f); }
+            static MVector3 GetColorDebugCollider() { return MVector3::GetColorRGB(255, 0, 255); }
             static MVector3 GetColorMagenta() { return MVector3::GetColorRGB(255, 0, 255); }
             static MVector3 GetColorWhite() { return MVector3::GetColorRGB(255, 255, 240); }
             static MVector3 GetColorRed() { return MVector3::GetColorRGB(245, 5, 25); }
-            static MVector3 GetColorYellowKhaki() { return MVector3::GetColorRGB(240, 230, 140); }            
+            static MVector3 GetColorYellow() { return MVector3::GetColorRGB(255, 255, 0); }
+            static MVector3 GetColorYellowKhaki() { return MVector3::GetColorRGB(240, 230, 140); }
             static MVector3 GetColorGreen() { return MVector3::GetColorRGB(20, 255, 60); }
             static MVector3 GetColorDarkGreen() { return MVector3::GetColorRGB(12, 111, 16); }
+            static MVector3 GetColorCyan() { return MVector3::GetColorRGB(0, 255, 255); }
             static MVector3 GetColorGold() { return MVector3::GetColorRGB(212, 175, 55); }
             static MVector3 GetColorDarkGold() { return MVector3::GetColorRGB(153, 101, 21); }
             static MVector3 GetColorRosyBrown() { return MVector3::GetColorRGB(188, 143, 143); }
@@ -92,6 +102,19 @@ namespace ge
             static MVector3 GetColorPinkyBullet() { return MVector3::GetColorRGB(220, 190, 0); }
             static MVector3 GetColorPinkyBlaster() { return MVector3::GetColorRGB(100, 30, 30); }
             static MVector3 GetColorPinkyGrey() { return MVector3::GetColorRGB(240, 120, 110); }
+
+            static MVector3 GetColorColliderMask(ECollisionMask CollisionMask)
+            {
+                switch (CollisionMask)
+                {
+                case ECollisionMask::Bluey: return GetColorCyan();
+                case ECollisionMask::Pinky: return GetColorYellow(); 
+                case ECollisionMask::Null: return GetColorMagenta(); 
+                }
+
+                return GetColorMagenta();
+            }
+            
 
 
             static MVector3 GetInverse(MVector3 V) { return MVector3(-V.X, -V.Y, -V.Z); }

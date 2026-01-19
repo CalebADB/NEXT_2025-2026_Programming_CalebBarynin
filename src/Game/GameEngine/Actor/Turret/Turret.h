@@ -5,7 +5,7 @@
 
 #include "GameEngine/Utilities/UtilitiesMath.h"
 
-#include "GameEngine/Actor/Actor.h"
+#include "GameEngine/Actor/Trigger/Trigger.h"
 
 #include "GameEngine/Comp/Scene/Turret/TurretMuzzleComp.h"
 #include "GameEngine/Actor/Projectile/Bullet.h"
@@ -20,9 +20,11 @@ namespace ge
 	};
 
 
-	class ATurret : public AActor
+	class ATurret : public ATrigger
 	{
 	private:
+		GSphereShapeComp* ColliderComp = nullptr;
+
 		GTurretMuzzleComp* MuzzleComp = nullptr;
 
 		EBulletType BulletType = EBulletType::Null;
@@ -35,12 +37,12 @@ namespace ge
 	public:
 		ATurret(const std::string& Name)
 			:
-			AActor(Name)
+			ATrigger(Name)
 		{
 		};
 
 		virtual void Begin();
-		void Initialize(math::MVector3 MuzzleDisplacment, EBulletType BulletType, float ReloadPeriod, float ExitSpeed);
+		void Initialize(ECollisionMask CollisionMask, float ColliderRadius, math::MVector3 MuzzleDisplacment, EBulletType BulletType, float ReloadPeriod, float ExitSpeed);
 
 	protected:
 		virtual void Update(float deltaTime);

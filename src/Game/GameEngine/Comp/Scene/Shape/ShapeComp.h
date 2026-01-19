@@ -45,6 +45,7 @@ namespace ge
 		math::MVector3 GetColor() const;
 		virtual float GetMaxSize() const = 0;
 		virtual float GetSignedDistanceFrom(math::MVector3 GlobalPosition) = 0;
+		void SetIsWireframe(bool bIsWireframe);
 	};
 
 	class GSphereShapeComp : public GShapeComp

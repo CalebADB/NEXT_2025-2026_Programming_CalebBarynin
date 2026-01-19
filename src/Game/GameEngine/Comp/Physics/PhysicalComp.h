@@ -44,6 +44,7 @@ namespace ge
 
         EPhysicalType PhysicalType = EPhysicalType::Null;
         EPhysicsType PhysicsType = EPhysicsType::Space;
+        ECollisionMask CollisionMask = ECollisionMask::Null;
         float Mass = 1.0f;
         float CoefficientOfFriction = 0.80f;
         math::MVector3 FrameAcceleration = math::MVector3::ZeroVector();
@@ -51,7 +52,6 @@ namespace ge
         math::MVector3 Velocity = math::MVector3::ZeroVector();
         math::MVector3 PlanetSurfaceVelocity = math::MVector3::ZeroVector();
 
-        EGameTeam GameTeam = EGameTeam::Null;
 
 
     public:
@@ -74,7 +74,9 @@ namespace ge
 
         EPhysicalType GetPhysicalType() const { return PhysicalType; }
         EPhysicsType GetPhysicsType() const { return PhysicsType; }
+        ECollisionMask GetCollisionMask() const { return CollisionMask; }
         void SetPhysicsType(const EPhysicsType PhysicsType);
+        void SetCollisionMask(const ECollisionMask CollisionMask);
         float GetMass() const { return Mass; }
         float GetCoefficientOfFriction() const { return CoefficientOfFriction; }
         math::MVector3 GetVelocity() const { return Velocity; }

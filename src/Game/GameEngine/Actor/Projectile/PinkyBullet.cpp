@@ -14,9 +14,9 @@ namespace ge
 
     void APinkyBullet::Initialize(math::MVector3 Velocity)
     {
-        ABullet::Initialize(Mass, Velocity, Size);
+        ABullet::Initialize(ECollisionMask::Pinky, Mass, Velocity, Size);
 
-        CubeMeshComp->Initialize(Size, Color, false);
+        CubeMeshComp->Initialize(Size * 2.0f, math::MVector3::GetColorPinkyBullet(), true);
     }
 
     void APinkyBullet::Update(float deltaTime)

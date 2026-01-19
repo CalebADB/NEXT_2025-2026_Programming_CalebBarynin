@@ -5,14 +5,14 @@
 
 #include "GameEngine/Actor/Turret/Turret.h"
 
-#include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
+#include "GameEngine/Comp/Scene/Mesh/SphereMeshComp.h"
 
 namespace ge
 {
 	class ABlueyBlasterTurret : public ATurret
 	{
 	private:
-		GSphereShapeComp* SphereShapeComp = nullptr;
+		GSphereMeshComp* SphereBodyMeshComp = nullptr;
 		float SphereShapeOffset = 1.0f;
 
 

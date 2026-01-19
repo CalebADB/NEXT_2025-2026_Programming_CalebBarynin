@@ -23,6 +23,7 @@ namespace ge
 	private:
 		GSphereShapeComp* ColliderComp = nullptr;
 
+		ECollisionMask CollisionMask = ECollisionMask::Null;
 		float LifeTime = 0.0f;
 
 	public:
@@ -33,7 +34,7 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(float Mass, math::MVector3 Velocity, float Radius, EGameTeam , float LifeTime = 5.0f);
+		void Initialize(ECollisionMask CollisionMask, float Mass, math::MVector3 Velocity, float ColliderRadius, float LifeTime = 15.0f);
 
 	protected:
 		virtual void Update(float deltaTime);

@@ -166,6 +166,11 @@ namespace ge
 		} 
 	}
 
+	void GPhysicalComp::SetCollisionMask(const ECollisionMask CollisionMask)
+	{
+		this->CollisionMask = CollisionMask;
+	}
+
 	void GPhysicalComp::SetPlanetSurfaceVelocity(math::MVector3 PlanetSurfaceVelocity)
 	{
 		if (PhysicsType == EPhysicsType::Space)

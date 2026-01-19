@@ -91,7 +91,10 @@ namespace ge
 
             const std::vector<FRenderDataTri>& RenderDataTris = MeshComp->GetRenderDataTris();
 
-            for (int TriIdx = 0; TriIdx < RenderDataTris.size(); TriIdx ++)
+            int TriIdxIncrement = 1;
+            if (MeshComp->GetIsWireframe()) TriIdxIncrement = 2;
+
+            for (int TriIdx = 0; TriIdx < RenderDataTris.size(); TriIdx += TriIdxIncrement)
             {
                 App::DrawTriangle(
                     RenderDataTris[TriIdx].Vertex1.Point.X, RenderDataTris[TriIdx].Vertex1.Point.Y, RenderDataTris[TriIdx].Vertex1.Point.Z, RenderDataTris[TriIdx].Vertex1.W,

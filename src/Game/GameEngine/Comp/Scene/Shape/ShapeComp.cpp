@@ -34,12 +34,16 @@ namespace ge
         return Color;
      }
 
+    void GShapeComp::SetIsWireframe(bool bIsWireframe)
+    {
+        MeshComp->SetIsWireframe(bIsWireframe);
+    }
 
     void GSphereShapeComp::Begin()
     {
         GShapeComp::Begin();
 
-        MeshComp = GAMEWORLD->NewComp<GSphereMeshComp>("SphereMeshComp");
+        MeshComp = GAMEWORLD->NewComp<GSphereMeshComp>("SphereBodyMeshComp");
         AttachComp(this, MeshComp);
     }
 

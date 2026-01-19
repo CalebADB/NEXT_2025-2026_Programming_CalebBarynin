@@ -12,7 +12,7 @@ namespace ge
 	class APinkyBlasterTurret : public ATurret
 	{
 	private:
-		GSphereShapeComp* SphereShapeComp = nullptr;
+		GSphereMeshComp* SphereBodyMeshComp = nullptr;
 		float SphereShapeOffset = 1.0f;
 
 

@@ -6,18 +6,26 @@ namespace ge
 {
     void ATurret::Begin()
     {
-        AActor::Begin();
+        ATrigger::Begin();
+
+        ColliderComp = GAMEWORLD->NewComp<GSphereShapeComp>(std::string("GolfBallShapeComp"));
+        AttachComp(PhysicalComp, ColliderComp);
+        PhysicalComp->AddShape(ColliderComp);
 
         MuzzleComp = GAMEWORLD->NewComp<GTurretMuzzleComp>(std::string("TurretMuzzleComp"));
         AttachComp(this, MuzzleComp);
     }
-    void ATurret::Initialize(math::MVector3 MuzzleDisplacment, EBulletType BulletType, float ReloadPeriod, float ExitSpeed)
+    void ATurret::Initialize(ECollisionMask CollisionMask, float ColliderRadius, math::MVector3 MuzzleDisplacment, EBulletType BulletType, float ReloadPeriod, float ExitSpeed)
     {
-        MuzzleComp->Initialize(BulletType, ReloadPeriod, ExitSpeed);
+        ATrigger::Initialize(math::MVector3::ZeroVector());
 
+        ColliderComp->Initialize(ColliderRadius, B_SHOULD_DRAW_COLLIDER, math::MVector3::GetColorColliderMask(CollisionMask), false);
+        ColliderComp->SetIsWireframe(true);
+        PhysicalComp->SetCollisionMask(CollisionMask);
+
+        MuzzleComp->Initialize(BulletType, ReloadPeriod, ExitSpeed);
         math::MTransformData TransformData = math::MTransformData::Identity();
         TransformData.Translate(MuzzleDisplacment);
-
         MuzzleComp->SetLocalTransformData(TransformData);
     }
 

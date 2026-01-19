@@ -14,9 +14,9 @@ namespace ge
 
     void ABlueyBullet::Initialize(math::MVector3 Velocity)
     {
-        ABullet::Initialize(Mass, Velocity, Size);
+        ABullet::Initialize(ECollisionMask::Bluey, Mass, Velocity, Size);
 
-        CubeMeshComp->Initialize(Size, Color, false);
+        CubeMeshComp->Initialize(Size * 2.0f, math::MVector3::GetColorBlueyBullet(), true);
     }
 
     void ABlueyBullet::Update(float deltaTime)
