@@ -40,7 +40,6 @@ namespace ge
 	protected:
 
 	private:
-		void HandleLife(float deltaTime);
 
 
 	};

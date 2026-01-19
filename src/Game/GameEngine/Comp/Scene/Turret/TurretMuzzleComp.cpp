@@ -7,12 +7,12 @@
 
 namespace ge
 {
-	void GTurretMuzzleComp::Initialize(EBulletType BulletType, float ReloadPeriod, float ExitSpeed)
+	void GTurretMuzzleComp::Initialize(EBulletType BulletType, float ReloadPeriod, float ExitSpeed, math::MVector3 MuzzleDirection)
 	{
         this->BulletType = BulletType;
         this->ReloadPeriod = ReloadPeriod;        
         this->ExitSpeed = ExitSpeed;
-
+        this->MuzzleDirection = MuzzleDirection;
         ReloadingTime = ReloadPeriod;
 	}
 
@@ -23,11 +23,16 @@ namespace ge
         HandleFiring(deltaTime);
 	}
 
+    void GTurretMuzzleComp::SetShouldFire(bool bShouldFire)
+    {
+        this->bShouldFire = bShouldFire;
+    }
+
     void GTurretMuzzleComp::Fire()
     {
         math::MTransformData TransformData = GetGlobalTransformData();
 
-        math::MVector3 BulletVelocity = (math::MVector3::UpVector() * ExitSpeed).GetRotatedBy(TransformData.Rotation);
+        math::MVector3 BulletVelocity = (MuzzleDirection * ExitSpeed).GetRotatedBy(TransformData.Rotation);
 
         switch (BulletType)
         {
@@ -50,6 +55,10 @@ namespace ge
 
     void GTurretMuzzleComp::HandleFiring(float deltaTime)
     {
+        if (!bShouldFire)
+        {
+            return;
+        }
         ReloadingTime -= deltaTime;
 
         if (ReloadingTime < 0.0f)

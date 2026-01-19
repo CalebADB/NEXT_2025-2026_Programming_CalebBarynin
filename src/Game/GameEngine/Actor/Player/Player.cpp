@@ -32,7 +32,8 @@ namespace ge
         PlayerBuildingArmComp = GAMEWORLD->NewComp<GPlayerBuildingArmComp>(std::string("PlayerBuildingArmComp"));
         AttachComp(this, PlayerBuildingArmComp);
 
-
+        PlayerTurretArmComp = GAMEWORLD->NewComp<GPlayerTurretArmComp>(std::string("PlayerBuildingArmComp"));
+        AttachComp(this, PlayerTurretArmComp);
     }
     void APlayer::Initialize(float Mass, math::MVector3 Velocity, float PlayerRadius, math::MVector3 Color)
     {
@@ -42,6 +43,7 @@ namespace ge
         InputComp->Initialize(CameraComp, PhysicalComp, PlanetNavigationComp, ParticleEffect);
         PlayerArmComp->Initialize(CameraComp, PlanetNavigationComp);
         PlayerBuildingArmComp->Initialize(CameraComp);
+        PlayerTurretArmComp->Initialize(CameraComp);
     }
     void APlayer::Update(float deltaTime)
     {
@@ -116,7 +118,10 @@ namespace ge
                     CameraComp->SetTurretTrackRenderData(
                         PlanetNavigationComp->GetTurretTrackAxis(), 
                         ((AActor*)(PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp()->GetActorRoot()))->GetGlobalTransformData().Position);
+                    
                     CameraComp->SetIsSnapToTurretTrack(bIsSnapToTurretTrack);
+
+                    PlayerTurretArmComp->SetIsOnTrack(bIsSnapToTurretTrack);
 
                     bShouldToggleSnapToTurretTrack = false;
                 }
@@ -128,6 +133,8 @@ namespace ge
                 bIsSnapToTurretTrack = false;
 
                 CameraComp->SetIsSnapToTurretTrack(bIsSnapToTurretTrack);
+
+                PlayerTurretArmComp->SetIsOnTrack(bIsSnapToTurretTrack);
 
                 bShouldToggleSnapToTurretTrack = false;
             }

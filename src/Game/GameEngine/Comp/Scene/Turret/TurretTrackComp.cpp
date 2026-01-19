@@ -80,7 +80,7 @@ namespace ge
 		case ETurretType::BlueyBlaster:
 			Turret = GAMEWORLD->SpawnActor<ABlueyBlasterTurret>(std::string("BlueyBlasterTurret"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
 			((ABlueyBlasterTurret*)Turret)->Initialize();
-
+			Turret->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->BlueyBlasterBulletEntityData);
 			break;
 		case ETurretType::Null:
 			break;
@@ -113,6 +113,7 @@ namespace ge
 		case ETurretType::PinkyBlaster:
 			Turret = GAMEWORLD->SpawnActor<APinkyBlasterTurret>(std::string("PinkyBlasterTurret"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
 			((APinkyBlasterTurret*)Turret)->Initialize();
+			Turret->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->PinkyBlasterTurretEntityData);
 			break;
 		}
 

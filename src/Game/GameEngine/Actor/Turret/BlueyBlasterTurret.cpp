@@ -14,7 +14,7 @@ namespace ge
 
     void ABlueyBlasterTurret::Initialize()
     {
-        ATurret::Initialize(ECollisionMask::Bluey, SphereShapeOffset, math::MVector3::UpVector(), EBulletType::BlueyBlaster, 1.0f, 20.0f);
+        ATurret::Initialize(ECollisionMask::Bluey, SphereShapeOffset, math::MVector3::UpVector(), EBulletType::BlueyBlaster, 0.5f, 20.0f);
 
         SphereBodyMeshComp->Initialize(SphereShapeOffset, math::MVector3::GetColorBlueyBlaster(), false);
         math::MTransformData TransformData = math::MTransformData::Identity();

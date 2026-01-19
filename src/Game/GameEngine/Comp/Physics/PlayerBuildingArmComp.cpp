@@ -26,17 +26,6 @@ namespace ge
 	{
 		GComp::Update(deltaTime);
 
-		if (!DebugPressed &&
-			App::IsKeyPressed(App::KEY_U))
-		{
-			DebugPressed = true;
-			TakeTurretFrame(ETurretType::BlueyBlaster);
-		}
-		else if (DebugPressed &&
-			!App::IsKeyPressed(App::KEY_U))
-		{
-			DebugPressed = false;
-		}
 		HandleBuilding(deltaTime);
 	}
 

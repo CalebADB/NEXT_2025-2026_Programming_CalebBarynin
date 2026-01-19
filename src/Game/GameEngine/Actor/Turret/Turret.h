@@ -59,8 +59,6 @@ namespace ge
 
 
 	private:
-		void HandleLife(float deltaTime);
-
 
 
 	};

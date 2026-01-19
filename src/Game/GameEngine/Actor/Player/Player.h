@@ -13,6 +13,8 @@
 #include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
 #include "GameEngine/Comp/Physics/PlayerArmComp.h"
 #include "GameEngine/Comp/Physics/PlayerBuildingArmComp.h"
+#include "GameEngine/Comp/Scene/Turret/PlayerTurretArmComp.h"
+
 
 namespace ge
 {
@@ -42,6 +44,8 @@ namespace ge
 		GPlayerArmComp* PlayerArmComp = nullptr;
 
 		GPlayerBuildingArmComp* PlayerBuildingArmComp = nullptr;
+
+		GPlayerTurretArmComp* PlayerTurretArmComp = nullptr;
 
 	public:
 		APlayer(const std::string& Name) 
