@@ -83,6 +83,17 @@ namespace ge
             static MVector3 GetColorWinBackground() { return GetColorGold(); }
             static MVector3 GetColorWinBackgroundBorder() { return GetColorDarkGold(); }
 
+            static MVector3 GetColorMrBluey() { return MVector3::GetColorRGB(4, 106, 150); }
+            static MVector3 GetColorBlueyBullet() { return MVector3::GetColorRGB(0, 190, 220); }
+            static MVector3 GetColorBlueyBlaster() { return MVector3::GetColorRGB(30, 30, 100); }
+            static MVector3 GetColorBlueyGrey() { return MVector3::GetColorRGB(110, 120, 240); }
+
+            static MVector3 GetColorDrPinky() { return MVector3::GetColorRGB(150, 106, 4); }
+            static MVector3 GetColorPinkyBullet() { return MVector3::GetColorRGB(220, 190, 0); }
+            static MVector3 GetColorPinkyBlaster() { return MVector3::GetColorRGB(100, 30, 30); }
+            static MVector3 GetColorPinkyGrey() { return MVector3::GetColorRGB(240, 120, 110); }
+
+
             static MVector3 GetInverse(MVector3 V) { return MVector3(-V.X, -V.Y, -V.Z); }
             static float CalcDotProduct(const MVector3& Vector1, const MVector3& Vector2)
             {

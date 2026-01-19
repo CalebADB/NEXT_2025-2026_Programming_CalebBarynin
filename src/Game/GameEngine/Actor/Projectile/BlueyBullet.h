@@ -14,7 +14,7 @@ namespace ge
 	private:
 		GCubeMeshComp * CubeMeshComp = nullptr;
 
-		math::MVector3 Color = math::MVector3::GetColorRGB(120, 120, 240);
+		math::MVector3 Color = math::MVector3::GetColorBlueyBullet();
 		float Mass = 0.3f;
 		float Size = 1.3f;
 

@@ -97,9 +97,11 @@ namespace ge
 		math::MVector3 NavigatorUp = NavigatorTransformData.Position - PlanetTransformData.Position;
 		math::MVector3 NavigatorTangentialVelocity = math::MVector3::ProjectOntoPlane(NavigatorVelocity, NavigatorUp);
 
+		math::MVector3 DebugNavigatorTangentialVelocity = math::MVector3(1.0f, 2.0, 3.14f);
 		if (math::MVector3::IsZeroVector(NavigatorTangentialVelocity))
 		{
 			NavigatorTangentialVelocity = NavigatorUp.GetRotatedBy(math::MQuaternion::FromEuler(math::MVector3(0.1f, 0.1f, 0.1f))).GetNormalized() * 0.1f;
+			DebugNavigatorTangentialVelocity = NavigatorTangentialVelocity;
 		}
 
 		math::MVector3 NavigatorTangentialDirection = NavigatorTangentialVelocity.GetNormalized();
@@ -168,6 +170,10 @@ namespace ge
 		if ((NavigatorUp - (Impulse)).GetMagnitude() > NavigatorUp.GetMagnitude())
 		{
 			math::MVector3 NavigatorTangentialVelocity = math::MVector3::ProjectOntoPlane(Impulse, NavigatorUp);
+			if (math::MVector3::IsZeroVector(NavigatorTangentialVelocity))
+			{
+				NavigatorTangentialVelocity = NavigatorUp.GetRotatedBy(math::MQuaternion::FromEuler(math::MVector3(0.1f, 0.1f, 0.1f))).GetNormalized() * 0.1f;
+			}
 			math::MVector3 NavigatorTangentialDirection = NavigatorTangentialVelocity.GetNormalized();
 			if (!math::MVector3::IsValid(NavigatorTangentialDirection))
 			{
@@ -419,13 +425,7 @@ namespace ge
 				NavigatorTangentialVelocity = NavigatorTangentialVelocity + (NavigatorTurretTrackAcceleration * deltaTime);
 			}
 
-			debug::Output(debug::EOutputType::ToScreenFrameLife_B, "(%.2f, %.2f, %.2f)_LocalHorizontalFrameAcceleration", LocalHorizontalFrameAcceleration.X, LocalHorizontalFrameAcceleration.Y, LocalHorizontalFrameAcceleration.Z);
-			debug::Output(debug::EOutputType::ToScreenFrameLife_B, "(%.2f, %.2f, %.2f)_LocalTurretTrackRadialPosition", LocalTurretTrackRadialPosition.X, LocalTurretTrackRadialPosition.Y, LocalTurretTrackRadialPosition.Z);
-			debug::Output(debug::EOutputType::ToScreenFrameLife_B, "(%.2f, %.2f, %.2f)_RadialPosition", RadialPosition.X, RadialPosition.Y, RadialPosition.Z);
-			debug::Output(debug::EOutputType::ToScreenFrameLife_B, "(%.2f, %.2f, %.2f)_TargetRadialPosition", TargetRadialPosition.X, TargetRadialPosition.Y, TargetRadialPosition.Z);
-			debug::Output(debug::EOutputType::ToScreenFrameLife_B, "(%.2f, %.2f, %.2f)_TargetRadialNavigatorTurretTrackAcceleration %.02f, OG_%.02f", NavigatorTurretTrackAcceleration.X, NavigatorTurretTrackAcceleration.Y, NavigatorTurretTrackAcceleration.Z, NavigatorTurretTrackAcceleration.GetMagnitude(), AccelerationMag);
 			NavigatorTangentialVelocity = NavigatorTangentialVelocity + (NavigatorTurretTrackAcceleration * deltaTime);
-			//SphericalLocation = math::MQuaternion::RotationFromVectorToVector(PlanetNorthPole, LocalTurretTrackRadialPosition).GetNormalized();
 		}
 
 

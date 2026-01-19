@@ -52,16 +52,22 @@ namespace ge
 
 	math::MVector3 GPhysicalComp::CalcImpulse(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2)
 	{
-		if (!PhysicalComp1 || !PhysicalComp2)
+		if (PhysicalComp1 == nullptr || 
+			PhysicalComp2 == nullptr)
 		{
 			return math::MVector3::ZeroVector(); 
 		}
+		math::MVector3 Position1 = PhysicalComp1->GetActorRoot()->GetGlobalTransformData().Position;
+		math::MVector3 Position2 = PhysicalComp2->GetActorRoot()->GetGlobalTransformData().Position;
 		// Calculate the collision normal
-		math::MVector3 CollisionNormal = (PhysicalComp1->GetActorRoot()->GetGlobalTransformData().Position - PhysicalComp2->GetActorRoot()->GetGlobalTransformData().Position).GetNormalized();
+		math::MVector3 CollisionNormal = (Position1 - Position2).GetNormalized();
 		if (!math::MVector3::IsValid(CollisionNormal))
 		{
-			debug::Output(debug::EOutputType::Always, "Collision between PhysicalComp1_%s and PhysicalComp2_%s, created an invalid collision normal", PhysicalComp1->GetCharName(), PhysicalComp2->GetCharName());
-			CollisionNormal = math::MVector3::ZeroVector();
+			CollisionNormal = math::MVector3(0.0f, 0.0f, 0.01f);
+		}
+		else if (math::MVector3::IsZeroVector(CollisionNormal))
+		{
+			CollisionNormal = math::MVector3(0.0f, 0.0f, 0.01f);
 		}
 
 		// Calculate relative velocity
@@ -77,6 +83,15 @@ namespace ge
 		{
 		case EPhysicsType::Space: Velocity2 = PhysicalComp2->Velocity; break;
 		case EPhysicsType::PlanetSurface: Velocity2 = PhysicalComp2->PlanetSurfaceVelocity; break;
+		}
+
+		if (!math::MVector3::IsValid(Velocity1))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: Velocity1 is invalid");
+		}
+		if (!math::MVector3::IsValid(Velocity2))
+		{
+			debug::Output(debug::EOutputType::Always, "Error: Velocity1 is invalid");
 		}
 
 		math::MVector3 RelativeVelocity = Velocity1 - Velocity2;

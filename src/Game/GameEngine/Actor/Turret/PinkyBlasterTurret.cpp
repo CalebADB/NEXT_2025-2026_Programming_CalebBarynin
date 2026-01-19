@@ -14,10 +14,9 @@ namespace ge
 
     void APinkyBlasterTurret::Initialize()
     {
-        //ATurret::Initialize();
+        ATurret::Initialize(math::MVector3::UpVector(), EBulletType::PinkyBlaster, 1.0f, 20.0f);
 
-
-        SphereShapeComp->Initialize(SphereShapeOffset, true, math::MVector3::GetColorDarkGreen(), false);
+        SphereShapeComp->Initialize(SphereShapeOffset, true, math::MVector3::GetColorPinkyBlaster(), false);
 
         math::MTransformData TransformData = math::MTransformData::Identity();
         TransformData.Translate(math::MVector3::UpVector() * SphereShapeOffset);

@@ -37,7 +37,7 @@ namespace ge
 		bool bIsSnapToTurretTrack = false;
 		math::MVector3 TurretTrackAxis = math::MVector3::ZeroVector();
 		math::MVector3 PlanetPosition = math::MVector3::ZeroVector();
-		float TurretTrackRenderDistance = 15.0f;
+		float TurretTrackRenderDistance = 40.0f;
 
 
 	public:

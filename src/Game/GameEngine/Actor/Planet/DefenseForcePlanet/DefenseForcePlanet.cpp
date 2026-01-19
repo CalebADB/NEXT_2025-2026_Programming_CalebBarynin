@@ -55,9 +55,19 @@ namespace ge
             return false;
         }
 
-        NearestTurretTrackComp->AttemptPlaceBlueyTurret(TurretType, Position);
-        return true;
+        switch (TurretType)
+        {
+        case ETurretType::BlueyBlaster:
+        {            
+            return NearestTurretTrackComp->AttemptPlaceBlueyTurret(TurretType, Position);;
+        }
+        case ETurretType::PinkyBlaster:
+        {
+            NearestTurretTrackComp->PlacePinkyTurret(TurretType, Position);
+            return true;
+        }
+        }
+        
+        return false;
     }
-
-
 }

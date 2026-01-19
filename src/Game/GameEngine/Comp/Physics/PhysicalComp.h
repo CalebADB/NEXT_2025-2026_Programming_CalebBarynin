@@ -10,6 +10,7 @@
 #include "GameEngine/Comp/Comp.h"
 
 #include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
+#include "GameEngine/Comp/Manager/Game/GameData.h"
 
 namespace ge 
 {
@@ -49,6 +50,8 @@ namespace ge
         std::list<math::MVector3> Impulses; //Velocity = Velocity + (Impulse / Mass);
         math::MVector3 Velocity = math::MVector3::ZeroVector();
         math::MVector3 PlanetSurfaceVelocity = math::MVector3::ZeroVector();
+
+        EGameTeam GameTeam = EGameTeam::Null;
 
 
     public:

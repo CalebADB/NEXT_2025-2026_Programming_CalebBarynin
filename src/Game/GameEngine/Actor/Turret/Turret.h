@@ -15,6 +15,7 @@ namespace ge
 	enum struct ETurretType
 	{
 		BlueyBlaster,
+		PinkyBlaster,
 		Null
 	};
 

@@ -18,6 +18,15 @@ namespace ge
 		math::MQuaternion SphericalLocation = math::MQuaternion::Identity();
 	};
 
+	class FPinkyTurretTrackData
+	{
+	public:
+		ATurret* Turret = nullptr;
+
+		math::MQuaternion SphericalLocation = math::MQuaternion::Identity();
+		float Distance = 0.0f;
+	};
+
 	class GTurretTrackComp : public GComp
 	{
 	private:
@@ -29,6 +38,7 @@ namespace ge
 		math::MVector3 Axis = math::MVector3::ForwardVector();
 
 		std::vector<FBlueyTurretTrackData> BlueyTurrets;
+		std::vector<FPinkyTurretTrackData> PinkyTurrets;
 
 	public:
 		GTurretTrackComp(const std::string& Name)
@@ -48,7 +58,9 @@ namespace ge
 		math::MVector3 GetAxis();
 		float GetShortestBlueyTrackDistance(math::MVector3 Position);
 		math::MVector3 GetNearestBlueyTrackLocalPosition(math::MVector3 Position);
+		math::MVector3 GetNearestTrackLocalPosition(math::MVector3 Position);
 		bool AttemptPlaceBlueyTurret(ETurretType TurretType, math::MVector3 Position);
+		void PlacePinkyTurret(ETurretType TurretType, math::MVector3 Position);
 
 	private:
 		void UpdateTurrets(float deltaTime);

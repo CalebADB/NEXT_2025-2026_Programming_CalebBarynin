@@ -17,7 +17,7 @@ namespace ge
         ATurret::Initialize(math::MVector3::UpVector(), EBulletType::BlueyBlaster, 1.0f, 20.0f);
 
 
-        SphereShapeComp->Initialize(SphereShapeOffset, true, math::MVector3::GetColorDarkGreen(), false);
+        SphereShapeComp->Initialize(SphereShapeOffset, true, math::MVector3::GetColorBlueyBlaster(), false);
 
         math::MTransformData TransformData = math::MTransformData::Identity();
         TransformData.Translate(math::MVector3::UpVector() * SphereShapeOffset);

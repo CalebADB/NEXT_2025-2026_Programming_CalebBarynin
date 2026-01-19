@@ -17,6 +17,13 @@ namespace ge
 		ThirdPerson
 	};
 
+	enum struct EGameTeam
+	{
+		Bluey,
+		Pinky,
+		Null
+	};
+
 	class GGameData : public GObject
 	{
 	public:

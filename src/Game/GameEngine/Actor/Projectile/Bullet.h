@@ -6,12 +6,15 @@
 #include "GameEngine/Actor/Projectile/Projectile.h"
 
 #include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
+#include "GameEngine/Comp/Manager/Game/GameData.h"
+
 
 namespace ge
 {
 	enum struct EBulletType
 	{
 		BlueyBlaster,
+		PinkyBlaster,
 		Null
 	};
 
@@ -19,6 +22,8 @@ namespace ge
 	{
 	private:
 		GSphereShapeComp* ColliderComp = nullptr;
+
+		float LifeTime = 0.0f;
 
 	public:
 		ABullet(const std::string& Name)
@@ -28,7 +33,7 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(float Mass, math::MVector3 Velocity, float Radius);
+		void Initialize(float Mass, math::MVector3 Velocity, float Radius, EGameTeam , float LifeTime = 5.0f);
 
 	protected:
 		virtual void Update(float deltaTime);
@@ -37,7 +42,7 @@ namespace ge
 	public:
 
 	private:
-
+		void HandleLifeTime(float deltaTime);
 
 	};
 };

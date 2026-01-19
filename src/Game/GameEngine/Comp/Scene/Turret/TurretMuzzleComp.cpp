@@ -3,6 +3,7 @@
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
 #include "GameEngine/Actor/Projectile/BlueyBullet.h"
+#include "GameEngine/Actor/Projectile/PinkyBullet.h"
 
 namespace ge
 {
@@ -33,6 +34,12 @@ namespace ge
         case EBulletType::BlueyBlaster:
         {
             ABlueyBullet* Bullet = GAMEWORLD->SpawnActor<ABlueyBullet>(std::string("BlueyBlasterBullet"), GAMEWORLD, TransformData.Position, TransformData.Rotation);
+            Bullet->Initialize(BulletVelocity);
+            break;
+        }
+        case EBulletType::PinkyBlaster:
+        {
+            APinkyBullet* Bullet = GAMEWORLD->SpawnActor<APinkyBullet>(std::string("PinkyBlasterBullet"), GAMEWORLD, TransformData.Position, TransformData.Rotation);
             Bullet->Initialize(BulletVelocity);
             break;
         }

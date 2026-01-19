@@ -13,7 +13,11 @@ namespace ge
 	class APinkyBullet : public ABullet
 	{
 	private:
+		GCubeMeshComp* CubeMeshComp = nullptr;
 
+		math::MVector3 Color = math::MVector3::GetColorPinkyBullet();
+		float Mass = 0.3f;
+		float Size = 1.3f;
 
 	public:
 		APinkyBullet(const std::string& Name)

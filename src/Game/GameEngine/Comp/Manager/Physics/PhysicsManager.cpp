@@ -261,7 +261,7 @@ namespace ge
 
         for (GPhysicalComp* PhysicalComp : PhysicalComps)
         {
-            PhysicalComp->HandleOngoingCollisions();
+            //PhysicalComp->HandleOngoingCollisions();
         }
 
     }

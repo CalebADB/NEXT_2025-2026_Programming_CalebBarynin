@@ -8,35 +8,53 @@
 #include "GameEngine/Comp/UI/Overlay/UIStoreMenuOverlayComp.h"
 
 //Real includes
+#include "GameEngine/Actor/Planet/SpherePlanet/OrbitingSpherePlanet.h"
 #include "GameEngine/Actor/Prop/TimeContainerProp.h"
-#include "GameEngine/Actor/Projectile/BlueyBullet.h"
+#include "GameEngine/Actor/Prop/DebugProp.h"
 
 //Real includes
+#include "GameEngine/Actor/Player/MrBluey.h"
+#include "GameEngine/Actor/Turret/BlueyBlasterTurret.h"
+#include "GameEngine/Actor/Planet/DefenseForcePlanet/DefenseForcePlanet.h"
+#include "GameEngine/Actor/Planet/DefenseForcePlanet/BrownDefenseForcePlanet.h"
 
 namespace ge
 {
     void GDefenseForceDebugLevel2::Initialize(GGameData* GameData)
-	{
+    {
         bIsGolfLevel = true;
         GolfRuleData.Par = 2;
         GolfRuleData.GoalTime = 30.0f;
 
-        ASpherePlanet* SpherePlanet1 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 20.0f), math::MQuaternion::Identity());
-        SpherePlanet1->Initialize(1.0f, math::MVector3::ZeroVector(), 3, 0.0f, 50, math::MVector3(0, 0, 1));
+        ABrownDefenseForcePlanet* BrownDefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 20.0f), math::MQuaternion::Identity());
+        BrownDefenseForcePlanet->Initialize();
 
         ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0f, 90.0f), math::MQuaternion::Identity());
-        SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 0.0f, 50, math::MVector3(0, 0, 1));
+        SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 1, 50, math::MVector3(0, 0, 1));
+
+
+        // Bluey
+        BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::BlueyBlaster, math::MVector3(6.0f, 0.0f, 0.0f));
+        // Shotgun
+        // Spray
+        // Laser
+
+        // Pink
+        BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster, math::MVector3(20.0f, 0.0f, 0.0f));
+        // Wall Turrets
+        // Canon 
+
+
 
         AGolfBall* GolfBall = GAMEWORLD->SpawnActor<AGolfBall>(std::string("GolfBall"), GAMEWORLD, math::MVector3(-10.0f, 0, 2000.0f), math::MQuaternion::Identity());
         GolfBall->Initialize(math::MVector3::ZeroVector());
-
-        ABlueyBullet * BlueyBullet = GAMEWORLD->SpawnActor<ABlueyBullet>(std::string("GolfBall"), GAMEWORLD, math::MVector3(0.0f, 0, 10.0f), math::MQuaternion::FromEuler(math::MVector3::OneVector()));
-        BlueyBullet->Initialize(math::MVector3::ZeroVector());
 
         AGolfHole* GolfHole = GAMEWORLD->SpawnActor<AGolfHole>(std::string("GolfHole"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
         GolfHole->Initialize(GolfBall, SpherePlanet2, math::MVector3::ZeroVector());
 
         AWheatley* Wheatley = BuildWheatley(GameData, GolfHole);
+
+        Wheatley->PlayerBuildingArmComp->UnlockDefenseForcePlanet(BrownDefenseForcePlanet);
 
         GUIGolfNavOverlayComp* UIGolfNavOverlayComp = GAMEWORLD->NewComp<GUIGolfNavOverlayComp>("GolfNavOverlayComp");
         UIGolfNavOverlayComp->Initialize(Wheatley);
@@ -50,5 +68,5 @@ namespace ge
             LevelSelectButtonCompMap[EGameLevelType::GolfCourse1]
         );
         UIInteractiveOverlayComp = UIGolfMenuOverlayComp;
-	}
+    }
 }

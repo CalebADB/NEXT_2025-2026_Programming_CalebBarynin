@@ -3,6 +3,7 @@
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
 #include "GameEngine/Actor/Turret/BlueyBlasterTurret.h"
+#include "GameEngine/Actor/Turret/PinkyBlasterTurret.h"
 
 namespace ge
 {
@@ -51,12 +52,15 @@ namespace ge
 
 	math::MVector3 GTurretTrackComp::GetNearestBlueyTrackLocalPosition(math::MVector3 Position)
 	{
+		return GetNearestTrackLocalPosition(Position).GetNormalized() * Radius;
+	}
+
+	math::MVector3 GTurretTrackComp::GetNearestTrackLocalPosition(math::MVector3 Position)
+	{
 		math::MVector3 PlanetCenter = GetGlobalTransformData().Position;
 		math::MVector3 LocalPlanetPosition = Position - PlanetCenter;
 
-		math::MVector3 TrackPositionDirection = math::MVector3::ProjectOntoPlane(LocalPlanetPosition, Axis).GetNormalized();
-
-		return TrackPositionDirection * Radius;
+		return math::MVector3::ProjectOntoPlane(LocalPlanetPosition, Axis);
 	}
 
 
@@ -73,12 +77,12 @@ namespace ge
 		ATurret* Turret = nullptr;
 		switch (TurretType)
 		{
-		case ge::ETurretType::BlueyBlaster:
+		case ETurretType::BlueyBlaster:
 			Turret = GAMEWORLD->SpawnActor<ABlueyBlasterTurret>(std::string("BlueyBlasterTurret"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
 			((ABlueyBlasterTurret*)Turret)->Initialize();
 
 			break;
-		case ge::ETurretType::Null:
+		case ETurretType::Null:
 			break;
 		}
 
@@ -99,6 +103,34 @@ namespace ge
 		((AActor*)GetActorRoot())->AttachActor(Turret);
 
 		return true;
+	}
+
+	void GTurretTrackComp::PlacePinkyTurret(ETurretType TurretType, math::MVector3 Position)
+	{
+		ATurret* Turret = nullptr;
+		switch (TurretType)
+		{
+		case ETurretType::PinkyBlaster:
+			Turret = GAMEWORLD->SpawnActor<APinkyBlasterTurret>(std::string("PinkyBlasterTurret"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
+			((APinkyBlasterTurret*)Turret)->Initialize();
+			break;
+		}
+
+		if (Turret == nullptr)
+		{
+			debug::Output(debug::EOutputType::Always, "Error: Turret is nullptr");
+			return;
+		}
+
+		math::MVector3 PinkyTrackLocalPosition = GetNearestTrackLocalPosition(Position);
+
+		FPinkyTurretTrackData PinkyTurretData = FPinkyTurretTrackData();
+		PinkyTurretData.Turret = Turret;
+		PinkyTurretData.SphericalLocation = math::MQuaternion::RotationFromVectorToVector(TrackOrigin, PinkyTrackLocalPosition.GetNormalized()).GetNormalized();
+		PinkyTurretData.Distance = PinkyTrackLocalPosition.GetMagnitude();
+		PinkyTurrets.push_back(PinkyTurretData);
+
+		((AActor*)GetActorRoot())->AttachActor(Turret);
 	}
 
 	void GTurretTrackComp::UpdateTurrets(float deltaTime)
@@ -122,6 +154,15 @@ namespace ge
 	
 	void GTurretTrackComp::UpdatePinkyTurrets(float deltaTime)
 	{
+		for (int Idx = 0; Idx < PinkyTurrets.size(); Idx++)
+		{
+			math::MTransformData TransformData = math::MTransformData::Identity();
+
+			TransformData.Rotation = PinkyTurrets[Idx].SphericalLocation.GetInverse();
+			TransformData.Position = (TrackOrigin * PinkyTurrets[Idx].Distance).GetRotatedBy(PinkyTurrets[Idx].SphericalLocation);
+
+			PinkyTurrets[Idx].Turret->SetLocalTransformData(TransformData);
+		}
 	}
 }
 
