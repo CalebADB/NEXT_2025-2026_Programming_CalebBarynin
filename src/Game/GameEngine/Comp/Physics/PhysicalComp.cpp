@@ -306,6 +306,26 @@ namespace ge
 		Velocity = math::MVector3::ZeroVector();
 	}
 
+	void GPhysicalComp::SetHealth(float Health)
+	{
+		this->Health = Health;
+	}
+
+	void GPhysicalComp::SetDamage(float Damage)
+	{
+		this->Damage = Damage;
+	}
+
+	float GPhysicalComp::GetHealth()
+	{
+		return Health;
+	}
+
+	float GPhysicalComp::GetDamage()
+	{
+		return Damage;
+	}
+
 	void GPlanetPhysicalComp::Begin()
 	{
 		GPhysicalComp::Begin();
@@ -346,10 +366,16 @@ namespace ge
 		GPhysicalComp::Begin();
 
 		PhysicalType = EPhysicalType::Projectile;
+		DebugReturn += Debug2;
 	}
 	void GProjectilePhysicalComp::Update(float deltaTime)
 	{
 		GPhysicalComp::Update(deltaTime);
+	}
+
+	int GProjectilePhysicalComp::DebugProjectilePhysicalComp()
+	{
+		return DebugReturn;
 	}
 
 	void GPropPhysicalComp::Begin()

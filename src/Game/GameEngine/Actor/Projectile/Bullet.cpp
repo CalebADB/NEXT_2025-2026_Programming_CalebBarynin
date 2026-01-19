@@ -28,21 +28,38 @@ namespace ge
     {
         AProjectile::Update(deltaTime);
 
-        HandleLifeTime(deltaTime);
+        if (PhysicalComp == nullptr)
+        {
+            return;
+        }
+        
+        debug::Output(debug::EOutputType::ToScreenFrameLife_C, "PC1_%d ", PhysicalComp->DebugProjectilePhysicalComp());
+        HandleLife(deltaTime);
     }
 
     void ABullet::Render()
     {
         AProjectile::Render();
     }
+
+    void ABullet::SetGameEntityData(FGameEntityData GameEntityData)
+    {
+        this->GameEntityData = GameEntityData;
+        PhysicalComp->SetHealth(GameEntityData.Health);
+        PhysicalComp->SetDamage(GameEntityData.Damage);
+    }
     
-    void ABullet::HandleLifeTime(float deltaTime)
+    void ABullet::HandleLife(float deltaTime)
     {
         LifeTime -= deltaTime;
 
         if (LifeTime < 0.0f)
         {
-            this->Destroy();
+            Destroy();
         }
+        //else if (PhysicalComp->GetHealth() <= 0.0f)
+        //{
+        //    Destroy();
+        //}
     }
 };

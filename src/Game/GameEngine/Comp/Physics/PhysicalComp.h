@@ -52,7 +52,9 @@ namespace ge
         math::MVector3 Velocity = math::MVector3::ZeroVector();
         math::MVector3 PlanetSurfaceVelocity = math::MVector3::ZeroVector();
 
-
+        // Game
+        float Health = 2.0f;
+        float Damage = 1.0f;
 
     public:
         GPhysicalComp(const std::string& Name) 
@@ -91,6 +93,12 @@ namespace ge
         bool CheckOngoingCollisionBufferFrames(GPhysicalComp* InstigatingPhysicalComp);
         void HandleOngoingCollisions();
         void StopMovement();
+
+        // Game
+        void SetHealth(float Health);
+        void SetDamage(float Damage);
+        float GetHealth();
+        float GetDamage();
     };
 
     class GPlanetPhysicalComp : public GPhysicalComp
@@ -135,6 +143,9 @@ namespace ge
 
     class GProjectilePhysicalComp : public GPhysicalComp
     {
+    private:
+        int DebugReturn = 1;
+        int Debug2 = 2;
     public:
         GProjectilePhysicalComp(const std::string& Name)
             :
@@ -144,6 +155,10 @@ namespace ge
 
     protected:
         virtual void Update(float deltaTime);
+
+    public:
+        int DebugProjectilePhysicalComp();
+
     };
 
     class GPropPhysicalComp : public GPhysicalComp

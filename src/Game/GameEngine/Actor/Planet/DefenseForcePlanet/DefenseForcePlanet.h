@@ -5,8 +5,7 @@
 
 #include "GameEngine/Actor/Planet/SpherePlanet/SpherePlanet.h"
 
-#include "GameEngine/Comp/Physics/OrbitComp.h"
-
+#include "GameEngine/Comp/Manager/Game/GameData.h"
 #include "GameEngine/Comp/Scene/Turret/TurretTrackComp.h"
 
 namespace ge
@@ -14,6 +13,8 @@ namespace ge
 	class ADefenseForcePlanet : public ASpherePlanet
 	{
 	protected:
+		FGameEntityData GameEntityData;
+
 		std::vector<GTurretTrackComp*> TurretTrackComps;
 		float TurretTrackDisplacement = 0.2f;
 
@@ -34,8 +35,13 @@ namespace ge
 		GTurretTrackComp* GetNearestTurretTrackComp(math::MVector3 Position);
 		bool AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position);
 
+		void SetGameEntityData(FGameEntityData GameEntityData);
 
 	protected:
+
+	private:
+		void HandleLife(float deltaTime);
+
 
 	};
 };

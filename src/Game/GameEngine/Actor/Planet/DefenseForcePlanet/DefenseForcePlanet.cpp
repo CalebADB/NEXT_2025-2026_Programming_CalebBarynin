@@ -18,6 +18,8 @@ namespace ge
     void ADefenseForcePlanet::Update(float deltaTime)
     {
         ASpherePlanet::Update(deltaTime);
+
+        HandleLife(deltaTime);
     }
 
     GTurretTrackComp* ADefenseForcePlanet::GetNearestTurretTrackComp(math::MVector3 Position)
@@ -69,5 +71,20 @@ namespace ge
         }
         
         return false;
+    }
+
+    void ADefenseForcePlanet::SetGameEntityData(FGameEntityData GameEntityData)
+    {
+        this->GameEntityData = GameEntityData;
+        //PhysicalComp->SetHealth(GameEntityData.Health);
+        //PhysicalComp->SetDamage(GameEntityData.Damage);
+    }
+
+    void ADefenseForcePlanet::HandleLife(float deltaTime)
+    {
+        //if (PhysicalComp->GetHealth() <= 0.0f)
+        //{
+        //    Destroy();
+        //}
     }
 }

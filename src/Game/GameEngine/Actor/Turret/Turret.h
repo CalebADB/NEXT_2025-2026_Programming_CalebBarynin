@@ -7,6 +7,7 @@
 
 #include "GameEngine/Actor/Trigger/Trigger.h"
 
+#include "GameEngine/Comp/Manager/Game/GameData.h"
 #include "GameEngine/Comp/Scene/Turret/TurretMuzzleComp.h"
 #include "GameEngine/Actor/Projectile/Bullet.h"
 
@@ -22,6 +23,9 @@ namespace ge
 
 	class ATurret : public ATrigger
 	{
+	protected:
+		FGameEntityData GameEntityData;
+
 	private:
 		GSphereShapeComp* ColliderComp = nullptr;
 
@@ -49,11 +53,13 @@ namespace ge
 		virtual void Render();
 
 	public:
+		void SetGameEntityData(FGameEntityData GameEntityData);
 
 	protected:
 
 
 	private:
+		void HandleLife(float deltaTime);
 
 
 

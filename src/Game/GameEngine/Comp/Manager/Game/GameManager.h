@@ -51,6 +51,8 @@ namespace ge
 	public:
 		APlayer* GetPlayer();
 
+		GGameData* GetGameData();
+
 	private:
 		void HandleGameInput(float deltaTime);
 		void HandleInputType();

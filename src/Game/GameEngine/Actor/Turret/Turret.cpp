@@ -33,11 +33,25 @@ namespace ge
     {
         AActor::Update(deltaTime);
 
+        HandleLife(deltaTime);
     }
     void ATurret::Render()
     {
         AActor::Render();
     }
 
+    void ATurret::SetGameEntityData(FGameEntityData GameEntityData)
+    {
+        this->GameEntityData = GameEntityData;
+        //PhysicalComp->SetHealth(GameEntityData.Health);
+        //PhysicalComp->SetDamage(GameEntityData.Damage);
+    }
 
+    void ATurret::HandleLife(float deltaTime)
+    {
+        //if (PhysicalComp->GetHealth() <= 0.0f)
+        //{
+        //    Destroy();
+        //}
+    }
 };

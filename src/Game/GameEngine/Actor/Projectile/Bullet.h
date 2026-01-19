@@ -5,8 +5,9 @@
 
 #include "GameEngine/Actor/Projectile/Projectile.h"
 
-#include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
 #include "GameEngine/Comp/Manager/Game/GameData.h"
+#include "GameEngine/Comp/Physics/PhysicalComp.h"
+#include "GameEngine/Comp/Scene/Shape/ShapeComp.h"
 
 
 namespace ge
@@ -20,7 +21,12 @@ namespace ge
 
 	class ABullet : public AProjectile
 	{
+	protected:
+		FGameEntityData GameEntityData;
+
 	private:
+
+
 		GSphereShapeComp* ColliderComp = nullptr;
 
 		ECollisionMask CollisionMask = ECollisionMask::Null;
@@ -41,9 +47,10 @@ namespace ge
 		virtual void Render();
 
 	public:
+		void SetGameEntityData(FGameEntityData GameEntityData);
 
 	private:
-		void HandleLifeTime(float deltaTime);
+		void HandleLife(float deltaTime);
 
 	};
 };

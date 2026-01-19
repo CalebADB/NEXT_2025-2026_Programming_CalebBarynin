@@ -285,6 +285,8 @@ namespace ge
         case EPhysicalType::Prop: HandlePropCollisionImpact((GPropPhysicalComp*)PhysicalComp2, PhysicalComp1, math::MVector3::GetInverse(Impulse)); break;
         case EPhysicalType::Trigger: HandleTriggerCollision((GTriggerPhysicalComp*)PhysicalComp2, PhysicalComp1); break;
         }
+
+        HandleGameEntityCollision(PhysicalComp1, PhysicalComp2);
     }
 
     void GPhysicsManagerComp::HandlePlanetCollisionImpact(GPlanetPhysicalComp* TargetPhysicalComp)
@@ -552,5 +554,44 @@ namespace ge
         }
 
         Trigger->CheckMarkedPhysicalComps(InstigatingPhysicalComp);
+    }
+    void GPhysicsManagerComp::HandleGameEntityCollision(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2)
+    {
+        if ((PhysicalComp1->GetCollisionMask() == ECollisionMask::Bluey && PhysicalComp2->GetCollisionMask() == ECollisionMask::Pinky) ||
+            (PhysicalComp1->GetCollisionMask() == ECollisionMask::Pinky && PhysicalComp2->GetCollisionMask() == ECollisionMask::Bluey))
+        {
+            float Health1 = PhysicalComp1->GetHealth();
+            float Health2 = PhysicalComp2->GetHealth();
+            if (Health1 <= 0.0f ||
+                Health2 <= 0.0f)
+            {
+                return;
+            }
+
+            float Damage1 = PhysicalComp1->GetDamage();
+            float Damage2 = PhysicalComp2->GetDamage();
+
+            PhysicalComp1->SetHealth(Health1 - Damage2);
+            PhysicalComp1->SetHealth(Health2 - Damage1);
+
+            //debug::Output(debug::EOutputType::ToScreen, "D1_%.02f NH1_%.02f, D2_%.02f NH2_%.02f.  PC1_%s Collided With PC2_%s", Damage1, Damage2, PhysicalComp1->GetHealth(), PhysicalComp2->GetHealth(), PhysicalComp1->GetActorRoot()->GetCharName(), PhysicalComp2->GetActorRoot()->GetCharName());
+            //GGameEntityComp* GameEntityComp1 = PhysicalComp1->GetGameEntityComp();
+            //GGameEntityComp* GameEntityComp2 = PhysicalComp2->GetGameEntityComp();
+
+            //if (!GameEntityComp1->GetIsGameEntityDataSet() ||
+            //    !GameEntityComp2->GetIsGameEntityDataSet())
+            //{
+            //    return;
+            //}
+
+            //if (GameEntityComp1->GetShouldBeDead() ||
+            //    GameEntityComp2->GetShouldBeDead())
+            //{
+            //    return;
+            //}
+            //debug::Output(debug::EOutputType::ToScreen, "GameEntityComp1_%s and GameEntityComp2_%s", GameEntityComp1->GetActorRoot()->GetCharName(), GameEntityComp2->GetActorRoot()->GetCharName());
+            //GameEntityComp1->TakeDamage(GameEntityComp2->GetDamage());
+            //GameEntityComp2->TakeDamage(GameEntityComp1->GetDamage());
+        }
     }
 };
