@@ -60,7 +60,8 @@ namespace ge
 		{
 		case EUIInteractiveState::Interactive:
 		{
-			if (!bShouldSwitchGameInputTypePressed && App::IsKeyPressed(App::KEY_V))
+			if (!bShouldSwitchGameInputTypePressed && 
+				(App::IsKeyPressed(App::KEY_V) || App::GetController().CheckButton(App::BTN_DPAD_DOWN)))
 			{
 				if (UIManagerComp->GetIsValidInteractiveState(EUIInteractiveState::Passive))
 				{
@@ -70,7 +71,8 @@ namespace ge
 
 				bShouldSwitchGameInputTypePressed = true;
 			}
-			else if (bShouldSwitchGameInputTypePressed && !App::IsKeyPressed(App::KEY_V))
+			else if (bShouldSwitchGameInputTypePressed && 
+				!(App::IsKeyPressed(App::KEY_V) || App::GetController().CheckButton(App::BTN_DPAD_DOWN)))
 			{
 				bShouldSwitchGameInputTypePressed = false;
 			}
@@ -78,7 +80,8 @@ namespace ge
 		}
 		case EUIInteractiveState::Passive:
 		{
-			if (!bShouldSwitchGameInputTypePressed && App::IsKeyPressed(App::KEY_V))
+			if (!bShouldSwitchGameInputTypePressed && 
+				(App::IsKeyPressed(App::KEY_V) || App::GetController().CheckButton(App::BTN_DPAD_DOWN)))
 			{
 				if (UIManagerComp->GetIsValidInteractiveState(EUIInteractiveState::Interactive))
 				{
@@ -88,7 +91,8 @@ namespace ge
 				
 				bShouldSwitchGameInputTypePressed = true;
 			}
-			else if (bShouldSwitchGameInputTypePressed && !App::IsKeyPressed(App::KEY_V))
+			else if (bShouldSwitchGameInputTypePressed && 
+				!(App::IsKeyPressed(App::KEY_V) || App::GetController().CheckButton(App::BTN_DPAD_DOWN)))
 			{
 				bShouldSwitchGameInputTypePressed = false;
 			}
@@ -129,13 +133,15 @@ namespace ge
 		{
 		case EGameCameraType::FirstPerson:
 		{
-			if (!bShouldSwitchGameCameraTypePressed && App::IsKeyPressed(App::KEY_X))
+			if (!bShouldSwitchGameCameraTypePressed && 
+				(App::IsKeyPressed(App::KEY_X) || App::GetController().CheckButton(App::BTN_DPAD_RIGHT)))
 			{
 				GameCameraType = EGameCameraType::ThirdPerson;
 				GetPlayer()->SetCameraType(GameCameraType);
 				bShouldSwitchGameCameraTypePressed = true;
 			}
-			else if (bShouldSwitchGameCameraTypePressed && !App::IsKeyPressed(App::KEY_X))
+			else if (bShouldSwitchGameCameraTypePressed && 
+				!(App::IsKeyPressed(App::KEY_X) || App::GetController().CheckButton(App::BTN_DPAD_RIGHT)))
 			{
 				bShouldSwitchGameCameraTypePressed = false;
 			}
@@ -143,13 +149,15 @@ namespace ge
 		}
 		case EGameCameraType::ThirdPerson:
 		{
-			if (!bShouldSwitchGameCameraTypePressed && App::IsKeyPressed(App::KEY_X))
+			if (!bShouldSwitchGameCameraTypePressed && 
+				(App::IsKeyPressed(App::KEY_X) || App::GetController().CheckButton(App::BTN_DPAD_RIGHT)))
 			{
 				GameCameraType = EGameCameraType::FirstPerson;
 				GetPlayer()->SetCameraType(GameCameraType);
 				bShouldSwitchGameCameraTypePressed = true;
 			}
-			else if (bShouldSwitchGameCameraTypePressed && !App::IsKeyPressed(App::KEY_X))
+			else if (bShouldSwitchGameCameraTypePressed && 
+				!(App::IsKeyPressed(App::KEY_X) || App::GetController().CheckButton(App::BTN_DPAD_RIGHT)))
 			{
 				bShouldSwitchGameCameraTypePressed = false;
 			}

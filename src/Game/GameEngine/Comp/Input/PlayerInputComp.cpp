@@ -110,46 +110,31 @@ namespace ge
 		switch (GameInputType)
 		{
 		case EGameInputType::Cursor:
+		case ge::EGameInputType::Controller:
+
 		{
 			GetFrameAccelerationFromCursor(ForwardRotation);
-
-			switch (PhysicalComp->GetPhysicsType())
-			{
-			case EPhysicsType::Space:
-			{
-				GetSpaceFrameAccelerationFromCursor(ForwardRotation);
-
-				break;
-			}
-			case EPhysicsType::PlanetSurface:
-			{
-				GetPlanetSurfaceFrameAccelerationFromCursor(ForwardRotation);
-
-				break;
-			}
-			}
-
-			break;
-		}
-		case ge::EGameInputType::Controller:
-		{
 			GetFrameAccelerationFromController(ForwardRotation);
 
 			switch (PhysicalComp->GetPhysicsType())
 			{
 			case EPhysicsType::Space:
 			{
+				GetSpaceFrameAccelerationFromCursor(ForwardRotation);
 				GetSpaceFrameAccelerationFromController(ForwardRotation);
 
 				break;
 			}
 			case EPhysicsType::PlanetSurface:
 			{
+				GetPlanetSurfaceFrameAccelerationFromCursor(ForwardRotation);
 				GetPlanetSurfaceFrameAccelerationFromController(ForwardRotation);
 
 				break;
 			}
 			}
+
+			break;
 		}
 		}
 

@@ -1,1 +1,10 @@
-﻿  Game.vcxproj -> C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\build\win64\Debug\Game.exe
+﻿  unity_2M02QG26K0578DKO.cpp
+  unity_30BQMMBSELCPSMZB.cpp
+  unity_8VU3P0ANBY8913C0.cpp
+  unity_CEHARX9UIC3MZEUW.cpp
+  unity_HWP8EAFWJ2CVSLVU.cpp
+  unity_OP6HKHYWKSNZX6SO.cpp
+  unity_RDO0Q5WR3X0R8A2I.cpp
+  unity_U7AGYU0EE97LWJ4V.cpp
+C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\Comp.cpp(49,1): warning C4715: 'ge::GComp::AttachComp': not all control paths return a value
+  Game.vcxproj -> C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\build\win64\Debug\Game.exe

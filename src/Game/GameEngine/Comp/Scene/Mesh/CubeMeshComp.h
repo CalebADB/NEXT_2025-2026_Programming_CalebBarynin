@@ -48,7 +48,7 @@ namespace ge
 		void BuildVertexData();
 
 		void BuildGridRenderDataBuffer();
-		void BuildSphereTriRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, math::MVector3 Vertex3, float DotProduct);
+		void BuildCubeTriRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, math::MVector3 Vertex3, float DotProduct);
 	};
 };
 

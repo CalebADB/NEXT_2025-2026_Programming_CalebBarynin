@@ -99,13 +99,13 @@ namespace ge
             float LeftSideDotProduct = -math::MVector3::CalcDotProduct(LeftSideNormal - SphereToCamera, LeftSideNormal);
             if (LeftSideDotProduct > 0.0f) // LeftSide
             {
-                BuildSphereTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLUB, GlobalVertexLDF, LeftSideDotProduct);
-                BuildSphereTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexLDF, GlobalVertexLDB, LeftSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLUB, GlobalVertexLDF, LeftSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexLDF, GlobalVertexLDB, LeftSideDotProduct);
             }
             else // Right Side
             {
-                BuildSphereTriRenderDataBuffer(GlobalVertexRUF, GlobalVertexRUB, GlobalVertexRDF, -LeftSideDotProduct);
-                BuildSphereTriRenderDataBuffer(GlobalVertexRUB, GlobalVertexRDF, GlobalVertexRDB, -LeftSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexRUF, GlobalVertexRUB, GlobalVertexRDF, -LeftSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexRUB, GlobalVertexRDF, GlobalVertexRDB, -LeftSideDotProduct);
             }
 
             // Up-Down Side
@@ -113,13 +113,13 @@ namespace ge
             float UpSideDotProduct = -math::MVector3::CalcDotProduct(UpSideNormal - SphereToCamera, UpSideNormal);
             if (UpSideDotProduct > 0.0f) // Up Side
             {
-                BuildSphereTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLUB, GlobalVertexRUF, UpSideDotProduct);
-                BuildSphereTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexRUF, GlobalVertexRUB, UpSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLUB, GlobalVertexRUF, UpSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexRUF, GlobalVertexRUB, UpSideDotProduct);
             }
             else // Down Side;
             {
-                BuildSphereTriRenderDataBuffer(GlobalVertexLDF, GlobalVertexLDB, GlobalVertexRDF, UpSideDotProduct);
-                BuildSphereTriRenderDataBuffer(GlobalVertexLDB, GlobalVertexRDF, GlobalVertexRDB, UpSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLDF, GlobalVertexLDB, GlobalVertexRDF, UpSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLDB, GlobalVertexRDF, GlobalVertexRDB, UpSideDotProduct);
             }
 
             // Front-Back Side
@@ -127,13 +127,13 @@ namespace ge
             float FrontSideDotProduct = -math::MVector3::CalcDotProduct(FrontSideNormal - SphereToCamera, FrontSideNormal);
             if (FrontSideDotProduct > 0.0f) // Front Side
             {
-                BuildSphereTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLDF, GlobalVertexRUF, FrontSideDotProduct);
-                BuildSphereTriRenderDataBuffer(GlobalVertexLDF, GlobalVertexRUF, GlobalVertexRDF, FrontSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLDF, GlobalVertexRUF, FrontSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLDF, GlobalVertexRUF, GlobalVertexRDF, FrontSideDotProduct);
             }
             else // Back Side;
             {
-                BuildSphereTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexLDB, GlobalVertexRUB, FrontSideDotProduct);
-                BuildSphereTriRenderDataBuffer(GlobalVertexLDB, GlobalVertexRUB, GlobalVertexRDB, FrontSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexLDB, GlobalVertexRUB, FrontSideDotProduct);
+                BuildCubeTriRenderDataBuffer(GlobalVertexLDB, GlobalVertexRUB, GlobalVertexRDB, FrontSideDotProduct);
             }
         }
         else
@@ -144,23 +144,23 @@ namespace ge
             float UpSideDotProduct = -math::MVector3::CalcDotProduct(UpSideNormal - SphereToCamera, UpSideNormal);
             math::MVector3 FrontSideNormal = DisplacementVertexLUF - DisplacementVertexLUB;
             float FrontSideDotProduct = -math::MVector3::CalcDotProduct(FrontSideNormal - SphereToCamera, FrontSideNormal);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLUB, GlobalVertexLDF, LeftSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexLDF, GlobalVertexLDB, LeftSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexRUF, GlobalVertexRUB, GlobalVertexRDF, -LeftSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexRUB, GlobalVertexRDF, GlobalVertexRDB, -LeftSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLUB, GlobalVertexRUF, UpSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexRUF, GlobalVertexRUB, UpSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLDF, GlobalVertexLDB, GlobalVertexRDF, UpSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLDB, GlobalVertexRDF, GlobalVertexRDB, UpSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLDF, GlobalVertexRUF, FrontSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLDF, GlobalVertexRUF, GlobalVertexRDF, FrontSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexLDB, GlobalVertexRUB, FrontSideDotProduct);
-            BuildSphereTriRenderDataBuffer(GlobalVertexLDB, GlobalVertexRUB, GlobalVertexRDB, FrontSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLUB, GlobalVertexLDF, LeftSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexLDF, GlobalVertexLDB, LeftSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexRUF, GlobalVertexRUB, GlobalVertexRDF, -LeftSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexRUB, GlobalVertexRDF, GlobalVertexRDB, -LeftSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLUB, GlobalVertexRUF, UpSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexRUF, GlobalVertexRUB, UpSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLDF, GlobalVertexLDB, GlobalVertexRDF, UpSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLDB, GlobalVertexRDF, GlobalVertexRDB, UpSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLUF, GlobalVertexLDF, GlobalVertexRUF, FrontSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLDF, GlobalVertexRUF, GlobalVertexRDF, FrontSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLUB, GlobalVertexLDB, GlobalVertexRUB, FrontSideDotProduct);
+            BuildCubeTriRenderDataBuffer(GlobalVertexLDB, GlobalVertexRUB, GlobalVertexRDB, FrontSideDotProduct);
 
         }
     }
 
-    void GCubeMeshComp::BuildSphereTriRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, math::MVector3 Vertex3, float DotProduct)
+    void GCubeMeshComp::BuildCubeTriRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, math::MVector3 Vertex3, float DotProduct)
     {
         math::MMatrix4x4 ViewMatrix = GAMEWORLD->RenderManagerComp->GetViewMatrix();
         math::MMatrix4x4 ProjectionMatrix = GAMEWORLD->RenderManagerComp->GetProjectionMatrix();

@@ -95,19 +95,8 @@ namespace ge
 
         ControllerDelta = math::MVector2(App::GetController().GetRightThumbStickX(), App::GetController().GetRightThumbStickY());
 
-        switch (GameInputType)
-        {
-        case EGameInputType::Cursor:
-        {
-            RotateCameraPitchAndYawFromCursor(deltaTime);
-            break;
-        }
-        case EGameInputType::Controller:
-        {
-            RotateCameraPitchAndYawFromController(deltaTime);
-            break;
-        }
-        }
+        RotateCameraPitchAndYawFromCursor(deltaTime);
+        RotateCameraPitchAndYawFromController(deltaTime);
 
         math::MTransformData TransformData = this->GetGlobalTransformData();
 
