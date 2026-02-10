@@ -2,7 +2,7 @@
 #define _UTILITIESDEBUG_H
 
 // THIS CODE IS PURELY FOR DEBUGGING TO VISUAL STUDIO OUTPUT PANE. THERE IS NO WAY TO AVOID USING AN API TO UTILIZE A LOG. 
-//#include <windows.h> 
+#include <windows.h> 
 
 #include "../ContestAPI/app.h"
 
@@ -72,7 +72,7 @@ namespace ge
 
             if (Type == EOutputType::ToScreen)
             {
-                OutputLog.Log.push_back(Buffer);
+                //OutputLog.Log.push_back(Buffer);
             }
             else if (Type == EOutputType::ToScreenFrameLife_A)
             {
@@ -96,9 +96,9 @@ namespace ge
 
                 WideString += static_cast<wchar_t>('\n');
 
-                //OutputDebugStringW(WideString.c_str());
+                OutputDebugStringW(WideString.c_str());
 
-                Output(EOutputType::ToScreen, "DID YOU FORGET TO BREAKPOINT ALWAYS DEBUG OUTPUT?");
+                //Output(EOutputType::ToScreen, "DID YOU FORGET TO BREAKPOINT ALWAYS DEBUG OUTPUT?");
             }
         }
     }

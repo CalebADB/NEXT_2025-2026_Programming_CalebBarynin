@@ -285,7 +285,7 @@ namespace ge
 		case EGameLevelType::Debug2:
 			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
 		case EGameLevelType::Debug3:
-			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("GDefenseForceDebugLevel2"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
 		case EGameLevelType::TitleMenu:
 			GameLevel = GAMEWORLD->NewObject<GTitleMenuGameLevel>("TitleMenuGameLevel"); break;
 		case EGameLevelType::StoreMenu:

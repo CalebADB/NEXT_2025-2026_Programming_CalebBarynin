@@ -10,6 +10,7 @@ namespace ge
 	class AActor : public GSceneComp
 	{
 		friend class AWorld;
+
 	private:
 		AActor* Owner = nullptr;
 		std::list<AActor*> AttachedActors;

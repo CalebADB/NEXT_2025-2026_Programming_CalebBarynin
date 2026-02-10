@@ -31,6 +31,47 @@ namespace ge
         debug::Output(debug::EOutputType::Update, "____________");
         debug::Output(debug::EOutputType::Update, "Update_%05d ", frame);
             
+
+        if (!bShouldCreateObjectsPressed &&
+            App::IsKeyPressed(App::KEY_O))
+        {
+            bShouldCreateObjects = true;
+            bShouldCreateObjectsPressed = true;
+        }
+        else if (bShouldCreateObjectsPressed &&
+            !App::IsKeyPressed(App::KEY_O))
+        {
+            bShouldCreateObjectsPressed = false;
+        }
+
+
+        if (!bShouldDeleteObjectsPressed &&
+            App::IsKeyPressed(App::KEY_P))
+        {
+            bShouldDeleteObjects = true;
+            bShouldDeleteObjectsPressed = true;
+        }
+        else if (bShouldDeleteObjectsPressed &&
+            !App::IsKeyPressed(App::KEY_P))
+        {
+            bShouldDeleteObjectsPressed = false;
+        }
+
+        if (bShouldCreateObjects)
+        {
+            //debug::Output(debug::EOutputType::Always, "Error: Frame_%d bShouldCreateObjects", frame);
+            CreateDebugObjects();
+            bShouldCreateObjects = false;
+        }
+
+        if (bShouldDeleteObjects)
+        {
+            //debug::Output(debug::EOutputType::Always, "Error: Frame_%d bShouldDeleteObjects", frame);
+            DeleteDebugObjects();
+            bShouldDeleteObjects = false;
+        }
+
+
         if (bIsPhysicsPausedPressed)
         {
             if (!App::IsKeyPressed(App::KEY_P))
@@ -104,5 +145,13 @@ namespace ge
 
         //ObjectCount = Objects.size();
         //debug::Output(debug::EOutputType::Update, "Post garbage ObjectCount: %d", ObjectCount);
+    }
+    void AWorld::CreateDebugObjects()
+    {
+        DebugObject = NewObject<GObject>("DebugObject");
+    }
+    void AWorld::DeleteDebugObjects()
+    {
+        DebugObject->Destroy();
     }
 };

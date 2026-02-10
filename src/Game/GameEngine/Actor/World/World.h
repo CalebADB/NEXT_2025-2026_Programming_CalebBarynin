@@ -36,6 +36,15 @@ namespace ge
 
 		std::vector<std::unique_ptr<GObject>> Objects;
 
+	private:
+		GObject* DebugObject = nullptr;
+
+		bool bShouldCreateObjects = false;
+		bool bShouldCreateObjectsPressed = false;
+
+		bool bShouldDeleteObjects = false;
+		bool bShouldDeleteObjectsPressed = false;
+
 	public:
 		AWorld(const std::string& Name)
 			:
@@ -125,6 +134,11 @@ namespace ge
 		}
 
 		void HandleGarbage();
+
+
+	private:
+		void CreateDebugObjects();
+		void DeleteDebugObjects();
 	};
 };
 

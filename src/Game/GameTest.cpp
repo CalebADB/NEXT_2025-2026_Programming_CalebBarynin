@@ -25,6 +25,7 @@
 // Game engine global decleration 
 //------------------------------------------------------------------------
 ge::AWorld* ge::GAMEWORLD = nullptr;
+ge::ADebugWorld* ge::DEBUGGAMEWORLD = nullptr;
 
 
 //------------------------------------------------------------------------
@@ -49,6 +50,11 @@ void Init()
 
 	ge::GAMEWORLD->BeginWorld();
 
+
+	//ge::DEBUGGAMEWORLD = new ge::ADebugWorld(std::string("World"));
+
+	//ge::DEBUGGAMEWORLD->BeginWorld();
+
 	{ 
 		////------------------------------------------------------------------------
 		//// Example Sprite Code....
@@ -72,8 +78,11 @@ void Update(const float deltaTime)
 {
 	float ThrottledDeltaTime = deltaTime / 1000.0f; //(((deltaTime / 1000.0f) < (0.01f)) ? (deltaTime / 1000.0f) : (0.01f)); //(((a) < (b)) ? (a) : (b))
 	ge::debug::Output(ge::debug::EOutputType::ToScreenFrameLife_B, "%.2f ms", (ThrottledDeltaTime * 1000.0f));
+	
 	ge::GAMEWORLD->UpdateWorld(ThrottledDeltaTime);
 	
+	//ge::DEBUGGAMEWORLD->UpdateWorld(ThrottledDeltaTime);
+
 	{
 		////------------------------------------------------------------------------
 		//// Example Sprite Code....
@@ -153,7 +162,8 @@ void Render()
 {
 	ge::GAMEWORLD->RenderWorld();
 
-
+	//ge::DEBUGGAMEWORLD->RenderWorld();
+	
 	{
 		////------------------------------------------------------------------------
 		//// Example Sprite Code....
