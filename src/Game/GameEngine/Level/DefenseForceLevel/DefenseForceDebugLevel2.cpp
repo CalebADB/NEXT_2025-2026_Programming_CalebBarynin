@@ -24,8 +24,6 @@ namespace ge
     void GDefenseForceDebugLevel2::Initialize(GGameData* GameData)
     {
         bIsDefenseForceLevel = true;
-        DefenseForceRuleData.Par = 2;
-        DefenseForceRuleData.GoalTime = 30.0f;
 
         ABrownDefenseForcePlanet* BrownDefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 20.0f), math::MQuaternion::Identity());
         BrownDefenseForcePlanet->Initialize();

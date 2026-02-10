@@ -40,7 +40,7 @@ namespace ge
 	{
 		GUIComp::RenderUI();
 
-		TextComp->RenderUI();
+		//TextComp->RenderUI();
 	}
 	void GUIDefenseForceLevelInfoComp::SetValues(int Par, int ThrowCount, float GameTime, float GoalTime)
 	{

@@ -43,11 +43,11 @@ namespace ge
 
 	struct FDefenseForceRuleData
 	{
-		float LevelReward = 50.0f;
-		int Par = 1;
-		float ParBonus = 50.0f;
-		float GoalTime = 60.0f;
-		float TimeBonus = 1.0f;
+		int LevelReward = 0;
+		int Par = 0; 
+		int ParBonus = 0; 
+		int GoalTime = 0; 
+		int TimeBonus = 0; 
 	};
 
 
@@ -58,7 +58,7 @@ namespace ge
 		FGameEntityData BlueyBlasterTurretEntityData = FGameEntityData(
 			1000.0f,
 			1000.0f,
-			200,
+			600,
 			0);
 			
 		FGameEntityData BlueyBlasterBulletEntityData = FGameEntityData(
@@ -72,13 +72,13 @@ namespace ge
 			500.0f,
 			500.0f,
 			200,
-			500);
+			2500);
 
 		FGameEntityData PinkyBlasterBulletEntityData = FGameEntityData(
 			50.0f,
 			60.0f,
 			0,
-			20);
+			5);
 
 		// Planets
 		FGameEntityData BrownDefenseForcePlanetEntityData = FGameEntityData(
@@ -88,39 +88,35 @@ namespace ge
 			0);
 
 
-
 	public:
-		const float DefenseForceLevel1Reward = 50.0f;
-		const float DefenseForceLevel2Reward = 120.0f;
-		const float DefenseForceLevel3Reward = 300.0f;
-		const float DefenseForceLevel4Reward = 500.0f;
-		const float DefenseForceLevel5Reward = 800.0f;
-		const float DefenseForceLevel6Reward = 1500.0f;
+		const float DefenseForceLevel1Reward = 500.0f;
+		const float DefenseForceLevel2Reward = 2000.0f;
+		const float DefenseForceLevel3Reward = 6000.0f;
 
 		const float FuelPrice = 0.7;
 
 		const float FuelTankStorageBase = 100.0f;
 		const int FuelTankUpgradeMaxVersion = 5;
 		const float FuelTankUpgradePriceRate = 1.3f;
-		const float FuelTankUpgradePriceBase = 100.0f;
+		const float FuelTankUpgradePriceBase = 300.0f;
 		const float FuelTankUpgradeImprovementRate = 0.4f;
 
 		const float FuelTankCPUEfficiencyBase = 10.0f;
 		const int FuelTankCPUUpgradeMaxVersion = 10;
 		const float FuelTankCPUUpgradePriceRate = 1.1f;
-		const float FuelTankCPUUpgradePriceBase = 80.0f;
+		const float FuelTankCPUUpgradePriceBase = 400.0f;
 		const float FuelTankCPUUpgradeImprovementRate = 0.2f;
 
 		const float JetpackThrustBase = 10.0f;
 		const int JetpackUpgradeMaxVersion = 4;
 		const float JetpackUpgradePriceRate = 2.0f;
-		const float JetpackUpgradePriceBase = 300.0f;
+		const float JetpackUpgradePriceBase = 600.0f;
 		const float JetpackUpgradeImprovementRate = 3.8f;
 
 		const float SpaceBootsThrustBase = 4.0f;
 		const int SpaceBootsUpgradeMaxVersion = 5;
 		const float SpaceBootsUpgradePriceRate = 1.3f;
-		const float SpaceBootsUpgradePriceBase = 100.0f;
+		const float SpaceBootsUpgradePriceBase = 500.0f;
 		const float SpaceBootsUpgradeImprovementRate = 0.4f;
 
 		const float ArmServosThrustBase = 40.0f;
@@ -137,7 +133,7 @@ namespace ge
 
 		struct FMrBlueyData
 		{
-			float Money = 20000.0f;
+			float Money = 100.0f;
 
 			int DefenseForceLevelsUnlocked = 3;
 

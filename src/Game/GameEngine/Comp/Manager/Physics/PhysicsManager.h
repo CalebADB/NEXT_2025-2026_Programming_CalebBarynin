@@ -12,7 +12,6 @@
 #include "GameEngine/Comp/Physics/PhysicalComp.h"
 #include "GameEngine/Comp/Physics/PlanetNavigationComp.h"
 #include "GameEngine/Comp/Physics/GravityWellComp.h"
-#include "GameEngine/Comp/Manager/Physics/Octree.h"
 
 namespace ge
 {

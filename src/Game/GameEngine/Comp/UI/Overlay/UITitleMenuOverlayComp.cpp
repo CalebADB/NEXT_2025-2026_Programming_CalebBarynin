@@ -68,18 +68,6 @@ namespace ge
 		DefenseForceLevel3LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel3LevelSelectButtonComp");
 		AttachComp(this, DefenseForceLevel3LevelSelectButtonComp);
 		UIComps.push_back(DefenseForceLevel3LevelSelectButtonComp);
-
-		DefenseForceLevel4LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel4LevelSelectButtonComp");
-		AttachComp(this, DefenseForceLevel4LevelSelectButtonComp);
-		UIComps.push_back(DefenseForceLevel4LevelSelectButtonComp);
-
-		DefenseForceLevel5LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel5LevelSelectButtonComp");
-		AttachComp(this, DefenseForceLevel5LevelSelectButtonComp);
-		UIComps.push_back(DefenseForceLevel5LevelSelectButtonComp);
-
-		DefenseForceLevel6LevelSelectButtonComp = GAMEWORLD->NewComp<GUIDefenseForceLevelSelectButtonComp>("DefenseForceLevel6LevelSelectButtonComp");;
-		AttachComp(this, DefenseForceLevel6LevelSelectButtonComp);
-		UIComps.push_back(DefenseForceLevel6LevelSelectButtonComp);
 	}
 
 	void GUITitleMenuOverlayComp::Initialize(
@@ -88,15 +76,9 @@ namespace ge
 		GUILevelSelectButtonComp*& DefenseForceLevel1LevelSelectButtonCompPtr,
 		GUILevelSelectButtonComp*& DefenseForceLevel2LevelSelectButtonCompPtr,
 		GUILevelSelectButtonComp*& DefenseForceLevel3LevelSelectButtonCompPtr,
-		GUILevelSelectButtonComp*& DefenseForceLevel4LevelSelectButtonCompPtr,
-		GUILevelSelectButtonComp*& DefenseForceLevel5LevelSelectButtonCompPtr,
-		GUILevelSelectButtonComp*& DefenseForceLevel6LevelSelectButtonCompPtr,
 		float Course1Reward,
 		float Course2Reward,
 		float Course3Reward,
-		float Course4Reward,
-		float Course5Reward,
-		float Course6Reward,
 		int CourseUnlockedCount
 		)
 	{
@@ -105,36 +87,24 @@ namespace ge
 		MoneyTextComp->Initialize(MrBluey);
 		FuelScalarBarComp->Initialize(MrBluey);
 
-		StoreMenuLevelSelectButtonComp->Initialize(math::MVector2(100.0f, 60.0f), CursorComp);
-		DefenseForceLevel1LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 450.0f), CursorComp, 1, Course1Reward);
-		DefenseForceLevel2LevelSelectButtonComp->Initialize(math::MVector2(240.0f, 425.0f), CursorComp, 2, Course2Reward);
-		DefenseForceLevel3LevelSelectButtonComp->Initialize(math::MVector2(424.0f, 400.0f), CursorComp, 3, Course3Reward);
-		DefenseForceLevel4LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 300.0f), CursorComp, 4, Course4Reward);
-		DefenseForceLevel5LevelSelectButtonComp->Initialize(math::MVector2(240.0f, 275.0f), CursorComp, 5, Course5Reward);
-		DefenseForceLevel6LevelSelectButtonComp->Initialize(math::MVector2(424.0f, 250.0f), CursorComp, 6, Course6Reward);
+		StoreMenuLevelSelectButtonComp->Initialize(math::MVector2(60.0f, 60.0f), CursorComp);
+		DefenseForceLevel1LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 275.0f), CursorComp, 1, Course1Reward);
+		DefenseForceLevel2LevelSelectButtonComp->Initialize(math::MVector2(240.0f, 250.0f), CursorComp, 2, Course2Reward);
+		DefenseForceLevel3LevelSelectButtonComp->Initialize(math::MVector2(424.0f, 225.0f), CursorComp, 3, Course3Reward);
 
 		StoreMenuLevelSelectButtonCompPtr = StoreMenuLevelSelectButtonComp;
 		DefenseForceLevel1LevelSelectButtonCompPtr = DefenseForceLevel1LevelSelectButtonComp;
 		DefenseForceLevel2LevelSelectButtonCompPtr = DefenseForceLevel2LevelSelectButtonComp;
 		DefenseForceLevel3LevelSelectButtonCompPtr = DefenseForceLevel3LevelSelectButtonComp;
-		DefenseForceLevel4LevelSelectButtonCompPtr = DefenseForceLevel4LevelSelectButtonComp;
-		DefenseForceLevel5LevelSelectButtonCompPtr = DefenseForceLevel5LevelSelectButtonComp;
-		DefenseForceLevel6LevelSelectButtonCompPtr = DefenseForceLevel6LevelSelectButtonComp;
 
 		switch (CourseUnlockedCount)
 		{
+		case 2:
+			DefenseForceLevel3LevelSelectButtonComp->SetButtonActiveState(false);
 		case 1:
 			DefenseForceLevel2LevelSelectButtonComp->SetButtonActiveState(false); 
-		case 2:
-			DefenseForceLevel3LevelSelectButtonComp->SetButtonActiveState(false); 
-		case 3:
-			DefenseForceLevel4LevelSelectButtonComp->SetButtonActiveState(false); 
-		case 4:
-			DefenseForceLevel5LevelSelectButtonComp->SetButtonActiveState(false); 
-		case 5:
-			DefenseForceLevel6LevelSelectButtonComp->SetButtonActiveState(false); 
 		}
-
+		
 		InitializeBackground();
 		InitializeLabels();
 	}
@@ -143,12 +113,12 @@ namespace ge
 	{
 		TitleTextComp->Initialize(
 			math::MVector2(60, APP_INIT_WINDOW_HEIGHT - 110), // Position
-			math::MVector2(200, 60), // Size
-			GLUT_BITMAP_HELVETICA_18, 7, 15, 3, // Text
+			math::MVector2(250, 60), // Size
+			GLUT_BITMAP_HELVETICA_18, 15, 15, 3, // Text
 			5, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 
-		TitleTextComp->SetBaseText({ {"MrBluey Plays DefenseForce!"} });
+		TitleTextComp->SetBaseText({ {"Mr Bluey's Defense Force!"} });
 		TitleTextComp->SetParamText({ {""} });
 	}
 

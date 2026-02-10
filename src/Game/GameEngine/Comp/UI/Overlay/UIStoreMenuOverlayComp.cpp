@@ -70,15 +70,6 @@ namespace ge
 		UpgradeJumpThrustButtonComp = GAMEWORLD->NewComp<GUIUpgradeJumpThrustButtonComp>("UpgradeJumpThrustButtonComp");
 		AttachComp(this, UpgradeJumpThrustButtonComp);
 		UIComps.push_back(UpgradeJumpThrustButtonComp);
-		
-		UpgradeArmThrustButtonComp = GAMEWORLD->NewComp<GUIUpgradeArmThrustButtonComp>("UpgradeArmThrustButtonComp");
-		AttachComp(this, UpgradeArmThrustButtonComp);
-		UIComps.push_back(UpgradeArmThrustButtonComp);
-
-		UpgradeArmWindUpSpeedButtonComp = GAMEWORLD->NewComp<GUIUpgradeArmWindUpSpeedButtonComp>("UpgradeArmWindUpSpeedButtonComp");
-		AttachComp(this, UpgradeArmWindUpSpeedButtonComp);
-		UIComps.push_back(UpgradeArmWindUpSpeedButtonComp);
-
 
 	}
 	void GUIStoreMenuOverlayComp::Initialize(AMrBluey* MrBluey, GUILevelSelectButtonComp*& TitleMenuLevelSelectButtonCompPtr, GGameData* GameData)
@@ -95,8 +86,6 @@ namespace ge
 		UpgradeFuelEfficiencyButtonComp->Initialize(MrBluey, GameData, CursorComp);
 		UpgradeJetpackThrustButtonComp->Initialize(MrBluey, GameData, CursorComp);
 		UpgradeJumpThrustButtonComp->Initialize(MrBluey, GameData, CursorComp);
-		UpgradeArmThrustButtonComp->Initialize(MrBluey, GameData, CursorComp);
-		UpgradeArmWindUpSpeedButtonComp->Initialize(MrBluey, GameData, CursorComp);
 
 
 		TitleMenuLevelSelectButtonCompPtr = TitleMenuLevelSelectButtonComp;

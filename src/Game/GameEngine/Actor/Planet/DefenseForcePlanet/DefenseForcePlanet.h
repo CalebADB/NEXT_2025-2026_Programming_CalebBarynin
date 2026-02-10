@@ -15,8 +15,10 @@ namespace ge
 	protected:
 		FGameEntityData GameEntityData;
 
-		std::vector<GTurretTrackComp*> TurretTrackComps;
 		float TurretTrackDisplacement = 0.2f;
+
+	public:
+		std::vector<GTurretTrackComp*> TurretTrackComps;
 
 	public:
 		ADefenseForcePlanet(const std::string& Name)

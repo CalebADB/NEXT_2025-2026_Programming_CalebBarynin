@@ -18,7 +18,7 @@ namespace ge
 		{
 		}
 
-		void Initialize(math::MVector2 Position, GUICursorComp* CursorComp, int CourseNumber, int CourseReward);
+		void Initialize(math::MVector2 Position, GUICursorComp* CursorComp, int LevelNumber, int LevelReward);
 	};
 };
 

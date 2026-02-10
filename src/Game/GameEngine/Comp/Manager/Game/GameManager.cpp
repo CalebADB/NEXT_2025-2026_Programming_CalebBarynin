@@ -5,6 +5,8 @@
 #include "GameEngine/Level/DefenseForceLevel/DefenseForceDebugLevel1.h"
 #include "GameEngine/Level/DefenseForceLevel/DefenseForceDebugLevel2.h"
 #include "GameEngine/Level/DefenseForceLevel/DefenseForceLevel1.h"
+#include "GameEngine/Level/DefenseForceLevel/DefenseForceLevel2.h"
+#include "GameEngine/Level/DefenseForceLevel/DefenseForceLevel3.h"
 
 namespace ge
 {
@@ -209,11 +211,6 @@ namespace ge
 			bShouldSwitchLevels = true;
 			NextGameLevelType = EGameLevelType::DefenseForceLevel3;
 		}
-		else if (App::IsKeyPressed(App::KEY_L) && App::IsKeyPressed(App::KEY_4)) 
-		{
-			bShouldSwitchLevels = true;
-			NextGameLevelType = EGameLevelType::DefenseForceLevel4;
-		}
 	}
 
 	void GGameManagerComp::HandleUI()
@@ -288,7 +285,7 @@ namespace ge
 		case EGameLevelType::Debug2:
 			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
 		case EGameLevelType::Debug3:
-			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("DefenseForceDebugLevel2"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceDebugLevel2>("GDefenseForceDebugLevel2"); break;
 		case EGameLevelType::TitleMenu:
 			GameLevel = GAMEWORLD->NewObject<GTitleMenuGameLevel>("TitleMenuGameLevel"); break;
 		case EGameLevelType::StoreMenu:
@@ -296,9 +293,9 @@ namespace ge
 		case EGameLevelType::DefenseForceLevel1:
 			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel1>("DefenseForceLevel1"); break;
 		case EGameLevelType::DefenseForceLevel2:
-			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel1>("DefenseForceLevel1"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel2>("DefenseForceLevel2"); break;
 		case EGameLevelType::DefenseForceLevel3:
-			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel1>("DefenseForceLevel1"); break;
+			GameLevel = GAMEWORLD->NewObject<GDefenseForceLevel3>("DefenseForceLevel3"); break;
 		}
 
 		GameLevel->Initialize(GameData);

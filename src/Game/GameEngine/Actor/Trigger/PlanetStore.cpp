@@ -39,7 +39,10 @@ namespace ge
 
         if (GetIsColliding())
         {
-             bIsTurretPurchased = true;
+            if (((AMrBluey*)GAMEWORLD->GameManagerComp->GetPlayer())->AttemptPurchaseTurret(PurchaseTurretType))
+            {
+                bIsTurretPurchased = true;
+            }
         }
     }
     void APlanetStore::Render()

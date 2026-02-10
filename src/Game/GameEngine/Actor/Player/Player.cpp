@@ -102,11 +102,6 @@ namespace ge
         return CameraComp;
     }
 
-    void APlayer::CollectReward(int Reward)
-    {
-        Money += Reward;
-    }
-
     void APlayer::AddPlanetStore(APlanetStore* PlanetStore)
     {
         PlanetStores.push_back(PlanetStore);
@@ -170,6 +165,8 @@ namespace ge
     {
         for (APlanetStore* PlanetStore : PlanetStores)
         {
+
+
             if (!PlanetStore->GetIsTurretPurchased()) continue;
 
             PlayerBuildingArmComp->TakeTurretFrame(PlanetStore->CollectPurchase());

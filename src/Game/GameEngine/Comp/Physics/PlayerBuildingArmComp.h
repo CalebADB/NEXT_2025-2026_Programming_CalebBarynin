@@ -34,6 +34,11 @@ namespace ge
 
 		bool DebugPressed = false;
 
+		float bIsBadPlacementColor = true;
+		float BadPlacementColorPeriod = 0.5f;
+		float BadPlacementColorTimeRemaining = false;
+
+
 	public:
 		GPlayerBuildingArmComp(const std::string& Name)
 			:
@@ -50,13 +55,15 @@ namespace ge
 	public:
 		void TakeTurretFrame(ETurretType TurretType);
 		void UnlockDefenseForcePlanet(ADefenseForcePlanet* DefenseForcePlanet);
-
+		bool GetIsHoldingTurretFrame() { return bIsHoldingTurretFrame; }
+		
 	private:
 		void HandleBuilding(float deltaTime);
 		void HandleInput();
 		void HandleFrame();
+		void HandleBadPlacement(float deltaTime);
 
-		void AttemptPlaceTurret();
+		bool AttemptPlaceTurret();
 
 
 	};

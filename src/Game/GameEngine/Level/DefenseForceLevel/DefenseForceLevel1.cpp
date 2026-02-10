@@ -23,8 +23,6 @@ namespace ge
     void GDefenseForceLevel1::Initialize(GGameData* GameData)
     {
         bIsDefenseForceLevel = true;
-        DefenseForceRuleData.Par = 2;
-        DefenseForceRuleData.GoalTime = 30.0f;
 
         ABrownDefenseForcePlanet* BrownDefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 1.0f, 20.0f), math::MQuaternion::Identity());
         BrownDefenseForcePlanet->Initialize();
@@ -36,7 +34,7 @@ namespace ge
         // Laser
 
         // Pink
-        int PinkyBlasterTurretCount = 9;
+        int PinkyBlasterTurretCount = 5;
         for (int Idx = 0; Idx < PinkyBlasterTurretCount; Idx++)
         {
             float Radius = 20.0f;

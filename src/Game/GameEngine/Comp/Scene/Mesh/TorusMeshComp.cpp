@@ -356,29 +356,6 @@ namespace ge
                 );
             }
         }
-
-
-        RenderDataLines.push_back(FRenderDataLine(
-            math::MVector3(ScreenMin.X, ScreenMin.Y, 0.0f),
-            math::MVector3(ScreenMin.X, ScreenMax.Y, 0.0f),
-            math::MVector3::GetColorRed()));
-
-        RenderDataLines.push_back(FRenderDataLine(
-            math::MVector3(ScreenMin.X, ScreenMax.Y, 0.0f),
-            math::MVector3(ScreenMax.X, ScreenMax.Y, 0.0f),
-            math::MVector3::GetColorRed()));
-
-        RenderDataLines.push_back(FRenderDataLine(
-            math::MVector3(ScreenMax.X, ScreenMin.Y, 0.0f),
-            math::MVector3(ScreenMax.X, ScreenMax.Y, 0.0f),
-            math::MVector3::GetColorRed()));
-
-        RenderDataLines.push_back(FRenderDataLine(
-            math::MVector3(ScreenMin.X, ScreenMin.Y, 0.0f),
-            math::MVector3(ScreenMax.X, ScreenMin.Y, 0.0f),
-            math::MVector3::GetColorRed()));
-
-
     }
 
     void GTorusMeshComp::BuildSphereLineRenderDataBuffer(math::MVector3 Vertex1, math::MVector3 Vertex2, float DotProduct, bool bIsPole)

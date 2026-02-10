@@ -22,6 +22,7 @@ namespace ge
 		void Initialize(AMrBluey* MrBluey);
 
 		virtual void UpdateUI();
+
 	};
 };
 

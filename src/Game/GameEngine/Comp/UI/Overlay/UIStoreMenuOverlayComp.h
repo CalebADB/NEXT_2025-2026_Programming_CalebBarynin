@@ -13,8 +13,6 @@
 #include "GameEngine/Comp/UI/Store/Upgrade/UIUpgradeFuelEfficiencyButtonComp.h"
 #include "GameEngine/Comp/UI/Store/Upgrade/UIUpgradeJetpackThrustButtonComp.h"
 #include "GameEngine/Comp/UI/Store/Upgrade/UIUpgradeJumpThrustButtonComp.h"
-#include "GameEngine/Comp/UI/Store/Upgrade/UIUpgradeArmThrustButtonComp.h"
-#include "GameEngine/Comp/UI/Store/Upgrade/UIUpgradeArmWindUpSpeedButtonComp.h"
 #include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
 
@@ -42,8 +40,6 @@ namespace ge
 		GUIUpgradeFuelEfficiencyButtonComp* UpgradeFuelEfficiencyButtonComp = nullptr;
 		GUIUpgradeJetpackThrustButtonComp* UpgradeJetpackThrustButtonComp = nullptr;
 		GUIUpgradeJumpThrustButtonComp* UpgradeJumpThrustButtonComp = nullptr;
-		GUIUpgradeArmThrustButtonComp* UpgradeArmThrustButtonComp = nullptr;
-		GUIUpgradeArmWindUpSpeedButtonComp* UpgradeArmWindUpSpeedButtonComp = nullptr;
 
 	public:
 		GUIStoreMenuOverlayComp(const std::string& Name)

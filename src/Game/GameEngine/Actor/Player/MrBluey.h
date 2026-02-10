@@ -62,6 +62,8 @@ namespace ge
 		void UpgradeArmServos(float Price, int NewVersion, float NewMaxThrowImpulse);
 		void UpgradeArmServosCPU(float Price, int NewVersion, float NewWindUpRate);
 
+		bool AMrBluey::AttemptPurchaseTurret(ETurretType TurretType);
+
 	protected:
 		virtual void Update(float deltaTime);
 

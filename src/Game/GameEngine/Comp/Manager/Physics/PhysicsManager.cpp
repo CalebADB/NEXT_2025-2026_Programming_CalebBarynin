@@ -587,7 +587,7 @@ namespace ge
 
             if (Health2 <= 0.0f)
             {
-                GAMEWORLD->GameManagerComp->GetPlayer()->CollectReward(PhysicalComp2->GetReward());                 
+                ((AMrBluey*)GAMEWORLD->GameManagerComp->GetPlayer())->ReceiveMoney(PhysicalComp2->GetReward());                 
                 ((AActor*)(PhysicalComp2->GetActorRoot()))->Destroy();
             }
 

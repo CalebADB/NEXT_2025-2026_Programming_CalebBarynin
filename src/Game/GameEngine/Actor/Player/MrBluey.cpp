@@ -105,6 +105,27 @@ namespace ge
 		GameData->MrBluey.WindUpRate = NewWindUpRate;
 	}
 
+	bool AMrBluey::AttemptPurchaseTurret(ETurretType TurretType)
+	{
+		if (PlayerBuildingArmComp->GetIsHoldingTurretFrame()) return false;
+
+		float TurretCost = 0.0f;
+		switch (TurretType)
+		{
+		case ETurretType::BlueyBlaster:
+		{
+			TurretCost = GameData->BlueyBlasterTurretEntityData.Cost;
+			break;
+		}
+		}
+		
+
+		if (TurretCost > GameData->MrBluey.Money) return false;
+
+		SpendMoney(TurretCost);
+		return true;
+	}
+
 	void AMrBluey::Update(float deltaTime)
 	{
 		APlayer::Update(deltaTime);

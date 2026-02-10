@@ -2,18 +2,18 @@
 
 namespace ge
 {
-	void GUIDefenseForceLevelSelectButtonComp::Initialize(math::MVector2 Position, GUICursorComp* CursorComp, int CourseNumber, int CourseReward)
+	void GUIDefenseForceLevelSelectButtonComp::Initialize(math::MVector2 Position, GUICursorComp* CursorComp, int LevelNumber, int LevelReward)
 	{
-		GUILevelSelectButtonComp::Initialize(Position, math::MVector2(175.f, 75.0f), CursorComp);
+		GUILevelSelectButtonComp::Initialize(Position, math::MVector2(175.f, 250.0f), CursorComp);
 		std::vector<std::vector<std::string>> BaseStrings =
 		{
-			{ "Course: " },
+			{ "Level: " },
 			{ "Base Reward: " }
 		};
 		std::vector<std::vector<std::string>> ParamStrings =
 		{
-			{std::to_string(CourseNumber)},
-			{std::to_string(CourseReward)}
+			{std::to_string(LevelNumber)},
+			{std::to_string(LevelReward)}
 		};
 
 		SetBaseText(BaseStrings);

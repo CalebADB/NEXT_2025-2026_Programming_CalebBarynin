@@ -26,12 +26,6 @@ namespace ge
         LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForceLevel1, nullptr));
         LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForceLevel2, nullptr));
         LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForceLevel3, nullptr));
-        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForceLevel4, nullptr));
-        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForceLevel5, nullptr));
-        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForceLevel6, nullptr));
-        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForce1, nullptr));
-        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForce2, nullptr));
-        LevelSelectButtonCompMap.emplace(std::pair<EGameLevelType, GUILevelSelectButtonComp*>(EGameLevelType::DefenseForce3, nullptr));
     }
 
     void GGameLevel::Initialize(GGameData* GameData)
@@ -122,15 +116,9 @@ namespace ge
             LevelSelectButtonCompMap[EGameLevelType::DefenseForceLevel1],
             LevelSelectButtonCompMap[EGameLevelType::DefenseForceLevel2],
             LevelSelectButtonCompMap[EGameLevelType::DefenseForceLevel3],
-            LevelSelectButtonCompMap[EGameLevelType::DefenseForceLevel4],
-            LevelSelectButtonCompMap[EGameLevelType::DefenseForceLevel5],
-            LevelSelectButtonCompMap[EGameLevelType::DefenseForceLevel6],
             GameData->DefenseForceLevel1Reward,
             GameData->DefenseForceLevel2Reward,
             GameData->DefenseForceLevel3Reward,
-            GameData->DefenseForceLevel4Reward,
-            GameData->DefenseForceLevel5Reward,
-            GameData->DefenseForceLevel6Reward,
             GameData->MrBluey.DefenseForceLevelsUnlocked
             );
         UIInteractiveOverlayComp = UITitleMenuOverlayComp;

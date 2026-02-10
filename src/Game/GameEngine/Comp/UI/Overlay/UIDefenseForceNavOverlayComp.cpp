@@ -39,5 +39,6 @@ namespace ge
 
 		BallInfoComp->Initialize(MrBluey);
 		LevelInfoComp->Initialize(MrBluey);
+
 	}
 }

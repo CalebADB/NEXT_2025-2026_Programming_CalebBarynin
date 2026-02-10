@@ -27,9 +27,6 @@ namespace ge
 		DefenseForceLevel1,
 		DefenseForceLevel2,
 		DefenseForceLevel3,
-		DefenseForceLevel4,
-		DefenseForceLevel5,
-		DefenseForceLevel6,
 		DefenseForce1,
 		DefenseForce2,
 		DefenseForce3

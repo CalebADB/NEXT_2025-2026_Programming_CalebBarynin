@@ -20,6 +20,9 @@ namespace ge
 		FrameMeshComp->Initialize(FrameSize, StandbyColor, false);
 		FrameMeshComp->SetIsVisible(false);
 		FrameMeshComp->SetIsWireframe(true);
+		math::MTransformData TransformData = math::MTransformData::Identity();
+		TransformData.Rotation = math::MQuaternion::RotationFromVectorToVector(math::MVector3::UpVector(), math::MVector3::OneVector()).GetNormalized();
+		FrameMeshComp->SetLocalTransformData(TransformData);
 	}
 
 	void GPlayerBuildingArmComp::Update(float deltaTime)
@@ -58,10 +61,20 @@ namespace ge
 		
 		if (bShouldAttemptPlaceTurret)
 		{
-			AttemptPlaceTurret();
+			if (AttemptPlaceTurret())
+			{
+				FrameMeshComp->SetIsVisible(false);
+			}
+			else
+			{
+				FrameMeshComp->SetColor(BadPlacementColor);
+				bIsBadPlacementColor = true;
+				BadPlacementColorTimeRemaining = BadPlacementColorPeriod;
+			}
 			bShouldAttemptPlaceTurret = false;
-			FrameMeshComp->SetIsVisible(false);
 		}
+
+		HandleBadPlacement(deltaTime);
 	}
 
 	void GPlayerBuildingArmComp::HandleInput()
@@ -91,9 +104,24 @@ namespace ge
 		}
 		
 		FrameMeshComp->SetLocalTransformData(TransformData);
+
+
 	}
 
-	void GPlayerBuildingArmComp::AttemptPlaceTurret()
+	void GPlayerBuildingArmComp::HandleBadPlacement(float deltaTime)
+	{
+		if (!bIsBadPlacementColor) return;
+
+		BadPlacementColorTimeRemaining -= deltaTime;
+		
+		if (BadPlacementColorTimeRemaining <= 0.01f)
+		{
+			FrameMeshComp->SetColor(StandbyColor);
+			bIsBadPlacementColor = false;
+		}
+	}
+
+	bool GPlayerBuildingArmComp::AttemptPlaceTurret()
 	{
 		ADefenseForcePlanet* NearestDefenseForcePlanet = nullptr;
 		float NearestDefenseForcePlanetDistance = MinFrameToDefenseForcePlanetDistance;
@@ -113,17 +141,19 @@ namespace ge
 		if (NearestDefenseForcePlanet == nullptr)
 		{
 			debug::Output(debug::EOutputType::ToScreen, "NearestDefenseForcePlanet is nullptr");
-			return;
+			return false;
 		}
 
 		if (!NearestDefenseForcePlanet->AttemptPlaceTurret(TurretType, FramePosition))
 		{
 			debug::Output(debug::EOutputType::ToScreen, "AttemptPlaceTurret failed");
-			return;
+			return false;
 		}
 
 		bIsHoldingTurretFrame = false;
 		TurretType = ETurretType::Null;
+
+		return true;
 	}
 }
 

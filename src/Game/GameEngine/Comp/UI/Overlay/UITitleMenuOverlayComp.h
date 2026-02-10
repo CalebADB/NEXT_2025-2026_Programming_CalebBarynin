@@ -33,9 +33,6 @@ namespace ge
 		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel1LevelSelectButtonComp = nullptr;
 		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel2LevelSelectButtonComp = nullptr;
 		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel3LevelSelectButtonComp = nullptr;
-		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel4LevelSelectButtonComp = nullptr;
-		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel5LevelSelectButtonComp = nullptr;
-		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel6LevelSelectButtonComp = nullptr;
 
 
 	public:
@@ -53,15 +50,9 @@ namespace ge
 			GUILevelSelectButtonComp*& DefenseForceLevel1LevelSelectButtonCompPtr,
 			GUILevelSelectButtonComp*& DefenseForceLevel2LevelSelectButtonCompPtr,
 			GUILevelSelectButtonComp*& DefenseForceLevel3LevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& DefenseForceLevel4LevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& DefenseForceLevel5LevelSelectButtonCompPtr,
-			GUILevelSelectButtonComp*& DefenseForceLevel6LevelSelectButtonCompPtr,
 			float Course1Reward,
 			float Course2Reward,
 			float Course3Reward,
-			float Course4Reward,
-			float Course5Reward,
-			float Course6Reward,
 			int CourseUnlockedCount
 		);
 	private:
