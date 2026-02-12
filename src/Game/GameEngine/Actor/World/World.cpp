@@ -1,5 +1,7 @@
 #include "World.h"
 
+#include "GameEngine/Actor/Projectile/BlueyBullet.h"
+
 namespace ge
 {
     void AWorld::BeginWorld()
@@ -33,26 +35,26 @@ namespace ge
             
 
         if (!bShouldCreateObjectsPressed &&
-            App::IsKeyPressed(App::KEY_O))
+            App::IsKeyPressed(App::KEY_I))
         {
             bShouldCreateObjects = true;
             bShouldCreateObjectsPressed = true;
         }
         else if (bShouldCreateObjectsPressed &&
-            !App::IsKeyPressed(App::KEY_O))
+            !App::IsKeyPressed(App::KEY_I))
         {
             bShouldCreateObjectsPressed = false;
         }
 
 
         if (!bShouldDeleteObjectsPressed &&
-            App::IsKeyPressed(App::KEY_P))
+            App::IsKeyPressed(App::KEY_O))
         {
             bShouldDeleteObjects = true;
             bShouldDeleteObjectsPressed = true;
         }
         else if (bShouldDeleteObjectsPressed &&
-            !App::IsKeyPressed(App::KEY_P))
+            !App::IsKeyPressed(App::KEY_O))
         {
             bShouldDeleteObjectsPressed = false;
         }
@@ -149,10 +151,13 @@ namespace ge
     }
     void AWorld::CreateDebugObjects()
     {
-        DebugObject = NewObject<GObject>("DebugObject");
+        ABlueyBullet* Bullet = SpawnActor<ABlueyBullet>(std::string("BlueyBlasterBullet"), this, math::MVector3(2.0f, 0.0f, 2.0f), math::MQuaternion::Identity());
+        Bullet->Initialize(math::MVector3::ZeroVector());
+
+        //DebugObject = NewObject<GObject>("DebugObject");
     }
     void AWorld::DeleteDebugObjects()
     {
-        DebugObject->Destroy();
+        //DebugObject->Destroy();
     }
 };

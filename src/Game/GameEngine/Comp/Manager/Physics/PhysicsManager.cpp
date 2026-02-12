@@ -199,18 +199,20 @@ namespace ge
 
         for (GPlanetNavigationComp* PlanetNavigationComp : PlanetNavigationComps)
         {
-            if (PlanetNavigationComp->GetIsEmbarked())
+            if (!PlanetNavigationComp->GetIsEmbarked())
             {
-                AActor* Actor = (AActor*)PlanetNavigationComp->GetActorRoot();
-                if (Actor == nullptr)
-                {
-                    debug::Output(debug::EOutputType::Always, "Error: PlanetNavigationComp_%s does not have a root actor", PlanetNavigationComp->GetCharName());
-                    continue;
-                }
-
-                math::MTransformData LocalTransformData = PlanetNavigationComp->GetLocalTransformData();
-                Actor->SetLocalTransformData(LocalTransformData);
+                continue;
             }
+
+            AActor* Actor = (AActor*)PlanetNavigationComp->GetActorRoot();
+            if (Actor == nullptr)
+            {
+                debug::Output(debug::EOutputType::Always, "Error: PlanetNavigationComp_%s does not have a root actor", PlanetNavigationComp->GetCharName());
+                continue;
+            }
+
+            math::MTransformData LocalTransformData = PlanetNavigationComp->GetLocalTransformData();
+            Actor->SetLocalTransformData(LocalTransformData);
         }
     }
 

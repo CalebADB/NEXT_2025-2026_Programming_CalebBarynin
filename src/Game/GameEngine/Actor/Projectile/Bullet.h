@@ -40,7 +40,7 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(ECollisionMask CollisionMask, float Mass, math::MVector3 Velocity, float ColliderRadius, float LifeTime = 15.0f);
+		void Initialize(ECollisionMask CollisionMask, float Mass, math::MVector3 Velocity, float ColliderRadius, float LifeTime = 10.0f);
 
 	protected:
 		virtual void Update(float deltaTime);

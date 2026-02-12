@@ -77,6 +77,10 @@ void Init()
 void Update(const float deltaTime)
 {
 	float ThrottledDeltaTime = deltaTime / 1000.0f; //(((deltaTime / 1000.0f) < (0.01f)) ? (deltaTime / 1000.0f) : (0.01f)); //(((a) < (b)) ? (a) : (b))
+	if (ThrottledDeltaTime >= 0.1f)
+	{
+		ThrottledDeltaTime = 0.1f;
+	}
 	ge::debug::Output(ge::debug::EOutputType::ToScreenFrameLife_B, "%.2f ms", (ThrottledDeltaTime * 1000.0f));
 	
 	ge::GAMEWORLD->UpdateWorld(ThrottledDeltaTime);
