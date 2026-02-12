@@ -253,13 +253,10 @@ namespace ge
 		switch (GameInputType)
 		{
 		case EGameInputType::Cursor:
-		{
-			GetLocalHorizontalInputFromCursor();
-			break;
-		}
 		case EGameInputType::Controller:
 		{
 			GetLocalHorizontalInputFromController();
+			GetLocalHorizontalInputFromCursor();
 			break;
 		}
 		}
