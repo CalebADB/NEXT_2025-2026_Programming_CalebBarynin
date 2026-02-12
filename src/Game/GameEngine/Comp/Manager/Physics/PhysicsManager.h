@@ -46,6 +46,7 @@ namespace ge
 
 		void HandleForces(float deltaTime);
 		void HandleDisplacement(float deltaTime);
+		void HandlePlayerOrientation();
 
 		void CheckCollisions();
 		void ResetTriggerCollisions();

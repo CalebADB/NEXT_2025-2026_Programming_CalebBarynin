@@ -31,7 +31,7 @@ namespace ge
         bool bIsSpaceForceApplied = true;
 
         math::MVector3 FrameAcceleration = math::MVector3::ZeroVector();
-        math::MVector3 LocalUp = math::MVector3::ZeroVector();
+        math::MVector3 LocalUp = math::MVector3::UpVector();
         math::MVector3 LocalHorizontalFrameAcceleration = math::MVector3::ZeroVector();
 
         bool bIsJumpQueued = false;
@@ -55,6 +55,7 @@ namespace ge
 
         bool GetIsJumpQueued() const { return bIsJumpQueued; }
         void SetLocalUp(math::MVector3 LocalUp);
+        math::MVector3 GetLocalUp() const { return LocalUp; }
         void ApplyInputAcceleration();
         math::MVector3 GetJumpImpulseAcceleration();
 

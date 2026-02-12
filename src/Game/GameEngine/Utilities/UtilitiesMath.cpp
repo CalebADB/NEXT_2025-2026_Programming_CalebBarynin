@@ -23,18 +23,42 @@ namespace ge
 
         MVector3 MVector3::operator+(const MVector3& Vector2) const
         {
+            // Single Input Vector
+            if (!IsValid(Vector2))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: operator+ input invalid");
+            }
+
             return MVector3(X + Vector2.X, Y + Vector2.Y, Z + Vector2.Z);
         }
         MVector3 MVector3::operator-(const MVector3& Vector2) const
         {
+            // Single Input Vector
+            if (!IsValid(Vector2))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: operator- input invalid");
+            }
+
             return MVector3(X - Vector2.X, Y - Vector2.Y, Z - Vector2.Z);
         }
         MVector3 MVector3::operator*(const float& Factor) const
         {
+            // Single Input float
+            if (std::isnan(Factor))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: operator* input invalid");
+            }
+
             return MVector3(X * Factor, Y * Factor, Z * Factor);
         }
         MVector3 MVector3::operator/(const float& Factor) const
         {
+            // Single Input float
+            if (0 == Factor)
+            {
+                debug::Output(debug::EOutputType::Math, "Error: operator/ input invalid");
+            }
+
             return MVector3(X / Factor, Y / Factor, Z / Factor);
         }
         float MVector3::GetMagnitude() const
@@ -43,10 +67,34 @@ namespace ge
         }
         MVector3 MVector3::GetNormalized() const
         {
+            // This Vector
+            if (!IsValid(*this))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: GetNormalized this vector invalid");
+            }
+
+            // This Output Vector
+            if (!IsValid(MVector3(X, Y, Z) / GetMagnitude()))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: GetNormalized Output invalid");
+            }
+
             return MVector3(X, Y, Z) / GetMagnitude();
         }
         MVector3 MVector3::GetRotatedBy(const MQuaternion& Quarternion2) const
         {
+            // Single Input Quarternion
+            if (!MQuaternion::IsValid(Quarternion2))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: GetRotatedBy input invalid");
+            }
+
+            // This Vector
+            if (!IsValid(*this))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: GetRotatedBy this vector invalid");
+            }
+
             if (IsZeroVector(*this))
             {
                 return ZeroVector();
@@ -56,16 +104,28 @@ namespace ge
             MQuaternion ResultQuaternion = Quarternion2 * Quarternion1 * Quarternion2.GetConjugate();
             if (!MVector3::IsValid(MQuaternion::ToEuler(ResultQuaternion)))
             {
-                debug::Output(debug::EOutputType::Always, "Error: ResultQuaternion is invalid");
+                debug::Output(debug::EOutputType::Math, "Error: ResultQuaternion is invalid");
             }
             return MVector3(ResultQuaternion.X, ResultQuaternion.Y, ResultQuaternion.Z) * GetMagnitude();
         }
         MVector3 MVector3::GetStretchedBy(const MVector3& Vector2) const
         {
+            // Single Input Vector
+            if (!IsValid(Vector2))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: GetStretchedBy input invalid");
+            }
+
             return MVector3(X * Vector2.X, Y * Vector2.Y, Z * Vector2.Z);
         }
         MVector3 MVector3::GetCrossProduct(const MVector3& Vector2) const
         {
+            // Single Input Vector
+            if (!IsValid(Vector2))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: GetCrossProduct input invalid");
+            }
+
             return MVector3(
                 Y * Vector2.Z - Z * Vector2.Y,
                 Z * Vector2.X - X * Vector2.Z,
@@ -74,6 +134,12 @@ namespace ge
         }
         void MVector3::TransformPosition(const MMatrix4x4& Matrix)
         {
+            // This Vector
+            if (!IsValid(*this))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: TransformPosition this vector invalid");
+            }
+
             // Calculate the transformed position without the perspective divide
             float NewX = X * Matrix.Array[0][0] + Y * Matrix.Array[1][0] + Z * Matrix.Array[2][0] + Matrix.Array[3][0];
             float NewY = X * Matrix.Array[0][1] + Y * Matrix.Array[1][1] + Z * Matrix.Array[2][1] + Matrix.Array[3][1];
@@ -84,9 +150,23 @@ namespace ge
             X = NewX;
             Y = NewY;
             Z = NewZ;
+
+            // This Vector
+            if (!IsValid(*this))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: TransformPosition this vector invalid");
+            }
         }
         MMatrix4x4 MMatrix4x4::CreateViewMatrix(const MVector3& CamPosition, const MVector3& TargetPosition, const MVector3& UpVector)
         {
+            // Multi Input Vector
+            if (!MVector3::IsValid(CamPosition) ||
+                !MVector3::IsValid(TargetPosition) ||
+                !MVector3::IsValid(UpVector))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: CreateViewMatrix input invalid");
+            }
+
             // Calculate the forward direction (normalized)
             MVector3 Forward = (CamPosition - TargetPosition).GetNormalized();
 
@@ -177,11 +257,17 @@ namespace ge
 
         MQuaternion MQuaternion::FromAxisAngle(const MVector3& Axis, float Angle)
         {
+            // Single Input Vector
+            if (!MVector3::IsValid(Axis))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: FromAxisAngle input invalid");
+            }
+
             if (Axis.GetMagnitude() > 1.01f
                 ||
                 Axis.GetMagnitude() < 0.99f)
             {
-                debug::Output(debug::EOutputType::Always, "FromAxisAngle not normalized: (%.2f, %.2f, %.2f)", Axis.X, Axis.Y, Axis.Z);
+                debug::Output(debug::EOutputType::Math, "FromAxisAngle not normalized: (%.2f, %.2f, %.2f)", Axis.X, Axis.Y, Axis.Z);
 
             }
             float HalfAngle = Angle / 2;
@@ -191,6 +277,12 @@ namespace ge
 
         MMatrix4x4 MQuaternion::ToMatrix(const MQuaternion& Quarternion)
         {
+            // Single Input Quarternion
+            if (!MQuaternion::IsValid(Quarternion))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: ToMatrix input invalid");
+            }
+
             MMatrix4x4 Matrix;
 
             Matrix.Array[0][0] = 1 - 2 * Quarternion.Y * Quarternion.Y - 2 * Quarternion.Z * Quarternion.Z;
@@ -258,6 +350,12 @@ namespace ge
         }
         MVector3 MQuaternion::ToEuler(const MQuaternion& Quarternion)
         {
+            // Single Input Quarternion
+            if (!IsValid(Quarternion))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: ToEuler input invalid");
+            }
+
             MVector3 Euler = MVector3::ZeroVector();
 
             // Roll (x-axis rotation)
@@ -345,6 +443,12 @@ namespace ge
         }
         MQuaternion MQuaternion::operator*(const MQuaternion& Quarternion2) const
         {
+            // Single Input Quarternion
+            if (!IsValid(Quarternion2))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: operator* input invalid");
+            }
+
             return MQuaternion(
                 W * Quarternion2.W - X * Quarternion2.X - Y * Quarternion2.Y - Z * Quarternion2.Z,
                 W * Quarternion2.X + X * Quarternion2.W + Y * Quarternion2.Z - Z * Quarternion2.Y,
@@ -354,6 +458,12 @@ namespace ge
         }
         MQuaternion MQuaternion::operator-(const MQuaternion& Quarternion2) const
         {
+            // Single Input Quarternion
+            if (!IsValid(Quarternion2))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: operator* input invalid");
+            }
+
             return MQuaternion(W - Quarternion2.W, X - Quarternion2.X, Y - Quarternion2.Y, Z - Quarternion2.Z);
         }
         MQuaternion MQuaternion::GetConjugate() const
@@ -448,7 +558,7 @@ namespace ge
 
                 if (!MVector3::IsValid(ScaledLocalPos))
                 {
-                    debug::Output(debug::EOutputType::Always, "Error: ScaledLocalPos is invalid");
+                    debug::Output(debug::EOutputType::Math, "Error: ScaledLocalPos is invalid");
                 }
 
                 MVector3 RotatedLocalPos = ScaledLocalPos;
@@ -458,19 +568,19 @@ namespace ge
                 }
                 if (!MVector3::IsValid(RotatedLocalPos))
                 {
-                    debug::Output(debug::EOutputType::Always, "Error: RotatedLocalPos is invalid");
+                    debug::Output(debug::EOutputType::Math, "Error: RotatedLocalPos is invalid");
                 }
 
                 MVector3 FinalPosition = Position + RotatedLocalPos;
                 if (!MVector3::IsValid(FinalPosition))
                 {
-                    debug::Output(debug::EOutputType::Always, "Error: FinalPosition is invalid");
+                    debug::Output(debug::EOutputType::Math, "Error: FinalPosition is invalid");
                 }
 
                 MQuaternion FinalRotation = Rotation * TransformData.Rotation;
                 if (!MVector3::IsValid(MQuaternion::ToEuler(FinalRotation)))
                 {
-                    debug::Output(debug::EOutputType::Always, "Error: FinalPosition is invalid");
+                    debug::Output(debug::EOutputType::Math, "Error: FinalPosition is invalid");
                 }
 
                 MVector3 FinalScale = MVector3(
@@ -480,7 +590,7 @@ namespace ge
                 );
                 if (!MVector3::IsValid(FinalScale))
                 {
-                    debug::Output(debug::EOutputType::Always, "Error: FinalScale is invalid");
+                    debug::Output(debug::EOutputType::Math, "Error: FinalScale is invalid");
                 }
 
                 return MTransformData(
@@ -500,20 +610,44 @@ namespace ge
 
         void MTransformData::Translate(MVector3 Displacement)
         {
+            // Single Input Vector
+            if (!MVector3::IsValid(Displacement))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: Translate input invalid");
+            }
+
             Position = Position + Displacement;
         }
         void MTransformData::Rotate(MQuaternion Displacement)
         {
+            // Single Input Quarternion
+            if (!MQuaternion::IsValid(Displacement))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: Rotate input invalid");
+            }
+
             Rotation = Rotation * Displacement;
         }
         void MTransformData::Stretch(MVector3 Displacement)
         {
+            // Single Input Vector
+            if (!MVector3::IsValid(Displacement))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: Stretch input invalid");
+            }
+
             Scale.X *= Displacement.X;
             Scale.Y *= Displacement.Y;
             Scale.Z *= Displacement.Z;
         }
         void MTransformData::StretchUniform(float Displacement)
         {
+            // Single Input float
+            if (std::isnan(Displacement))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: StretchUniform input invalid");
+            }
+
             Scale = Scale * Displacement;
         }
     }

@@ -122,10 +122,23 @@ namespace ge
             static MVector3 GetInverse(MVector3 V) { return MVector3(-V.X, -V.Y, -V.Z); }
             static float CalcDotProduct(const MVector3& Vector1, const MVector3& Vector2)
             {
+                // Multi Input Vector
+                if (!IsValid(Vector1) ||
+                    !IsValid(Vector2))
+                {
+                    debug::Output(debug::EOutputType::Math, "Error: CalcDotProduct input invalid");
+                }
+                
                 return Vector1.X * Vector2.X + Vector1.Y * Vector2.Y + Vector1.Z * Vector2.Z;
             }
             static bool IsZeroVector(const MVector3& Vector)
             {
+                // Single Input Vector
+                if (!IsValid(Vector))
+                {
+                    debug::Output(debug::EOutputType::Math, "Error: IsZeroVector input invalid");
+                }
+
                 if (Vector.X != 0.0f ||
                     Vector.Y != 0.0f ||
                     Vector.Z != 0.0f)
@@ -137,6 +150,12 @@ namespace ge
             }
             static bool IsZeroVectorWithTolerance(const MVector3& Vector, float Tolerance = 0.001f)
             {
+                // Single Input Vector
+                if (!IsValid(Vector))
+                {
+                    debug::Output(debug::EOutputType::Math, "Error: IsZeroVectorWithTolerance input invalid");
+                }
+
                 if ((Vector.X <= -Tolerance || Tolerance <= Vector.X) ||
                     (Vector.Y <= -Tolerance || Tolerance <= Vector.Y) ||
                     (Vector.Z <= -Tolerance || Tolerance <= Vector.Z))
@@ -149,11 +168,25 @@ namespace ge
 
             static bool IsOnSameSideAsNormal(const MVector3& Vector, const MVector3& PlaneNormal)
             {
+                // Multi Input Vector
+                if (!IsValid(Vector) ||
+                    !IsValid(PlaneNormal))
+                {
+                    debug::Output(debug::EOutputType::Math, "Error: IsOnSameSideAsNormal input invalid");
+                }
+
                 float dotProduct = CalcDotProduct(Vector, PlaneNormal);
                 return dotProduct >= 0;
             }
             static MVector3 ProjectOntoPlane(const MVector3& Vector, const MVector3& PlaneNormal)
             {
+                // Multi Input Vector
+                if (!IsValid(Vector) ||
+                    !IsValid(PlaneNormal))
+                {
+                    debug::Output(debug::EOutputType::Math, "Error: ProjectOntoPlane input invalid");
+                }
+
                 float DotProduct = CalcDotProduct(Vector, PlaneNormal);
                 float NormalMagnitudeSquared = CalcDotProduct(PlaneNormal, PlaneNormal);
                 MVector3 Projection = PlaneNormal * (DotProduct / NormalMagnitudeSquared);
@@ -262,7 +295,7 @@ namespace ge
             {
             };
 
-            static MTransformData Identity() { return MTransformData(MVector3::ZeroVector(), MQuaternion::Identity(), MVector3(1.0f, 1.0f, 1.0f)); }
+            static MTransformData Identity() { return MTransformData(MVector3::ZeroVector(), MQuaternion::Identity(), MVector3::OneVector()); }
             
             static MTransformData GetRelativeTransform(const MTransformData& ParentGlobal, const MTransformData& ChildGlobal);
             

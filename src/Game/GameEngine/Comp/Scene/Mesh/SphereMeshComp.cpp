@@ -152,7 +152,16 @@ namespace ge
         math::MVector3 RotatedLocalSouthPole = math::MVector3::GetInverse(RotatedLocalNorthPole);
 
         math::MVector3 SphereToCamera = CameraPosition - SphereCenter;
-        math::MVector3 SphereToCameraDir = (SphereToCamera).GetNormalized();
+        math::MVector3 SphereToCameraDir = math::MVector3::ForwardVector();
+        if (math::MVector3::IsZeroVector(SphereToCamera))
+        {
+            SphereToCameraDir = SphereToCameraDir.GetRotatedBy(GAMEWORLD->GameManagerComp->GetPlayer()->GetActiveCamera()->GetRenderCameraGlobalTransform().Rotation);
+        }
+        else
+        {
+            SphereToCameraDir = (SphereToCamera).GetNormalized();
+        }
+         
 
         float GlobalNorthPoleDotProduct = math::MVector3::CalcDotProduct(RotatedLocalNorthPole, SphereToCameraDir);
         float GlobalSouthPoleDotProduct = math::MVector3::CalcDotProduct(RotatedLocalSouthPole, SphereToCameraDir);

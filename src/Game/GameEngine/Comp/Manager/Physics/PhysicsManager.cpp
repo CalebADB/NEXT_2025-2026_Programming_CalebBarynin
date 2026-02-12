@@ -125,10 +125,10 @@ namespace ge
         {
             math::MVector3 PlayerInputPosition = PlayerInputComp->GetGlobalTransformData().Position;
             math::MVector3 GravityAtPosition = GetGravityAtPosition(PlayerInputPosition);
-            math::MVector3 FlippedGravity = math::MVector3::GetInverse(GravityAtPosition);
-            math::MVector3 LocalUp = FlippedGravity.GetNormalized();
-            if (math::MVector3::IsValid(LocalUp))
+
+            if (!math::MVector3::IsZeroVector(GravityAtPosition))
             {
+                math::MVector3 LocalUp = math::MVector3::GetInverse(GravityAtPosition).GetNormalized();
                 PlayerInputComp->SetLocalUp(LocalUp);
             }
 
@@ -199,21 +199,40 @@ namespace ge
 
         for (GPlanetNavigationComp* PlanetNavigationComp : PlanetNavigationComps)
         {
-            if (!PlanetNavigationComp->GetIsEmbarked())
+            if (PlanetNavigationComp->GetIsEmbarked())
             {
-                continue;
-            }
+                AActor* Actor = (AActor*)PlanetNavigationComp->GetActorRoot();
+                if (Actor == nullptr)
+                {
+                    debug::Output(debug::EOutputType::Always, "Error: PlanetNavigationComp_%s does not have a root actor", PlanetNavigationComp->GetCharName());
+                    continue;
+                }
 
-            AActor* Actor = (AActor*)PlanetNavigationComp->GetActorRoot();
-            if (Actor == nullptr)
-            {
-                debug::Output(debug::EOutputType::Always, "Error: PlanetNavigationComp_%s does not have a root actor", PlanetNavigationComp->GetCharName());
-                continue;
+                math::MTransformData LocalTransformData = PlanetNavigationComp->GetLocalTransformData();
+                Actor->SetLocalTransformData(LocalTransformData);
             }
-
-            math::MTransformData LocalTransformData = PlanetNavigationComp->GetLocalTransformData();
-            Actor->SetLocalTransformData(LocalTransformData);
         }
+    }
+
+    void GPhysicsManagerComp::HandlePlayerOrientation()
+    {
+        //for (GPlayerInputComp* PlayerInputComp : PlayerInputComps)
+        //{
+        //    APlayer* Player = (APlayer*)(PlayerInputComp->GetActorRoot());
+        //    if (Player == nullptr)
+        //    {
+        //        debug::Output(debug::EOutputType::Always, "Error: PlayerInputComp has root actor null");
+        //        continue;
+        //    }
+
+        //    if (Player->PlanetNavigationComp->GetIsEmbarked())
+        //    {
+        //        continue;
+        //    }
+
+        //    math::MTransformData TransformData = Player->GetLocalTransformData();
+        //    TransformData.Rotation = math::MQuaternion::RotationFromVectorToVector(math::MVector3::UpVector(), PlayerInputComp->GetLocalUp());
+        //}
     }
 
 

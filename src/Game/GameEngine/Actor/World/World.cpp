@@ -98,6 +98,7 @@ namespace ge
         {
             PhysicsManagerComp->HandleForces(deltaTime);
             PhysicsManagerComp->HandleDisplacement(deltaTime);
+            PhysicsManagerComp->HandlePlayerOrientation();
         }
         UpdateGlobalTransform();
         PhysicsManagerComp->CheckCollisions();

@@ -52,7 +52,6 @@ namespace ge
         virtual void AddEmbarkedLinearImpulse(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
         virtual void Disembark(GPhysicalComp* InstigatingPhysicalComp, math::MVector3 Impulse);
 
-        bool GetIsSnappedToTurretTrack() const { return bIsSnappedToTurretTrack; }
         math::MVector3 GetTurretTrackAxis();
         bool AttemptSnapToTurretTrack();
         void ReleaseTurretTrack();

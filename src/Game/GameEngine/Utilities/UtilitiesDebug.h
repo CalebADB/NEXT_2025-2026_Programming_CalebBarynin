@@ -20,6 +20,7 @@ namespace ge
             Update,
             Physics,
             Render,
+            Math,
             ToScreen,
             ToScreenFrameLife_A,
             ToScreenFrameLife_B,
@@ -30,6 +31,7 @@ namespace ge
         static bool PRINT_DEBUG_UPDATE = false;
         static bool PRINT_DEBUG_PHYSICS = false;
         static bool PRINT_DEBUG_RENDER = false;
+        static bool PRINT_DEBUG_MATH = true;
         static bool PRINT_DEBUG_ALWAYS = true;
 
         static bool PRINT_OUTPUT_LOG = false;
@@ -62,6 +64,9 @@ namespace ge
             case Render:
                 if (!PRINT_DEBUG_RENDER) return;
                 break;
+            case Math:
+                if (!PRINT_DEBUG_MATH) return;
+                break;
             case Always:
                 if (!PRINT_DEBUG_ALWAYS) return;
                 break;
@@ -72,7 +77,7 @@ namespace ge
 
             if (Type == EOutputType::ToScreen)
             {
-                //OutputLog.Log.push_back(Buffer);
+                OutputLog.Log.push_back(Buffer);
             }
             else if (Type == EOutputType::ToScreenFrameLife_A)
             {
