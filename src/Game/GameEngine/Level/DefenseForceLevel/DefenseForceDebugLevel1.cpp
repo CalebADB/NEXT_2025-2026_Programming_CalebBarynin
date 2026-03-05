@@ -16,16 +16,19 @@
 #include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Actor/Turret/BlueyBlasterTurret.h"
 #include "GameEngine/Actor/Planet/DefenseForcePlanet/DefenseForcePlanet.h"
-#include "GameEngine/Actor/Planet/DefenseForcePlanet/BrownDefenseForcePlanet.h"
 
 namespace ge
 {
     void GDefenseForceDebugLevel1::Initialize(GGameData* GameData)
 	{
+        GGameLevel::Initialize(GameData);
+
         bIsDefenseForceLevel = true;
 
-        ABrownDefenseForcePlanet* BrownDefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 20.0f), math::MQuaternion::Identity());
+        BrownDefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 20.0f), math::MQuaternion::Identity());
         BrownDefenseForcePlanet->Initialize();
+        BrownDefenseForcePlanet->UnlockPlanet();
+
 
         //ASpherePlanet* SpherePlanet2 = GAMEWORLD->SpawnActor<ASpherePlanet>(std::string("SpherePlanet2"), GAMEWORLD, math::MVector3(10.0f, 0.0f, 90.0f), math::MQuaternion::Identity());
         //SpherePlanet2->Initialize(1.0f, math::MVector3::ZeroVector(), 10, 1, 50, math::MVector3(0, 0, 1));
@@ -45,6 +48,8 @@ namespace ge
         UIDefenseForceNavOverlayComp->Initialize(MrBluey);
         UIPassiveOverlayComp = UIDefenseForceNavOverlayComp;
 
+        UIDefenseForceNavOverlayComp->AddPlanetInfoComp(BrownDefenseForcePlanet);
+
         GUIDefenseForceMenuOverlayComp* UIDefenseForceMenuOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceMenuOverlayComp>("UIDefenseForceMenuOverlayComp");
         UIDefenseForceMenuOverlayComp->Initialize(
             MrBluey,
@@ -54,4 +59,70 @@ namespace ge
         );
         UIInteractiveOverlayComp = UIDefenseForceMenuOverlayComp;
 	}
+
+    void GDefenseForceDebugLevel1::InitializeWaveData()
+    {
+        GGameLevel::InitializeWaveData();
+
+        FDefenseForceWaveData DefenseForceWaveData1;
+
+        DefenseForceWaveData1.PreceedingTime = 5.0f;
+        DefenseForceWaveData1.bIsTimed = true;
+        DefenseForceWaveData1.AllottedTime = 10.0f;
+        DefenseForceWaveData1.ProceedingTime = 5.0f;
+
+        DefenseForceWaveDatas.push_back(DefenseForceWaveData1);
+
+
+        FDefenseForceWaveData DefenseForceWaveData2;
+
+        DefenseForceWaveData2.PreceedingTime = 5.0f;
+        DefenseForceWaveData2.bIsTimed = true;
+        DefenseForceWaveData2.AllottedTime = 10.0f;
+        DefenseForceWaveData2.ProceedingTime = 5.0f;
+
+        DefenseForceWaveDatas.push_back(DefenseForceWaveData2);
+    }
+
+    void GDefenseForceDebugLevel1::BuildWave()
+    {
+        GGameLevel::BuildWave();
+
+        switch (WaveIdx)
+        {
+        case 0:
+        {
+            // Pink
+            int PinkyBlasterTurretCount = 1;
+            for (int Idx = 0; Idx < PinkyBlasterTurretCount; Idx++)
+            {
+                float Radius = 20.0f;
+                if (Idx % 2) Radius = 25.0f;
+
+                BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster,
+                    math::MVector3::UpVector().GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::ForwardVector(), Idx * (math::M_DEG360 / PinkyBlasterTurretCount))) * Radius,
+                    10.0f, -45.0f);
+            }
+
+            break;
+        }
+        case 1:
+        {
+            // Pink
+            int PinkyBlasterTurretCount = 3;
+            for (int Idx = 0; Idx < PinkyBlasterTurretCount; Idx++)
+            {
+                float Radius = 20.0f;
+                if (Idx % 2) Radius = 25.0f;
+
+                BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster,
+                    math::MVector3::UpVector().GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::ForwardVector(), Idx * (math::M_DEG360 / PinkyBlasterTurretCount))) * Radius,
+                    10.0f, -45.0f);
+            }
+
+            break;
+        }
+        }
+    }
+
 }

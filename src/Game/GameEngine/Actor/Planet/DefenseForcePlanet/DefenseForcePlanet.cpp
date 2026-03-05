@@ -10,14 +10,25 @@ namespace ge
 
     }
 
-    void ADefenseForcePlanet::Initialize(float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color)
+    void ADefenseForcePlanet::Initialize(std::string GameName, float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color)
     {
+        SetGameName(GameName);
         ASpherePlanet::Initialize(1.0f, math::MVector3::ZeroVector(), SurfaceRadius, GravityStrength, GravityReachRadius, Color);
     }
 
     void ADefenseForcePlanet::Update(float deltaTime)
     {
         ASpherePlanet::Update(deltaTime);
+    }
+
+    bool ADefenseForcePlanet::GetIsUnlocked()
+    {
+        return bIsUnlocked;
+    }
+
+    void ADefenseForcePlanet::UnlockPlanet()
+    {
+        bIsUnlocked = true;
     }
 
     GTurretTrackComp* ADefenseForcePlanet::GetNearestTurretTrackComp(math::MVector3 Position)

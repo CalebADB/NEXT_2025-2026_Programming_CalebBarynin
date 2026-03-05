@@ -65,10 +65,11 @@ namespace ge
 		bool CheckActiveKeyboardInput();
 
 
-		void HandleLevel();
+		void HandleLevel(float deltaTime);
 		void LoadLevel(EGameLevelType GameLevelTitle);
 		void UnloadLevel();
 		void CollectLevelData();
+		void HandleLevelWaves(float deltaTime);
 	};
 };
 

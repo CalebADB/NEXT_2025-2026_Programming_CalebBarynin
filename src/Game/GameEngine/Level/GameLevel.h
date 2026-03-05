@@ -38,9 +38,13 @@ namespace ge
 		GGameData* GameGlobals = nullptr;
 
 	protected:
-		FDefenseForceRuleData DefenseForceRuleData;
 		bool bIsDefenseForceLevel = false;
-		
+		FDefenseForceRuleData DefenseForceRuleData;
+		std::vector<FDefenseForceWaveData> DefenseForceWaveDatas;
+		int WaveIdx = 0;
+		EDefenseForceWaveStepType DefenseForceWaveStepType = EDefenseForceWaveStepType::Null;
+		float WaveStepTime = 0.0f;
+
 		bool bIsDefenseForceLevelFinished = false;
 		APlayer* Player = nullptr;
 
@@ -61,17 +65,24 @@ namespace ge
 
 		virtual void Initialize(GGameData* GameData);
 
+	public:
 		virtual void Destroy();
 
 	protected:
 		void BuildDefaultPlayer();
 		AMrBluey* BuildMrBluey(GGameData* GameData, math::MVector3 Position);
+
 	public:
 		APlayer* GetPlayer();
 		std::map<EGameLevelType, GUILevelSelectButtonComp*> GetLevelSelectButtonCompMap() { return LevelSelectButtonCompMap; };
 		bool GetIsDefenseForceLevel() { return bIsDefenseForceLevel; };
 		bool GetShouldDisplayWinScreen();
 
+		void HandleWave(float deltaTime);
+
+	protected:
+		virtual void InitializeWaveData();
+		virtual void BuildWave();
 	};
 
 

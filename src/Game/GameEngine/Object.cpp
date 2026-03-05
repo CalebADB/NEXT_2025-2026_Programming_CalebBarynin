@@ -21,6 +21,16 @@ namespace ge
 	{
 		return Name;
 	}
+	std::string GObject::GetGameName() const
+	{
+		if (!bIsGameNameDefined)
+		{
+			debug::Output(debug::EOutputType::Always, "Object_%s is accessing undefined game name", this->GetName());
+			return Name;
+		}
+
+		return GameName;
+	}
 	const char* GObject::GetCharName() const
 	{
 		return Name.c_str();
@@ -42,6 +52,11 @@ namespace ge
 		}
 
 		this->bIsEnabled = bIsEnabled;
+	}
+	void GObject::SetGameName(std::string GameName)
+	{
+		this->GameName = GameName;
+		bIsGameNameDefined = true;
 	}
 };
 

@@ -22,14 +22,15 @@ namespace ge
 		AttachComp(this, FuelScalarBarComp);
 		UIComps.push_back(FuelScalarBarComp);
 
-		BallInfoComp = GAMEWORLD->NewComp<GUIBallInfoComp>("BallInfoComp");
-		AttachComp(this, BallInfoComp);
-		UIComps.push_back(BallInfoComp);
+		DefenseForceInfoComp = GAMEWORLD->NewComp<GUIDefenseForceInfoComp>("DefenseForceInfoComp");
+		AttachComp(this, DefenseForceInfoComp);
+		UIComps.push_back(DefenseForceInfoComp);
 
 		LevelInfoComp = GAMEWORLD->NewComp<GUIDefenseForceLevelInfoComp>("LevelInfoComp");
 		AttachComp(this, LevelInfoComp);
 		UIComps.push_back(LevelInfoComp);
 	}
+
 	void GUIDefenseForceNavOverlayComp::Initialize(AMrBluey* MrBluey)
 	{
 		DebugLogComp->Initialize();
@@ -37,8 +38,13 @@ namespace ge
 		MoneyTextComp->Initialize(MrBluey);
 		FuelScalarBarComp->Initialize(MrBluey);
 
-		BallInfoComp->Initialize(MrBluey);
-		LevelInfoComp->Initialize(MrBluey);
+		DefenseForceInfoComp->Initialize(MrBluey);
 
+		LevelInfoComp->Initialize(MrBluey);
+	}
+
+	void GUIDefenseForceNavOverlayComp::AddPlanetInfoComp(ADefenseForcePlanet* DefenseForcePlanet)
+	{
+		DefenseForceInfoComp->AddPlanetInfoComp(DefenseForcePlanet);
 	}
 }

@@ -25,6 +25,10 @@ namespace ge
 		}
 
 		virtual void Initialize(GGameData* GameData);
+
+	protected:
+		virtual void InitializeWaveData();
+		virtual void BuildWave();
 	};
 };
 

@@ -1,0 +1,70 @@
+#include "UIDefenseForceInfoComp.h"
+
+#include "GameEngine/Utilities/UtilitiesGameGlobals.h"
+
+namespace ge
+{
+	void GUIDefenseForceInfoComp::Begin()
+	{
+		GUIComp::Begin();
+
+		MrBlueyNameTextComp = GAMEWORLD->NewComp<GUITextComp>("MrBlueyNameTextComp");
+		AttachComp(this, MrBlueyNameTextComp);
+		MrBlueyHealthBarComp = GAMEWORLD->NewComp<GUIScalarBarComp>("MrBlueyHealthBarComp");
+		AttachComp(this, MrBlueyHealthBarComp);
+	}
+
+	void GUIDefenseForceInfoComp::Initialize(AMrBluey* MrBluey)
+	{
+		this->MrBluey = MrBluey;
+
+		MrBlueyNameTextComp->Initialize(
+			math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - Height - 20.0f), // Position
+			math::MVector2(NameTextLength, Height), // Size
+			GLUT_BITMAP_HELVETICA_12, 3, 12, 3, // Text
+			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
+		);
+
+		MrBlueyHealthBarComp->Initialize(
+			math::MVector2(20.0f + NameTextLength + Spacing, APP_INIT_WINDOW_HEIGHT - Height - 20.0f), // Position
+			math::MVector2(HealthBarLength, Height), // Size
+			false, math::MVector3(0.8f, 0.4f, 0.0f), // Bar
+			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
+		);
+
+
+		MrBlueyNameTextComp->SetBaseText({ {MrBluey->GetGameName()," Health:"} });
+
+		MrBlueyNameTextComp->SetParamText({ {"", ""}});
+	}
+
+	void GUIDefenseForceInfoComp::UpdateUI()
+	{
+		GUIComp::UpdateUI();
+
+		MrBlueyHealthBarComp->SetScalar(0.6f / 1.0f);
+	}
+
+	void GUIDefenseForceInfoComp::RenderUI()
+	{
+		GUIComp::RenderUI();
+
+		MrBlueyNameTextComp->RenderUI();
+		MrBlueyHealthBarComp->RenderUI();
+
+		for (GUIDefenseForcePlanetInfoComp* PlanetInfoComp : PlanetInfoComps)
+		{
+			PlanetInfoComp->RenderUI();
+		}
+	}
+
+	void GUIDefenseForceInfoComp::AddPlanetInfoComp(ADefenseForcePlanet* DefenseForcePlanet)
+	{
+		GUIDefenseForcePlanetInfoComp* PlanetInfoComp = GAMEWORLD->NewComp<GUIDefenseForcePlanetInfoComp>("PlanetInfoComp");
+		AttachComp(this, PlanetInfoComp);
+
+		PlanetInfoComp->Initialize(MrBluey, DefenseForcePlanet, PlanetInfoComps.size(), Spacing, Height, NameTextLength, HealthBarLength);
+
+		PlanetInfoComps.push_back(PlanetInfoComp);
+	}
+}

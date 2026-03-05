@@ -89,7 +89,7 @@ namespace ge
             }
             else if (Type == EOutputType::ToScreenFrameLife_C)
             {
-                //OutputLogFrameLife.Log.push_back(Buffer);
+                OutputLogFrameLife.Log.push_back(Buffer);
             }
             else
             {

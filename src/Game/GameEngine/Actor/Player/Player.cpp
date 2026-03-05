@@ -32,8 +32,9 @@ namespace ge
         PlayerTurretArmComp = GAMEWORLD->NewComp<GPlayerTurretArmComp>(std::string("PlayerBuildingArmComp"));
         AttachComp(this, PlayerTurretArmComp);
     }
-    void APlayer::Initialize(float Mass, math::MVector3 Velocity, float PlayerRadius, math::MVector3 Color)
+    void APlayer::Initialize(std::string GameName, float Mass, math::MVector3 Velocity, float PlayerRadius, math::MVector3 Color)
     {
+        SetGameName(GameName);
         PhysicalComp->Initialize(Mass, Velocity);
         ShapeComp->Initialize(PlayerRadius, true, Color, true);
         PlanetNavigationComp->Initialize(PhysicalComp, PlayerRadius);

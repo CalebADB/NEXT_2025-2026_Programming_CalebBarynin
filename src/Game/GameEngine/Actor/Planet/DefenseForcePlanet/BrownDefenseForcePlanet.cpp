@@ -13,7 +13,7 @@ namespace ge
     void ABrownDefenseForcePlanet::Initialize()
     {
         float SurfaceRadius = 6.0f;
-        ADefenseForcePlanet::Initialize(1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorRosyBrown());
+        ADefenseForcePlanet::Initialize("Brown Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorRosyBrown());
 
         GTurretTrackComp* TurretTrackComp = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp"));
         AttachComp(this, TurretTrackComp);

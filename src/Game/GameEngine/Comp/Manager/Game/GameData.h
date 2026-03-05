@@ -41,6 +41,34 @@ namespace ge
 		}
 	};
 
+	enum struct EDefenseForceWaveTriggerType
+	{
+		MrBluey_Trigger,
+		MrPinky_Trigger,
+		TimedStart,
+		PinkyWaveDefeat
+	};
+
+	enum struct EDefenseForceWaveStepType
+	{
+		Null,
+		Preceeding,
+		Active,
+		Proceeding
+	};
+
+	struct FDefenseForceWaveData
+	{
+		std::vector<EDefenseForceWaveTriggerType> TriggerTypes;
+
+		int Reward = 0;
+
+		float PreceedingTime = 0.0f;
+		bool bIsTimed = false;
+		float AllottedTime = 0.0f;
+		float ProceedingTime = 0.0f;
+	};
+
 	struct FDefenseForceRuleData
 	{
 		int LevelReward = 0;

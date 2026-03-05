@@ -11,6 +11,8 @@ namespace ge
 	{
 	private:
 		const std::string Name;
+		bool bIsGameNameDefined = false;
+		std::string GameName = "NullGameName";
 
 		bool bIsAlive = true;
 		bool bIsBegun = false;
@@ -36,10 +38,12 @@ namespace ge
 
 	protected:
 		virtual void SetIsEnabled(bool bInIsEnabled);
+		virtual void SetGameName(std::string GameName);
 
 	public:
 
 		std::string GetName() const;
+		std::string GetGameName() const;
 		const char* GetCharName() const;
 		bool GetIsEnabled() const;
 		bool GetIsAlive() const;

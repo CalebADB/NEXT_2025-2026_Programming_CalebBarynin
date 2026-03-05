@@ -28,7 +28,7 @@ namespace ge
 	void GGameManagerComp::HandleGame(float deltaTime)
 	{
 		HandleGameInput(deltaTime);
-		HandleLevel();
+		HandleLevel(deltaTime);
 	}
 
 	APlayer* GGameManagerComp::GetPlayer()
@@ -265,7 +265,7 @@ namespace ge
 		return false;
 	}
 
-	void GGameManagerComp::HandleLevel()
+	void GGameManagerComp::HandleLevel(float deltaTime)
 	{
 		if (bShouldSwitchLevels)
 		{
@@ -274,6 +274,8 @@ namespace ge
 
 			bShouldSwitchLevels = false;
 		}
+
+		HandleLevelWaves(deltaTime);
 	}
 
 	void GGameManagerComp::LoadLevel(EGameLevelType GameLevelTitle)
@@ -348,5 +350,14 @@ namespace ge
 			GameData->MrBluey.FuelTankVersion = MrBluey->GetFuelTankVersion();
 		}
 
+	}
+	void GGameManagerComp::HandleLevelWaves(float deltaTime)
+	{
+		if (GameLevel == nullptr)
+		{
+			return;
+		}
+
+		GameLevel->HandleWave(deltaTime);
 	}
 }

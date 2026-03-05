@@ -26,7 +26,7 @@ namespace ge
 
         float SurfaceRadius = 19.0f;
         ADefenseForcePlanet* DefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 1.0f, 20.0f), math::MQuaternion::Identity());
-        DefenseForcePlanet->Initialize(1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorGold());
+        DefenseForcePlanet->Initialize("Brown Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorGold());
 
         GTurretTrackComp* TurretTrackComp1 = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp"));
         DefenseForcePlanet->AttachComp(DefenseForcePlanet, TurretTrackComp1);

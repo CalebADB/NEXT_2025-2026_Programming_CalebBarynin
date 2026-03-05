@@ -10,12 +10,14 @@
 #include "GameEngine/Actor/Player/Player.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
 #include "GameEngine/Comp/UI/Overlay/UIOverlayComp.h"
+#include "GameEngine/Actor/Planet/DefenseForcePlanet/BrownDefenseForcePlanet.h"
 
 namespace ge
 {		
 	class GDefenseForceDebugLevel1 : public GGameLevel
 	{
 	private:
+		ABrownDefenseForcePlanet* BrownDefenseForcePlanet = nullptr;
 
 	public:
 		GDefenseForceDebugLevel1(const std::string& Name)
@@ -25,6 +27,10 @@ namespace ge
 		}
 
 		virtual void Initialize(GGameData* GameData);
+
+	protected:
+		virtual void InitializeWaveData();
+		virtual void BuildWave();
 	};
 };
 

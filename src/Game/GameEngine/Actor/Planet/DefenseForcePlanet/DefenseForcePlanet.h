@@ -12,10 +12,14 @@ namespace ge
 {
 	class ADefenseForcePlanet : public ASpherePlanet
 	{
+	private:
+		bool bIsUnlocked = false;
+
+		float TurretTrackDisplacement = 0.2f;
+
 	protected:
 		FGameEntityData GameEntityData;
 
-		float TurretTrackDisplacement = 0.2f;
 
 	public:
 		std::vector<GTurretTrackComp*> TurretTrackComps;
@@ -28,12 +32,14 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color);
+		void Initialize(std::string GameName, float Mass, math::MVector3 Velocity, float SurfaceRadius, float GravityStrength, float GravityReachRadius, math::MVector3 Color);
 
 	protected:
 		virtual void Update(float deltaTime);
 
 	public:
+		bool GetIsUnlocked();
+		void UnlockPlanet();
 		GTurretTrackComp* GetNearestTurretTrackComp(math::MVector3 Position);
 		bool AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position, float DegreeSpeed = 0.0f, float DegreeOffset = 0.0f);
 

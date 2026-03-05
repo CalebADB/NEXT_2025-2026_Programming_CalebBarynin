@@ -30,6 +30,7 @@ namespace ge
 
     void GGameLevel::Initialize(GGameData* GameData)
     {
+        InitializeWaveData();
     }
 
     void GGameLevel::Destroy()
@@ -49,7 +50,7 @@ namespace ge
     void GGameLevel::BuildDefaultPlayer()
     {
         Player = GAMEWORLD->SpawnActor<APlayer>(std::string("Player"), GAMEWORLD, math::MVector3(10, 10, 10), math::MQuaternion::FromEuler(math::MVector3(0, -math::M_PI / 2, 0)));
-        Player->Initialize(1.0f, math::MVector3(0.0f, 0.0, 0), 1, math::MVector3(0, 0, 0));
+        Player->Initialize("Default Player", 1.0f, math::MVector3(0.0f, 0.0, 0), 1, math::MVector3(0, 0, 0));
     }
 
     AMrBluey* GGameLevel::BuildMrBluey(GGameData* GameData, math::MVector3 Position)
@@ -102,6 +103,104 @@ namespace ge
         }
 
         return MrBluey->GetIsGameWon();
+    }
+
+    void GGameLevel::HandleWave(float deltaTime)
+    {
+        if (!bIsDefenseForceLevel)
+        {
+            return;
+        }
+
+        if (bIsDefenseForceLevelFinished)
+        {
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Waves finished, FinalWave_%d", WaveIdx);
+
+            return;
+        }
+
+        WaveStepTime += deltaTime;
+
+        switch (DefenseForceWaveStepType)
+        {
+        case EDefenseForceWaveStepType::Preceeding:
+        {
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Wave_%d, WaveStepType_Preceeding, Time_%.2f", WaveIdx, WaveStepTime);
+
+            if (WaveStepTime < DefenseForceWaveDatas[WaveIdx].PreceedingTime)
+            {
+                break;
+            }
+
+            DefenseForceWaveStepType = EDefenseForceWaveStepType::Active;
+            WaveStepTime = 0.0f;
+
+            BuildWave();
+
+            break;
+        }
+        case EDefenseForceWaveStepType::Active:
+        {
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Wave_%d, WaveStepType_Active, Time_%.2f", WaveIdx, WaveStepTime);
+
+            if (WaveStepTime < DefenseForceWaveDatas[WaveIdx].AllottedTime)
+            {
+                break;
+            }
+
+            DefenseForceWaveStepType = EDefenseForceWaveStepType::Proceeding;
+            WaveStepTime = 0.0f;
+            
+            break;
+        }
+        case EDefenseForceWaveStepType::Proceeding:
+        {
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Wave_%d, WaveStepType_Proceeding, Time_%.2f", WaveIdx, WaveStepTime);
+
+            if (WaveStepTime < DefenseForceWaveDatas[WaveIdx].ProceedingTime)
+            {
+                break;
+            }
+
+            if (DefenseForceWaveDatas.size() > (WaveIdx + 1))
+            {
+                WaveIdx++;
+                DefenseForceWaveStepType = EDefenseForceWaveStepType::Preceeding;
+                WaveStepTime = 0.0f;
+            }
+            else
+            {
+                DefenseForceWaveStepType = EDefenseForceWaveStepType::Null;
+                bIsDefenseForceLevelFinished = true;
+            }
+
+            break;
+        }
+        case EDefenseForceWaveStepType::Null:
+        {
+            if (DefenseForceWaveDatas.size() > WaveIdx)
+            {
+                DefenseForceWaveStepType = EDefenseForceWaveStepType::Preceeding;
+                WaveStepTime = 0.0f;
+            }
+            else
+            {
+                bIsDefenseForceLevelFinished = true;
+            }
+
+            break;
+        }
+        }
+    }
+
+    void GGameLevel::InitializeWaveData()
+    {
+        
+    }
+
+    void GGameLevel::BuildWave()
+    {
+
     }
 
     void GTitleMenuGameLevel::Initialize(GGameData* GameData)

@@ -7,7 +7,7 @@ namespace ge
 		this->DefenseForceRuleData = DefenseForceRuleData;
 		this->GameData = GameData;
 
-		APlayer::Initialize(Mass, Velocity, MrBlueyRadius, math::MVector3::GetColorMrBluey());
+		APlayer::Initialize("Mr Bluey", Mass, Velocity, MrBlueyRadius, math::MVector3::GetColorMrBluey());
 
 		SetJetpackThrust(GameData->MrBluey.JetpackThrust);
 		SetSpaceBootsImpulse(GameData->MrBluey.JumpImpulse);

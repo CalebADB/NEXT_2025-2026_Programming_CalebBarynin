@@ -54,7 +54,7 @@ namespace ge
 		{};
 
 		virtual void Begin();
-		void Initialize(float Mass, math::MVector3 Velocity, float PlayerRadius, math::MVector3 Color);
+		void Initialize(std::string GameName, float Mass, math::MVector3 Velocity, float PlayerRadius, math::MVector3 Color);
 
 		virtual void Destroy();
 
@@ -69,7 +69,6 @@ namespace ge
 		void SetCameraType(EGameCameraType GameCameraType);
 		GCameraComp* GetActiveCamera();
 
-		void CollectReward(int Reward);
 		void AddPlanetStore(APlanetStore* PlanetStore);
 
 	private:

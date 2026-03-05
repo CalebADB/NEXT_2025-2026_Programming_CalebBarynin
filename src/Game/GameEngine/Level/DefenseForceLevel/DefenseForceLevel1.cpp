@@ -68,4 +68,46 @@ namespace ge
         );
         UIInteractiveOverlayComp = UIDefenseForceMenuOverlayComp;
     }
+
+
+    void GDefenseForceDebugLevel1::BuildWave()
+    {
+        GGameLevel::BuildWave();
+
+        switch (WaveIdx)
+        {
+        case 0:
+        {
+            // Pink
+            int PinkyBlasterTurretCount = 1;
+            for (int Idx = 0; Idx < PinkyBlasterTurretCount; Idx++)
+            {
+                float Radius = 20.0f;
+                if (Idx % 2) Radius = 25.0f;
+
+                BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster,
+                    math::MVector3::UpVector().GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::ForwardVector(), Idx * (math::M_DEG360 / PinkyBlasterTurretCount))) * Radius,
+                    10.0f, -45.0f);
+            }
+
+            break;
+        }
+        case 1:
+        {
+            // Pink
+            int PinkyBlasterTurretCount = 3;
+            for (int Idx = 0; Idx < PinkyBlasterTurretCount; Idx++)
+            {
+                float Radius = 20.0f;
+                if (Idx % 2) Radius = 25.0f;
+
+                BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster,
+                    math::MVector3::UpVector().GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::ForwardVector(), Idx * (math::M_DEG360 / PinkyBlasterTurretCount))) * Radius,
+                    10.0f, -45.0f);
+            }
+
+            break;
+        }
+        }
+    }
 }
