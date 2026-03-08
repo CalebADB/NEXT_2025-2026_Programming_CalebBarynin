@@ -121,7 +121,8 @@ namespace ge
                 if (bIsSnapToTurretTrack)
                 {
                     CameraComp->SetTurretTrackRenderData(
-                        PlanetNavigationComp->GetTurretTrackAxis(), 
+                        PlanetNavigationComp->GetTurretTrackAxis(),
+                        math::MVector3::ForwardVector(),
                         ((AActor*)(PlanetNavigationComp->GetEmbarkedPlanetPhysicalComp()->GetActorRoot()))->GetGlobalTransformData().Position);
                     
                     CameraComp->SetIsSnapToTurretTrack(bIsSnapToTurretTrack);
@@ -138,6 +139,7 @@ namespace ge
                 bIsSnapToTurretTrack = false;
 
                 CameraComp->SetIsSnapToTurretTrack(bIsSnapToTurretTrack);
+                CameraComp->ResetTurretTrackRenderData();
 
                 PlayerTurretArmComp->SetIsOnTrack(bIsSnapToTurretTrack);
 

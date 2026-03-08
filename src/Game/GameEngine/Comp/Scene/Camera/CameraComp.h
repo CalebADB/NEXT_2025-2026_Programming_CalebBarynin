@@ -12,7 +12,9 @@ namespace ge
 	class GCameraComp : public GSceneComp
 	{
 	private:
-		math::MVector3 CameraUp = math::MVector3::UpVector();
+
+		math::MVector3 DefaultCameraUp = math::MVector3::UpVector();
+		math::MVector3 CameraUp = DefaultCameraUp;
 
 		EGameInputType GameInputType = EGameInputType::Cursor;
 		EGameCameraType GameCameraType = EGameCameraType::ThirdPerson;
@@ -55,7 +57,8 @@ namespace ge
 		void SetCameraInputType(EGameInputType GameInputType);
 		void SetCameraType(EGameCameraType GameCameraType);
 		void SetIsSnapToTurretTrack(bool bIsSnapToTurretTrack);
-		void SetTurretTrackRenderData(math::MVector3 TurretTrackAxis, math::MVector3 PlanetPosition);
+		void SetTurretTrackRenderData(math::MVector3 TurretTrackAxis, math::MVector3 TurretTrackCameraUp, math::MVector3 PlanetPosition);
+		void ResetTurretTrackRenderData();
 		math::MQuaternion GetCameraOrientation() const { return CameraOrientation; }
 		math::MTransformData GetRenderCameraGlobalTransform();
 		EGameCameraType GetCameraType();

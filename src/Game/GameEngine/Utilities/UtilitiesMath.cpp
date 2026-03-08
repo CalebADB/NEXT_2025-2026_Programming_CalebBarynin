@@ -81,10 +81,10 @@ namespace ge
 
             return MVector3(X, Y, Z) / GetMagnitude();
         }
-        MVector3 MVector3::GetRotatedBy(const MQuaternion& Quarternion2) const
+        MVector3 MVector3::GetRotatedBy(const MQuaternion& Quaternion2) const
         {
-            // Single Input Quarternion
-            if (!MQuaternion::IsValid(Quarternion2))
+            // Single Input Quaternion
+            if (!MQuaternion::IsValid(Quaternion2))
             {
                 debug::Output(debug::EOutputType::Math, "Error: GetRotatedBy input invalid");
             }
@@ -100,8 +100,8 @@ namespace ge
                 return ZeroVector();
             }
 
-            MQuaternion Quarternion1(0, X, Y, Z);
-            MQuaternion ResultQuaternion = Quarternion2 * Quarternion1 * Quarternion2.GetConjugate();
+            MQuaternion Quaternion1(0, X, Y, Z);
+            MQuaternion ResultQuaternion = Quaternion2 * Quaternion1 * Quaternion2.GetConjugate();
             if (!MVector3::IsValid(MQuaternion::ToEuler(ResultQuaternion)))
             {
                 debug::Output(debug::EOutputType::Math, "Error: ResultQuaternion is invalid");
@@ -275,29 +275,43 @@ namespace ge
             return MQuaternion(cos(HalfAngle), Axis.X * S, Axis.Y * S, Axis.Z * S);
         }
 
-        MMatrix4x4 MQuaternion::ToMatrix(const MQuaternion& Quarternion)
+        float MQuaternion::GetAngle(const MQuaternion& Quaternion)
         {
-            // Single Input Quarternion
-            if (!MQuaternion::IsValid(Quarternion))
+            if (!IsValid(Quaternion))
+            {
+                debug::Output(debug::EOutputType::Math, "Error: GetAngle input invalid");
+            }
+
+            float VectorMagnitude = sqrt(Quaternion.X * Quaternion.X +
+                Quaternion.Y * Quaternion.Y +
+                Quaternion.Z * Quaternion.Z);
+
+            return 2.0f * atan2(VectorMagnitude, Quaternion.W);
+        }
+
+        MMatrix4x4 MQuaternion::ToMatrix(const MQuaternion& Quaternion)
+        {
+            // Single Input Quaternion
+            if (!MQuaternion::IsValid(Quaternion))
             {
                 debug::Output(debug::EOutputType::Math, "Error: ToMatrix input invalid");
             }
 
             MMatrix4x4 Matrix;
 
-            Matrix.Array[0][0] = 1 - 2 * Quarternion.Y * Quarternion.Y - 2 * Quarternion.Z * Quarternion.Z;
-            Matrix.Array[0][1] = 2 * Quarternion.X * Quarternion.Y - 2 * Quarternion.Z * Quarternion.W;
-            Matrix.Array[0][2] = 2 * Quarternion.X * Quarternion.Z + 2 * Quarternion.Y * Quarternion.W;
+            Matrix.Array[0][0] = 1 - 2 * Quaternion.Y * Quaternion.Y - 2 * Quaternion.Z * Quaternion.Z;
+            Matrix.Array[0][1] = 2 * Quaternion.X * Quaternion.Y - 2 * Quaternion.Z * Quaternion.W;
+            Matrix.Array[0][2] = 2 * Quaternion.X * Quaternion.Z + 2 * Quaternion.Y * Quaternion.W;
             Matrix.Array[0][3] = 0;
 
-            Matrix.Array[1][0] = 2 * Quarternion.X * Quarternion.Y + 2 * Quarternion.Z * Quarternion.W;
-            Matrix.Array[1][1] = 1 - 2 * Quarternion.X * Quarternion.X - 2 * Quarternion.Z * Quarternion.Z;
-            Matrix.Array[1][2] = 2 * Quarternion.Y * Quarternion.Z - 2 * Quarternion.X * Quarternion.W;
+            Matrix.Array[1][0] = 2 * Quaternion.X * Quaternion.Y + 2 * Quaternion.Z * Quaternion.W;
+            Matrix.Array[1][1] = 1 - 2 * Quaternion.X * Quaternion.X - 2 * Quaternion.Z * Quaternion.Z;
+            Matrix.Array[1][2] = 2 * Quaternion.Y * Quaternion.Z - 2 * Quaternion.X * Quaternion.W;
             Matrix.Array[1][3] = 0;
 
-            Matrix.Array[2][0] = 2 * Quarternion.X * Quarternion.Z - 2 * Quarternion.Y * Quarternion.W;
-            Matrix.Array[2][1] = 2 * Quarternion.Y * Quarternion.Z + 2 * Quarternion.X * Quarternion.W;
-            Matrix.Array[2][2] = 1 - 2 * Quarternion.X * Quarternion.X - 2 * Quarternion.Y * Quarternion.Y;
+            Matrix.Array[2][0] = 2 * Quaternion.X * Quaternion.Z - 2 * Quaternion.Y * Quaternion.W;
+            Matrix.Array[2][1] = 2 * Quaternion.Y * Quaternion.Z + 2 * Quaternion.X * Quaternion.W;
+            Matrix.Array[2][2] = 1 - 2 * Quaternion.X * Quaternion.X - 2 * Quaternion.Y * Quaternion.Y;
             Matrix.Array[2][3] = 0;
 
             Matrix.Array[3][0] = 0;
@@ -348,10 +362,10 @@ namespace ge
                 );
             }
         }
-        MVector3 MQuaternion::ToEuler(const MQuaternion& Quarternion)
+        MVector3 MQuaternion::ToEuler(const MQuaternion& Quaternion)
         {
-            // Single Input Quarternion
-            if (!IsValid(Quarternion))
+            // Single Input Quaternion
+            if (!IsValid(Quaternion))
             {
                 debug::Output(debug::EOutputType::Math, "Error: ToEuler input invalid");
             }
@@ -359,20 +373,20 @@ namespace ge
             MVector3 Euler = MVector3::ZeroVector();
 
             // Roll (x-axis rotation)
-            float sinr_cosp = 2 * (Quarternion.W * Quarternion.X + Quarternion.Y * Quarternion.Z);
-            float cosr_cosp = 1 - 2 * (Quarternion.X * Quarternion.X + Quarternion.Y * Quarternion.Y);
+            float sinr_cosp = 2 * (Quaternion.W * Quaternion.X + Quaternion.Y * Quaternion.Z);
+            float cosr_cosp = 1 - 2 * (Quaternion.X * Quaternion.X + Quaternion.Y * Quaternion.Y);
             Euler.X = atan2(sinr_cosp, cosr_cosp);
 
             // Pitch (y-axis rotation)
-            float sinp = 2 * (Quarternion.W * Quarternion.Y - Quarternion.Z * Quarternion.X);
+            float sinp = 2 * (Quaternion.W * Quaternion.Y - Quaternion.Z * Quaternion.X);
             if (abs(sinp) >= 1)
                 Euler.Y = copysign(M_PI / 2, sinp); // use 90 degrees if out of range
             else
                 Euler.Y = asin(sinp);
 
             // Yaw (z-axis rotation)
-            float siny_cosp = 2 * (Quarternion.W * Quarternion.Z + Quarternion.X * Quarternion.Y);
-            float cosy_cosp = 1 - 2 * (Quarternion.Y * Quarternion.Y + Quarternion.Z * Quarternion.Z);
+            float siny_cosp = 2 * (Quaternion.W * Quaternion.Z + Quaternion.X * Quaternion.Y);
+            float cosy_cosp = 1 - 2 * (Quaternion.Y * Quaternion.Y + Quaternion.Z * Quaternion.Z);
             Euler.Z = atan2(siny_cosp, cosy_cosp);
 
             return Euler;
@@ -441,30 +455,30 @@ namespace ge
         {
             return sqrt(W * W + X * X + Y * Y + Z * Z);
         }
-        MQuaternion MQuaternion::operator*(const MQuaternion& Quarternion2) const
+        MQuaternion MQuaternion::operator*(const MQuaternion& Quaternion2) const
         {
-            // Single Input Quarternion
-            if (!IsValid(Quarternion2))
+            // Single Input Quaternion
+            if (!IsValid(Quaternion2))
             {
                 debug::Output(debug::EOutputType::Math, "Error: operator* input invalid");
             }
 
             return MQuaternion(
-                W * Quarternion2.W - X * Quarternion2.X - Y * Quarternion2.Y - Z * Quarternion2.Z,
-                W * Quarternion2.X + X * Quarternion2.W + Y * Quarternion2.Z - Z * Quarternion2.Y,
-                W * Quarternion2.Y - X * Quarternion2.Z + Y * Quarternion2.W + Z * Quarternion2.X,
-                W * Quarternion2.Z + X * Quarternion2.Y - Y * Quarternion2.X + Z * Quarternion2.W
+                W * Quaternion2.W - X * Quaternion2.X - Y * Quaternion2.Y - Z * Quaternion2.Z,
+                W * Quaternion2.X + X * Quaternion2.W + Y * Quaternion2.Z - Z * Quaternion2.Y,
+                W * Quaternion2.Y - X * Quaternion2.Z + Y * Quaternion2.W + Z * Quaternion2.X,
+                W * Quaternion2.Z + X * Quaternion2.Y - Y * Quaternion2.X + Z * Quaternion2.W
             ).GetNormalized();
         }
-        MQuaternion MQuaternion::operator-(const MQuaternion& Quarternion2) const
+        MQuaternion MQuaternion::operator-(const MQuaternion& Quaternion2) const
         {
-            // Single Input Quarternion
-            if (!IsValid(Quarternion2))
+            // Single Input Quaternion
+            if (!IsValid(Quaternion2))
             {
                 debug::Output(debug::EOutputType::Math, "Error: operator* input invalid");
             }
 
-            return MQuaternion(W - Quarternion2.W, X - Quarternion2.X, Y - Quarternion2.Y, Z - Quarternion2.Z);
+            return MQuaternion(W - Quaternion2.W, X - Quaternion2.X, Y - Quaternion2.Y, Z - Quaternion2.Z);
         }
         MQuaternion MQuaternion::GetConjugate() const
         {
@@ -620,7 +634,7 @@ namespace ge
         }
         void MTransformData::Rotate(MQuaternion Displacement)
         {
-            // Single Input Quarternion
+            // Single Input Quaternion
             if (!MQuaternion::IsValid(Displacement))
             {
                 debug::Output(debug::EOutputType::Math, "Error: Rotate input invalid");

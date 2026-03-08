@@ -16,13 +16,15 @@ namespace ge
 	}
 
 
-	void GTurretTrackComp::Initialize(float Radius, math::MVector3 Color)
+	void GTurretTrackComp::Initialize(float Radius, math::MVector3 Axis, math::MVector3 Color)
 	{
+		this->Axis = Axis;
 		this->Radius = Radius;
 
 		TorusShapeComp->Initialize(Radius + PlanetDisplacement, true, Color, false);
 
 		math::MTransformData TransformData = TorusShapeComp->GetLocalTransformData();
+		TransformData.Rotation = math::MQuaternion::RotationFromVectorToVector(math::MVector3::ForwardVector(), Axis);
 		TransformData.Stretch(math::MVector3(1.0f, 1.0f, 0.1f));
 		TorusShapeComp->SetLocalTransformData(TransformData);
 	}
@@ -105,7 +107,7 @@ namespace ge
 		return true;
 	}
 
-	void GTurretTrackComp::PlacePinkyTurret(ETurretType TurretType, math::MVector3 Position, float DegreeSpeed, float DegreeOffset)
+	void GTurretTrackComp::PlacePinkyTurret(ETurretType TurretType, float Radius, float DegreeAngle, float DegreeSpeed, float DegreeOffset)
 	{
 		ATurret* Turret = nullptr;
 		switch (TurretType)
@@ -123,14 +125,13 @@ namespace ge
 			return;
 		}
 
-		math::MVector3 PinkyTrackLocalPosition = GetNearestTrackLocalPosition(Position);
-
 		FPinkyTurretTrackData PinkyTurretData = FPinkyTurretTrackData();
 		PinkyTurretData.Turret = Turret;
-		PinkyTurretData.SphericalLocation = math::MQuaternion::RotationFromVectorToVector(TrackOrigin, PinkyTrackLocalPosition.GetNormalized()).GetNormalized();
+		PinkyTurretData.AngularLocation = DegreeAngle;
+		math::MVector3 DebugVector = TrackOrigin.GetRotatedBy(math::MQuaternion::FromAxisAngle(Axis, PinkyTurretData.AngularLocation));
 		PinkyTurretData.RotationalOffset = math::MQuaternion::FromAxisAngle(Axis, DegreeOffset * math::M_DEG_TO_RAD);
 		PinkyTurretData.RadianSpeed = DegreeSpeed * math::M_DEG_TO_RAD;
-		PinkyTurretData.Distance = PinkyTrackLocalPosition.GetMagnitude();
+		PinkyTurretData.Distance = Radius;
 		PinkyTurrets.push_back(PinkyTurretData);
 
 		((AActor*)GetActorRoot())->AttachActor(Turret);
@@ -161,9 +162,9 @@ namespace ge
 		{
 			math::MTransformData TransformData = math::MTransformData::Identity();
 
-			PinkyTurrets[Idx].SphericalLocation = PinkyTurrets[Idx].SphericalLocation * math::MQuaternion::FromAxisAngle(Axis, PinkyTurrets[Idx].RadianSpeed * deltaTime).GetNormalized();
+			PinkyTurrets[Idx].AngularLocation += PinkyTurrets[Idx].RadianSpeed * deltaTime;
 
-			TransformData.Rotation = PinkyTurrets[Idx].SphericalLocation;
+			TransformData.Rotation = math::MQuaternion::FromAxisAngle(Axis, PinkyTurrets[Idx].AngularLocation);
 			TransformData.Position = (TrackOrigin * PinkyTurrets[Idx].Distance).GetRotatedBy(TransformData.Rotation).GetRotatedBy(PinkyTurrets[Idx].RotationalOffset);
 
 			PinkyTurrets[Idx].Turret->SetLocalTransformData(TransformData);

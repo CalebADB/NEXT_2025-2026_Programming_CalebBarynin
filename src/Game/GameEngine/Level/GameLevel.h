@@ -40,10 +40,10 @@ namespace ge
 	protected:
 		bool bIsDefenseForceLevel = false;
 		FDefenseForceRuleData DefenseForceRuleData;
-		std::vector<FDefenseForceWaveData> DefenseForceWaveDatas;
-		int WaveIdx = 0;
-		EDefenseForceWaveStepType DefenseForceWaveStepType = EDefenseForceWaveStepType::Null;
-		float WaveStepTime = 0.0f;
+		std::vector<FDefenseForcePhaseData> DefenseForcePhaseDatas;
+		int PhaseIdx = 0;
+		EDefenseForcePhaseStepType DefenseForcePhaseStepType = EDefenseForcePhaseStepType::Null;
+		float PhaseStepTime = 0.0f;
 
 		bool bIsDefenseForceLevelFinished = false;
 		APlayer* Player = nullptr;
@@ -78,11 +78,14 @@ namespace ge
 		bool GetIsDefenseForceLevel() { return bIsDefenseForceLevel; };
 		bool GetShouldDisplayWinScreen();
 
-		void HandleWave(float deltaTime);
+		void HandlePhase(float deltaTime);
 
 	protected:
-		virtual void InitializeWaveData();
-		virtual void BuildWave();
+		virtual void InitializePhaseData();
+		virtual void BuildPhase();
+
+		virtual bool GetIsMrPinkyTargetsDestroyed();
+//		virtual bool GetIsTutorialStepsCompleted();
 	};
 
 

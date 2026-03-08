@@ -69,7 +69,7 @@ namespace ge
 		void LoadLevel(EGameLevelType GameLevelTitle);
 		void UnloadLevel();
 		void CollectLevelData();
-		void HandleLevelWaves(float deltaTime);
+		void HandleLevelPhases(float deltaTime);
 	};
 };
 

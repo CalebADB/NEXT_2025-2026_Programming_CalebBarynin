@@ -60,35 +60,34 @@ namespace ge
         UIInteractiveOverlayComp = UIDefenseForceMenuOverlayComp;
 	}
 
-    void GDefenseForceDebugLevel1::InitializeWaveData()
+    void GDefenseForceDebugLevel1::InitializePhaseData()
     {
-        GGameLevel::InitializeWaveData();
+        GGameLevel::InitializePhaseData();
 
-        FDefenseForceWaveData DefenseForceWaveData1;
+        FDefenseForcePhaseData DefenseForcePhaseData1;
 
-        DefenseForceWaveData1.PreceedingTime = 5.0f;
-        DefenseForceWaveData1.bIsTimed = true;
-        DefenseForceWaveData1.AllottedTime = 10.0f;
-        DefenseForceWaveData1.ProceedingTime = 5.0f;
+        DefenseForcePhaseData1.PreceedingTime = 5.0f;
+        DefenseForcePhaseData1.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
+        DefenseForcePhaseData1.ProceedingTime = 5.0f;
 
-        DefenseForceWaveDatas.push_back(DefenseForceWaveData1);
+        DefenseForcePhaseDatas.push_back(DefenseForcePhaseData1);
 
 
-        FDefenseForceWaveData DefenseForceWaveData2;
+        FDefenseForcePhaseData DefenseForcePhaseData2;
 
-        DefenseForceWaveData2.PreceedingTime = 5.0f;
-        DefenseForceWaveData2.bIsTimed = true;
-        DefenseForceWaveData2.AllottedTime = 10.0f;
-        DefenseForceWaveData2.ProceedingTime = 5.0f;
+        DefenseForcePhaseData2.PreceedingTime = 5.0f;
+        DefenseForcePhaseData2.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::Timed);
+        DefenseForcePhaseData2.AllottedTime = 10.0f;
+        DefenseForcePhaseData2.ProceedingTime = 5.0f;
 
-        DefenseForceWaveDatas.push_back(DefenseForceWaveData2);
+        DefenseForcePhaseDatas.push_back(DefenseForcePhaseData2);
     }
 
-    void GDefenseForceDebugLevel1::BuildWave()
+    void GDefenseForceDebugLevel1::BuildPhase()
     {
-        GGameLevel::BuildWave();
+        GGameLevel::BuildPhase();
 
-        switch (WaveIdx)
+        switch (PhaseIdx)
         {
         case 0:
         {
@@ -103,6 +102,19 @@ namespace ge
                     math::MVector3::UpVector().GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::ForwardVector(), Idx * (math::M_DEG360 / PinkyBlasterTurretCount))) * Radius,
                     10.0f, -45.0f);
             }
+
+            int NumMrPinkyTargetActors = 0;
+            for (GTurretTrackComp* TurretTrackComp : BrownDefenseForcePlanet->TurretTrackComps)
+            {
+                for (FPinkyTurretTrackData PinkyTurretTrackData : TurretTrackComp->PinkyTurrets)
+                {
+                    DefenseForcePhaseDatas[PhaseIdx].MrPinkyTargetActors.push_back(PinkyTurretTrackData.Turret);
+                    NumMrPinkyTargetActors++;
+                }
+            }
+
+            DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors = NumMrPinkyTargetActors;
+            DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors = NumMrPinkyTargetActors;
 
             break;
         }

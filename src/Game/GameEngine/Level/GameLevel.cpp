@@ -30,7 +30,7 @@ namespace ge
 
     void GGameLevel::Initialize(GGameData* GameData)
     {
-        InitializeWaveData();
+        InitializePhaseData();
     }
 
     void GGameLevel::Destroy()
@@ -105,7 +105,7 @@ namespace ge
         return MrBluey->GetIsGameWon();
     }
 
-    void GGameLevel::HandleWave(float deltaTime)
+    void GGameLevel::HandlePhase(float deltaTime)
     {
         if (!bIsDefenseForceLevel)
         {
@@ -114,74 +114,124 @@ namespace ge
 
         if (bIsDefenseForceLevelFinished)
         {
-            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Waves finished, FinalWave_%d", WaveIdx);
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Phases finished, FinalPhase_%d", PhaseIdx);
 
             return;
         }
 
-        WaveStepTime += deltaTime;
+        PhaseStepTime += deltaTime;
 
-        switch (DefenseForceWaveStepType)
+        switch (DefenseForcePhaseStepType)
         {
-        case EDefenseForceWaveStepType::Preceeding:
+        case EDefenseForcePhaseStepType::Preceeding:
         {
-            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Wave_%d, WaveStepType_Preceeding, Time_%.2f", WaveIdx, WaveStepTime);
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Phase_%d, PhaseStepType_Preceeding, Time_%.2f", PhaseIdx, PhaseStepTime);
 
-            if (WaveStepTime < DefenseForceWaveDatas[WaveIdx].PreceedingTime)
+            if (PhaseStepTime < DefenseForcePhaseDatas[PhaseIdx].PreceedingTime)
             {
                 break;
             }
 
-            DefenseForceWaveStepType = EDefenseForceWaveStepType::Active;
-            WaveStepTime = 0.0f;
+            DefenseForcePhaseStepType = EDefenseForcePhaseStepType::Active;
+            PhaseStepTime = 0.0f;
 
-            BuildWave();
+            BuildPhase();
 
             break;
         }
-        case EDefenseForceWaveStepType::Active:
+        case EDefenseForcePhaseStepType::Active:
         {
-            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Wave_%d, WaveStepType_Active, Time_%.2f", WaveIdx, WaveStepTime);
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Phase_%d, PhaseStepType_Active", PhaseIdx, PhaseStepTime);
 
-            if (WaveStepTime < DefenseForceWaveDatas[WaveIdx].AllottedTime)
+            bool bIsPhaseEnded = false;
+
+            for (EDefenseForcePhaseEndType PhaseEndType : DefenseForcePhaseDatas[PhaseIdx].PhaseEndTypes)
+            {
+                switch (PhaseEndType)
+                {
+                case EDefenseForcePhaseEndType::Timed:
+                { 
+                    if (PhaseStepTime < DefenseForcePhaseDatas[PhaseIdx].AllottedTime)
+                    {
+                        bIsPhaseEnded = true;
+                    }
+
+                    break;
+                }
+                case EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed:
+                {
+                    bIsPhaseEnded = GetIsMrPinkyTargetsDestroyed();
+
+
+                    break;
+                }
+                case EDefenseForcePhaseEndType::TutorialStepsCompleted:
+                {
+                    DefenseForcePhaseDatas[PhaseIdx].NumMrBlueyTutorialActors = 0;
+                    for (AActor* MrBlueyTutorialActor : DefenseForcePhaseDatas[PhaseIdx].MrBlueyTutorialActors)
+                    {
+                        if (MrBlueyTutorialActor == nullptr)
+                        {
+                            debug::Output(debug::EOutputType::Always, "Error: MrBlueyTutorialActor is nullptr");
+                            continue;
+                        }
+
+                        if (MrBlueyTutorialActor->GetIsAlive())
+                        {
+                            DefenseForcePhaseDatas[PhaseIdx].NumMrBlueyTutorialActors++;
+                        }
+
+                    }
+
+                    if (0 <= DefenseForcePhaseDatas[PhaseIdx].NumMrBlueyTutorialActors)
+                    {
+                        bIsPhaseEnded = true;
+                    }
+
+                    break;
+                }
+                }
+            }
+
+            if (!bIsPhaseEnded)
             {
                 break;
             }
 
-            DefenseForceWaveStepType = EDefenseForceWaveStepType::Proceeding;
-            WaveStepTime = 0.0f;
+            DefenseForcePhaseStepType = EDefenseForcePhaseStepType::Proceeding;
+            PhaseStepTime = 0.0f;
             
             break;
         }
-        case EDefenseForceWaveStepType::Proceeding:
+        case EDefenseForcePhaseStepType::Proceeding:
         {
-            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Wave_%d, WaveStepType_Proceeding, Time_%.2f", WaveIdx, WaveStepTime);
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Phasee_%d, PhaseStepType_Proceeding, Time_%.2f", PhaseIdx, PhaseStepTime);
 
-            if (WaveStepTime < DefenseForceWaveDatas[WaveIdx].ProceedingTime)
+            if (PhaseStepTime < DefenseForcePhaseDatas[PhaseIdx].ProceedingTime)
             {
                 break;
             }
 
-            if (DefenseForceWaveDatas.size() > (WaveIdx + 1))
+            if (DefenseForcePhaseDatas.size() > (PhaseIdx + 1))
             {
-                WaveIdx++;
-                DefenseForceWaveStepType = EDefenseForceWaveStepType::Preceeding;
-                WaveStepTime = 0.0f;
+                PhaseIdx++;
+                DefenseForcePhaseStepType = EDefenseForcePhaseStepType::Preceeding;
+                PhaseStepTime = 0.0f;
             }
             else
             {
-                DefenseForceWaveStepType = EDefenseForceWaveStepType::Null;
+                DefenseForcePhaseStepType = EDefenseForcePhaseStepType::Null;
                 bIsDefenseForceLevelFinished = true;
             }
 
             break;
         }
-        case EDefenseForceWaveStepType::Null:
+        case EDefenseForcePhaseStepType::Null:
         {
-            if (DefenseForceWaveDatas.size() > WaveIdx)
+            if (DefenseForcePhaseDatas.size() > PhaseIdx)
             {
-                DefenseForceWaveStepType = EDefenseForceWaveStepType::Preceeding;
-                WaveStepTime = 0.0f;
+                DefenseForcePhaseStepType = EDefenseForcePhaseStepType::Preceeding;
+                PhaseStepTime = 0.0f;
             }
             else
             {
@@ -193,14 +243,19 @@ namespace ge
         }
     }
 
-    void GGameLevel::InitializeWaveData()
+    void GGameLevel::InitializePhaseData()
     {
         
     }
 
-    void GGameLevel::BuildWave()
+    void GGameLevel::BuildPhase()
     {
 
+    }
+
+    bool GGameLevel::GetIsMrPinkyTargetsDestroyed()
+    {
+        return false;
     }
 
     void GTitleMenuGameLevel::Initialize(GGameData* GameData)

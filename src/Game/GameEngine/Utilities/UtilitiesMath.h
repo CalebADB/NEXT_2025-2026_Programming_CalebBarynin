@@ -251,9 +251,10 @@ namespace ge
 
             static MQuaternion Identity() { return MQuaternion(1, 0, 0, 0); }
             static MQuaternion FromAxisAngle(const MVector3& Axis, float Angle);
-            static MMatrix4x4 ToMatrix(const MQuaternion& Quarternion);
+            static float GetAngle(const MQuaternion& Quaternion);
+            static MMatrix4x4 ToMatrix(const MQuaternion& Quatenion);
             static MQuaternion FromMatrix(const MMatrix4x4& Matrix);
-            static MVector3 ToEuler(const MQuaternion& Quarternion);
+            static MVector3 ToEuler(const MQuaternion& Quaternion);
             static MQuaternion FromEuler(const MVector3& Euler);
             static MQuaternion RotationFromVectorToVector(const MVector3& Vector1, const MVector3& Vector2);
 
@@ -275,8 +276,8 @@ namespace ge
 
             MQuaternion GetNormalized() const;
             float GetNorm() const;
-            MQuaternion operator*(const MQuaternion& Quarternion2) const;
-            MQuaternion operator-(const MQuaternion& Quarternion2) const;
+            MQuaternion operator*(const MQuaternion& Quaternion2) const;
+            MQuaternion operator-(const MQuaternion& Quaternion2) const;
 
             MQuaternion GetConjugate() const;
             MQuaternion GetInverse() const;

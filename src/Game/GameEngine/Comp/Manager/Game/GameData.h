@@ -2,6 +2,7 @@
 #define _GGAMEDATA_H
 
 #include "GameEngine/Object.h"
+#include "GameEngine/Actor/Actor.h"
 
 namespace ge
 {
@@ -41,15 +42,14 @@ namespace ge
 		}
 	};
 
-	enum struct EDefenseForceWaveTriggerType
+	enum struct EDefenseForcePhaseEndType
 	{
-		MrBluey_Trigger,
-		MrPinky_Trigger,
-		TimedStart,
-		PinkyWaveDefeat
+		Timed,
+		MrPinkyTargetsDestroyed,
+		TutorialStepsCompleted
 	};
 
-	enum struct EDefenseForceWaveStepType
+	enum struct EDefenseForcePhaseStepType
 	{
 		Null,
 		Preceeding,
@@ -57,16 +57,28 @@ namespace ge
 		Proceeding
 	};
 
-	struct FDefenseForceWaveData
+	struct FDefenseForcePhaseData
 	{
-		std::vector<EDefenseForceWaveTriggerType> TriggerTypes;
+		std::vector<EDefenseForcePhaseEndType> PhaseEndTypes;
 
 		int Reward = 0;
 
+		std::vector<std::string> PreceedingBaseText = { "" };
+		std::vector<std::string> ActiveBaseText = { "" };
+		std::vector<std::string> ProceedingBaseText = { "" };
+
 		float PreceedingTime = 0.0f;
-		bool bIsTimed = false;
-		float AllottedTime = 0.0f;
 		float ProceedingTime = 0.0f;
+
+		float AllottedTime = 0.0f;
+
+		std::vector<AActor*> MrPinkyTargetActors;
+		int NumMrPinkyTargetActors = 0;
+		int NumRemainingMrPinkyTargetActors = 0;
+
+		std::vector<AActor*> MrBlueyTutorialActors;
+		int NumMrBlueyTutorialActors = 0;
+		int NumRemainingMrBlueyTutorialActors = 0;
 	};
 
 	struct FDefenseForceRuleData

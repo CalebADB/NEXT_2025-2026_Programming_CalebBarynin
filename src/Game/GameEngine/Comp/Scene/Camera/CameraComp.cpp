@@ -34,10 +34,18 @@ namespace ge
         this->bIsSnapToTurretTrack = bIsSnapToTurretTrack;
     }
 
-    void GCameraComp::SetTurretTrackRenderData(math::MVector3 TurretTrackAxis, math::MVector3 PlanetPosition)
+    void GCameraComp::SetTurretTrackRenderData(math::MVector3 TurretTrackAxis, math::MVector3 TurretTrackCameraUp, math::MVector3 PlanetPosition)
     {
         this->TurretTrackAxis = TurretTrackAxis;
+        this->CameraUp = TurretTrackCameraUp;
         this->PlanetPosition = PlanetPosition;
+    }
+
+    void GCameraComp::ResetTurretTrackRenderData()
+    {
+        this->TurretTrackAxis = math::MVector3::ForwardVector();
+        this->CameraUp = DefaultCameraUp;
+        this->PlanetPosition = math::MVector3::ZeroVector();
     }
 
     math::MTransformData GCameraComp::GetRenderCameraGlobalTransform()
@@ -48,7 +56,6 @@ namespace ge
             math::MVector3 LocalPosition = TurretTrackAxis.GetNormalized() * TurretTrackRenderDistance;
             TransformData.Position = PlanetPosition - LocalPosition;
             TransformData.Rotation = math::MQuaternion::RotationFromVectorToVector(math::MVector3::ForwardVector(), TurretTrackAxis.GetNormalized()).GetNormalized();
-
             return TransformData;
         }
 

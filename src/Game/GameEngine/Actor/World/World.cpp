@@ -123,7 +123,12 @@ namespace ge
 
     void AWorld::RemoveActorFromWorld(AActor* Actor)
     {
-        AttachedActors.remove(Actor);
+        auto AttachedActorsIter = std::find(AttachedActors.begin(), AttachedActors.end(), Actor);
+        if (AttachedActorsIter != AttachedActors.end())
+        {
+            AttachedActors.erase(AttachedActorsIter);
+            //debug::Output(debug::EOutputType::Always, "Warning: Actor_%s is not attached to world", Actor->GetCharName());
+        }
     }
 
     void AWorld::ClearWorld()

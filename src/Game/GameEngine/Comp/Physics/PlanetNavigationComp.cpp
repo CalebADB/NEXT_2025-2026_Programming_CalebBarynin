@@ -274,7 +274,9 @@ namespace ge
 		math::MVector3 GlobalPosition = GetGlobalTransformData().Position;
 		GTurretTrackComp* TurretTrackComp = DefenseForcePlanet->GetNearestTurretTrackComp(GlobalPosition);
 
-		if (MinDistanceToSnap < TurretTrackComp->GetShortestBlueyTrackDistance(GlobalPosition))
+		float TrackDistance = TurretTrackComp->GetShortestBlueyTrackDistance(GlobalPosition);
+
+		if (MinDistanceToSnap < TrackDistance)
 		{
 			return false;
 		}
@@ -392,7 +394,7 @@ namespace ge
 			CorrectionalTurretTrackTangentialDirection = math::MVector3::GetInverse(CorrectionalTurretTrackTangentialDirection);
 		}
 
-		float TurretTrackCorrectionFactorDampening = (CorrectionalTurretTrackDistance < 1.0f ? CorrectionalTurretTrackDistance : 1.0f);
+		float TurretTrackCorrectionFactorDampening = CorrectionalTurretTrackDistance < 1.0f ? CorrectionalTurretTrackDistance : 1.0f;
 		math::MVector3 CorrectionalTurretTrackTangentialAcceleration = CorrectionalTurretTrackTangentialDirection * TurretTrackCorrectionFactor * TurretTrackCorrectionFactorDampening;
 		if (CorrectionalTurretTrackTangentialAcceleration.GetMagnitude() > 0.01f)
 		{
@@ -403,7 +405,6 @@ namespace ge
 		{
 			debug::Output(debug::EOutputType::Always, "Error: NavigatorTangentialVelocity for GPlanetNavigationComp_%s is invalid", this->GetCharName());
 		}
-
 
 		// Apply Input
 		float AccelerationMag = LocalHorizontalFrameAcceleration.GetMagnitude();

@@ -38,11 +38,11 @@ namespace ge
         math::MVector3 PlanetCenter = GetGlobalTransformData().Position;
         math::MVector3 LocalPlanetPosition = Position - PlanetCenter;
 
-        float DotProduct = -0.01f;
+        float DotProduct = 1.0f;
         for (GTurretTrackComp* TurretTrackComp : TurretTrackComps)
         {
             float NewDotProduct = math::MVector3::CalcDotProduct(LocalPlanetPosition.GetNormalized(), TurretTrackComp->GetAxis().GetNormalized());
-            if (std::abs(NewDotProduct) > DotProduct)
+            if (std::abs(NewDotProduct) < DotProduct)
             {
                 DotProduct = std::abs(NewDotProduct);
                 NearestTurretTrack = TurretTrackComp;
@@ -72,14 +72,27 @@ namespace ge
         {            
             return NearestTurretTrackComp->AttemptPlaceBlueyTurret(TurretType, Position);;
         }
-        case ETurretType::PinkyBlaster:
-        {
-            NearestTurretTrackComp->PlacePinkyTurret(TurretType, Position, DegreeSpeed, DegreeOffset);
-            return true;
-        }
         }
         
         return false;
+    }
+
+    void ADefenseForcePlanet::PlaceTurret(int TurretTrackIdx, ETurretType TurretType, float Radius, float DegreeAngle, float DegreeSpeed, float DegreeOffset)
+    {
+        if (TurretTrackIdx >= TurretTrackComps.size())
+        {
+            debug::Output(debug::EOutputType::Always, "Error: TurretTrackIdx_%d is outside TurretTrackComps range", TurretTrackIdx);
+            return;
+        }
+
+        switch (TurretType)
+        {
+        case ETurretType::PinkyBlaster:
+        {
+            TurretTrackComps[TurretTrackIdx]->PlacePinkyTurret(TurretType, Radius, DegreeAngle, DegreeSpeed, DegreeOffset);
+            break;
+        }
+        }
     }
 
     void ADefenseForcePlanet::SetGameEntityData(FGameEntityData GameEntityData)

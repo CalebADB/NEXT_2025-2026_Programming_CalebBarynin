@@ -1,7 +1,7 @@
 #ifndef _AACTOR_H
 #define _AACTOR_H
 
-#include <list>
+#include <vector>
 
 #include "GameEngine/Comp/Scene/SceneComp.h"
 
@@ -13,7 +13,7 @@ namespace ge
 
 	private:
 		AActor* Owner = nullptr;
-		std::list<AActor*> AttachedActors;
+		std::vector<AActor*> AttachedActors;
 
 		bool bIsPhysicalCompInPhysicsManager = false;
 
@@ -35,6 +35,7 @@ namespace ge
 		void DestroyAttachedActors();
 		bool DettachActor(AActor* Actor);
 		AActor* GetOwner() const;
+		const std::vector<AActor*>& GetAttachedActors() const;
 
 		bool GetPhysicalCompInPhysicsManager();
 		void SetPhysicalCompInPhysicsManager(bool bIsPhysicalCompInPhysicsManager);

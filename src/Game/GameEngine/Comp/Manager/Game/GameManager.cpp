@@ -275,7 +275,7 @@ namespace ge
 			bShouldSwitchLevels = false;
 		}
 
-		HandleLevelWaves(deltaTime);
+		HandleLevelPhases(deltaTime);
 	}
 
 	void GGameManagerComp::LoadLevel(EGameLevelType GameLevelTitle)
@@ -351,13 +351,13 @@ namespace ge
 		}
 
 	}
-	void GGameManagerComp::HandleLevelWaves(float deltaTime)
+	void GGameManagerComp::HandleLevelPhases(float deltaTime)
 	{
 		if (GameLevel == nullptr)
 		{
 			return;
 		}
 
-		GameLevel->HandleWave(deltaTime);
+		GameLevel->HandlePhase(deltaTime);
 	}
 }

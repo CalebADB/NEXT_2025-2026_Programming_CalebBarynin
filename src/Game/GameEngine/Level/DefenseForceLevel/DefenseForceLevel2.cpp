@@ -31,7 +31,7 @@ namespace ge
 
         GTurretTrackComp* TurretTrackComp = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp"));
         DefenseForcePlanet->AttachComp(DefenseForcePlanet, TurretTrackComp);
-        TurretTrackComp->Initialize(SurfaceRadius, math::MVector3::GetColorGold());
+        TurretTrackComp->Initialize(SurfaceRadius, math::MVector3::ForwardVector(), math::MVector3::GetColorGold());
         DefenseForcePlanet->TurretTrackComps.push_back(TurretTrackComp);
 
         // Bluey

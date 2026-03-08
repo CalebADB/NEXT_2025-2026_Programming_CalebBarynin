@@ -23,7 +23,7 @@ namespace ge
 	public:
 		ATurret* Turret = nullptr;
 
-		math::MQuaternion SphericalLocation = math::MQuaternion::Identity();
+		float AngularLocation = 0;
 		
 		math::MQuaternion RotationalOffset = math::MQuaternion::Identity();
 
@@ -41,6 +41,7 @@ namespace ge
 		math::MVector3 TrackOrigin = math::MVector3::UpVector();
 		math::MVector3 Axis = math::MVector3::ForwardVector();
 
+	public:
 		std::vector<FBlueyTurretTrackData> BlueyTurrets;
 		std::vector<FPinkyTurretTrackData> PinkyTurrets;
 
@@ -53,7 +54,7 @@ namespace ge
 
 		virtual void Begin();
 
-		void Initialize(float Radius, math::MVector3 Color);
+		void Initialize(float Radius, math::MVector3 Axis, math::MVector3 Color);
 
 	protected:
 		virtual void Update(float deltaTime);
@@ -64,7 +65,7 @@ namespace ge
 		math::MVector3 GetNearestBlueyTrackLocalPosition(math::MVector3 Position);
 		math::MVector3 GetNearestTrackLocalPosition(math::MVector3 Position);
 		bool AttemptPlaceBlueyTurret(ETurretType TurretType, math::MVector3 Position);
-		void PlacePinkyTurret(ETurretType TurretType, math::MVector3 Position, float DegreeSpeed = 0.0f, float DegreeOffset = 0.0f);
+		void PlacePinkyTurret(ETurretType TurretType, float Radius, float DegreeAngle, float DegreeSpeed = 0.0f, float DegreeOffset = 0.0f);
 
 	private:
 		void UpdateTurrets(float deltaTime);
