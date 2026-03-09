@@ -24,21 +24,21 @@ namespace ge
 		this->DefenseForcePlanet = DefenseForcePlanet;
 
 		PlanetNameTextComp->Initialize(
-			math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - Height - Spacing - Height - 20.0f - (Row * (Spacing + Height))), // Position
+			math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - Height - Spacing - Height - Spacing - Height - Spacing - Height - 20.0f - (Row * (Spacing + Height))), // Position
 			math::MVector2(NameTextLength, Height), // Size
 			GLUT_BITMAP_HELVETICA_12, 3, 12, 3, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 
 		PlanetLockedTextComp->Initialize(
-			math::MVector2(20.0f + NameTextLength + Spacing, APP_INIT_WINDOW_HEIGHT - Height - Spacing - Height - 20.0f - (Row * (Spacing + Height))), // Position
+			math::MVector2(20.0f + NameTextLength + Spacing, APP_INIT_WINDOW_HEIGHT - Height - Spacing - Height - Spacing - Height - Spacing - Height - 20.0f - (Row * (Spacing + Height))), // Position
 			math::MVector2(NameTextLength, Height), // Size
 			GLUT_BITMAP_HELVETICA_12, 3, 12, 3, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 
 		PlanetHealthBarComp->Initialize(
-			math::MVector2(20.0f + NameTextLength + Spacing, APP_INIT_WINDOW_HEIGHT - Height - Spacing - Height - 20.0f - (Row * (Spacing + Height))), // Position
+			math::MVector2(20.0f + NameTextLength + Spacing, APP_INIT_WINDOW_HEIGHT - Height - Spacing - Height - Spacing - Height - Spacing - Height - 20.0f - (Row * (Spacing + Height))), // Position
 			math::MVector2(HealthBarLength, Height), // Size
 			false, math::MVector3(0.8f, 0.4f, 0.0f), // Bar
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box

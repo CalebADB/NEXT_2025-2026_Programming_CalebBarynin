@@ -243,6 +243,16 @@ namespace ge
         }
     }
 
+    FDefenseForcePhaseData GGameLevel::GetDefenseForcePhaseData()
+    {
+        return DefenseForcePhaseDatas[PhaseIdx];
+    }
+
+    EDefenseForcePhaseStepType GGameLevel::GetDefenseForcePhaseStepType()
+    {
+        return DefenseForcePhaseStepType;
+    }
+
     void GGameLevel::InitializePhaseData()
     {
         

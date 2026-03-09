@@ -128,7 +128,6 @@
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
@@ -197,7 +196,6 @@
       <DebugInformationFormat>
       </DebugInformationFormat>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
@@ -266,7 +264,6 @@
       <DebugInformationFormat>
       </DebugInformationFormat>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
@@ -334,7 +331,6 @@
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;BUILD_PLATFORM_WINDOWS=1;BUILD_PLATFORM_APPLE=0;GL_SILENCE_DEPRECATION;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
@@ -433,8 +429,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Effect\ParticleEffect.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\EssentialShape\EssentialShape.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\OrbitingBody\OrbitingBody.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\BlueDefenseForcePlanet.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\BrownDefenseForcePlanet.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\DefenseForcePlanet.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\GreenDefenseForcePlanet.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\PurpleDefenseForcePlanet.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\Planet.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\SpherePlanet\OrbitingSpherePlanet.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\SpherePlanet\SpherePlanet.h" />
@@ -488,6 +487,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UICollectDefenseForceMoneyComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIDefenseForceInfoComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIDefenseForceLevelInfoComp.h" />
+    <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIDefenseForcePhaseInfoComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIDefenseForcePlanetInfoComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIWinScreenComp.h" />
     <ClInclude Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIBoxComp.h" />
@@ -533,8 +533,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Effect\ParticleEffect.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\EssentialShape\EssentialShape.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\OrbitingBody\OrbitingBody.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\BlueDefenseForcePlanet.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\BrownDefenseForcePlanet.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\DefenseForcePlanet.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\GreenDefenseForcePlanet.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\DefenseForcePlanet\PurpleDefenseForcePlanet.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\Planet.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\SpherePlanet\OrbitingSpherePlanet.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Actor\Planet\SpherePlanet\SpherePlanet.cpp" />
@@ -588,6 +591,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UICollectDefenseForceMoneyComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIDefenseForceInfoComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIDefenseForceLevelInfoComp.cpp" />
+    <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIDefenseForcePhaseInfoComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIDefenseForcePlanetInfoComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\DefenseForce\UIWinScreenComp.cpp" />
     <ClCompile Include="C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\src\Game\GameEngine\Comp\UI\Elements\UIBoxComp.cpp" />

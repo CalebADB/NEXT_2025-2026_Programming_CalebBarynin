@@ -47,13 +47,13 @@ namespace ge
         AttachComp(this, MeshComp);
     }
 
-    void GSphereShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    void GSphereShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
     {
         GShapeComp::Initialize(bIsVisible, Color);
 
         this->Radius = Radius;
 
-        ((GSphereMeshComp*) MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+        ((GSphereMeshComp*) MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChooseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
     }
 
     float GSphereShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
@@ -101,13 +101,13 @@ namespace ge
         AttachComp(this, MeshComp);
     }
 
-    void GCylinderShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    void GCylinderShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
     {
         GShapeComp::Initialize(bIsVisible, Color);
 
         this->Radius = Radius;
 
-        ((GCylinderMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+        ((GCylinderMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChooseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
     }
 
     float GCylinderShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
@@ -124,13 +124,13 @@ namespace ge
         AttachComp(this, MeshComp);
     }
 
-    void GConeShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    void GConeShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
     {
         GShapeComp::Initialize(bIsVisible, Color);
 
         this->Radius = Radius;
 
-        ((GConeMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+        ((GConeMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChooseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
     }
 
     float GConeShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)
@@ -147,13 +147,13 @@ namespace ge
         AttachComp(this, MeshComp);
     }
 
-    void GTorusShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    void GTorusShapeComp::Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
     {
         GShapeComp::Initialize(bIsVisible, Color);
 
         this->Radius = Radius;
 
-        ((GTorusMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChoseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
+        ((GTorusMeshComp*)MeshComp)->Initialize(Radius, Color, bIsOcclusionPermitted, bShouldChooseSlices, CustomLongitudeSliceCount, CustomLatitudeSliceCount);
     }
 
     float GTorusShapeComp::GetSignedDistanceFrom(math::MVector3 GlobalPosition)

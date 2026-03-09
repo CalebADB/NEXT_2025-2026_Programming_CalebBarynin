@@ -4,13 +4,13 @@
 
 namespace ge
 {
-    void GTorusMeshComp::Initialize(float Radius, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    void GTorusMeshComp::Initialize(float Radius, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
     {
         this->Radius = Radius;
 
         this->Color = Color;
 
-        this->bShouldChoseSlices = bShouldChoseSlices;
+        this->bShouldChooseSlices = bShouldChooseSlices;
         this->CustomLongitudeSliceCount = CustomLongitudeSliceCount;
         this->CustomLatitudeSliceCount = CustomLatitudeSliceCount;
         BuildRadialGrid();
@@ -61,15 +61,15 @@ namespace ge
     {
         RadialGrid.clear();
 
-        if (bShouldChoseSlices)
+        if (bShouldChooseSlices)
         {
             LongitudeSliceCount = CustomLongitudeSliceCount;
             LatitudeSliceCount = CustomLatitudeSliceCount;
         }
         else
         {
-            LongitudeSliceCount = (int)std::fmaxf(MinLongitudeSliceCount, (Radius * MinLongitudeSliceCount));
-            LatitudeSliceCount = (int)std::fmaxf(MinLatitudeSliceCount, (Radius * MinLatitudeSliceCount));;
+            LongitudeSliceCount = (int)std::fmaxf(MinLongitudeSliceCount, (Radius * MinLongitudeSliceCount / 2));
+            LatitudeSliceCount = (int)std::fmaxf(MinLatitudeSliceCount, (Radius * MinLatitudeSliceCount / 2));;
         }
         math::MQuaternion LongitudeSliceDisplacement = math::MQuaternion::FromEuler(math::MVector3(0, 2 * math::M_PI / LongitudeSliceCount, 0));
         math::MQuaternion LatitudeSliceDisplacement = math::MQuaternion::FromEuler(math::MVector3(math::M_PI / (LatitudeSliceCount + 1), 0, 0));
@@ -266,10 +266,26 @@ namespace ge
         ScreenSphereCenter.Y = Vertex1ScreenY;
         ScreenSphereCenter.Z = SphereZValue;
 
+
+        int TorusRightStrandMin = (LongitudeSliceCount * 0.25) - 4;
+        int TorusRightStrandMax = (LongitudeSliceCount * 0.25) + 4;
+        int TorusLeftStrandMin = (LongitudeSliceCount * 0.75) - 4;
+        int TorusLeftStrandMax = (LongitudeSliceCount * 0.75) + 4;
+
         if (bIsWireframe)
         {
             for (int StrandIdx = 0; StrandIdx < LongitudeSliceCount; StrandIdx++)
             {
+                bool bIsTorusSide = false;
+                if (((TorusRightStrandMin < StrandIdx) &&
+                    (TorusRightStrandMin < StrandIdx)) ||
+                    ((TorusRightStrandMin < StrandIdx) &&
+                        (TorusRightStrandMin < StrandIdx)))
+                {
+                    bIsTorusSide = true;
+                }
+
+
                 math::MVector3 LineColor = Color;
 
                 BuildSphereLineRenderDataBuffer(
@@ -281,6 +297,15 @@ namespace ge
 
                 for (int DegreeIdx = 0; DegreeIdx < LatitudeSliceCount - 1; DegreeIdx++)
                 {
+                    if (!bIsTorusSide)
+                    {
+                        if ((4 < DegreeIdx ) ||
+                            (DegreeIdx < LatitudeSliceCount - 1 - 4))
+                        {
+                            continue;
+                        }
+                    }
+
                     BuildSphereLineRenderDataBuffer(
                         SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx],
                         SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx + 1],
@@ -313,6 +338,13 @@ namespace ge
         {
             for (int StrandIdx = 0; StrandIdx < LongitudeSliceCount; StrandIdx++)
             {
+                bool bIsTorusSide = false;
+                if (((TorusRightStrandMin < StrandIdx) && (StrandIdx < TorusRightStrandMax)) ||
+                    ((TorusLeftStrandMin < StrandIdx) && (StrandIdx < TorusLeftStrandMax)))
+                {
+                    bIsTorusSide = true;
+                }
+
                 math::MVector3 LineColor = Color;
 
                 BuildSphereLineRenderDataBuffer(
@@ -324,6 +356,16 @@ namespace ge
 
                 for (int DegreeIdx = 0; DegreeIdx < LatitudeSliceCount - 1; DegreeIdx++)
                 {
+                    if (!bIsTorusSide)
+                    {
+                        continue;
+                        //if ((4 < DegreeIdx) ||
+                        //    (DegreeIdx < LatitudeSliceCount - 1 - 4))
+                        //{
+                        //    continue;
+                        //}
+                    }
+
                     BuildSphereTriRenderDataBuffer(
                         SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx],
                         SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx + 1],

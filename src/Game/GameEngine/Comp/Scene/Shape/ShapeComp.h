@@ -60,7 +60,7 @@ namespace ge
 			GShapeComp(Name)
 		{}
 		virtual void Begin();
-		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
+		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
 		
 	public:
 		float GetRadius() const { return Radius; }
@@ -102,7 +102,7 @@ namespace ge
 		{
 		}
 		virtual void Begin();
-		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
+		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
 
 	public:
 		float GetRadius() const { return Radius; }
@@ -123,7 +123,7 @@ namespace ge
 		{
 		}
 		virtual void Begin();
-		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
+		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
 
 	public:
 		float GetRadius() const { return Radius; }
@@ -144,7 +144,7 @@ namespace ge
 		{
 		}
 		virtual void Begin();
-		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
+		void Initialize(float Radius, bool bIsVisible, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
 
 	public:
 		float GetRadius() const { return Radius; }

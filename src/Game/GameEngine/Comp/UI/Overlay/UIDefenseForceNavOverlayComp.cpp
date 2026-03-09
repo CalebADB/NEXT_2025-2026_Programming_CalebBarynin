@@ -31,16 +31,16 @@ namespace ge
 		UIComps.push_back(LevelInfoComp);
 	}
 
-	void GUIDefenseForceNavOverlayComp::Initialize(AMrBluey* MrBluey)
+	void GUIDefenseForceNavOverlayComp::Initialize(AMrBluey* MrBluey, GGameLevel* GameLevel)
 	{
 		DebugLogComp->Initialize();
 
 		MoneyTextComp->Initialize(MrBluey);
 		FuelScalarBarComp->Initialize(MrBluey);
 
-		DefenseForceInfoComp->Initialize(MrBluey);
+		DefenseForceInfoComp->Initialize(MrBluey, GameLevel);
 
-		LevelInfoComp->Initialize(MrBluey);
+		LevelInfoComp->Initialize(MrBluey, GameLevel);
 	}
 
 	void GUIDefenseForceNavOverlayComp::AddPlanetInfoComp(ADefenseForcePlanet* DefenseForcePlanet)

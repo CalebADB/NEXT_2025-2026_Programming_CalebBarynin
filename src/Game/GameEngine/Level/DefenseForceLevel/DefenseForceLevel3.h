@@ -10,12 +10,17 @@
 #include "GameEngine/Actor/Player/Player.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
 #include "GameEngine/Comp/UI/Overlay/UIOverlayComp.h"
+#include "GameEngine/Actor/Planet/DefenseForcePlanet/PurpleDefenseForcePlanet.h"
+#include "GameEngine/Actor/Planet/DefenseForcePlanet/BrownDefenseForcePlanet.h"
+#include "GameEngine/Actor/Turret/PinkyBlasterTurret.h"
 
 namespace ge
 {
 	class GDefenseForceLevel3 : public GGameLevel
 	{
 	private:
+		APurpleDefenseForcePlanet* PurpleDefenseForcePlanet = nullptr;
+		ABrownDefenseForcePlanet* BrownDefenseForcePlanet = nullptr;
 
 	public:
 		GDefenseForceLevel3(const std::string& Name)

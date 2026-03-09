@@ -45,7 +45,7 @@ namespace ge
         MrBluey->PlayerBuildingArmComp->UnlockDefenseForcePlanet(BrownDefenseForcePlanet);
 
         GUIDefenseForceNavOverlayComp* UIDefenseForceNavOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceNavOverlayComp>("DefenseForceNavOverlayComp");
-        UIDefenseForceNavOverlayComp->Initialize(MrBluey);
+        UIDefenseForceNavOverlayComp->Initialize(MrBluey, this);
         UIPassiveOverlayComp = UIDefenseForceNavOverlayComp;
 
         UIDefenseForceNavOverlayComp->AddPlanetInfoComp(BrownDefenseForcePlanet);

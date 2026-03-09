@@ -28,7 +28,7 @@ namespace ge
         AMrBluey* MrBluey = BuildMrBluey(GameData, math::MVector3::ZeroVector());
 
         GUIDefenseForceNavOverlayComp* UIDefenseForceNavOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceNavOverlayComp>("DefenseForceNavOverlayComp");
-        UIDefenseForceNavOverlayComp->Initialize(MrBluey);
+        UIDefenseForceNavOverlayComp->Initialize(MrBluey, this);
         UIPassiveOverlayComp = UIDefenseForceNavOverlayComp;
 
         GUIDefenseForceMenuOverlayComp* UIDefenseForceMenuOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceMenuOverlayComp>("UIDefenseForceMenuOverlayComp");

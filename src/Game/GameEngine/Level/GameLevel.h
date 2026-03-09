@@ -80,6 +80,9 @@ namespace ge
 
 		void HandlePhase(float deltaTime);
 
+		FDefenseForcePhaseData GetDefenseForcePhaseData();
+		EDefenseForcePhaseStepType GetDefenseForcePhaseStepType();
+
 	protected:
 		virtual void InitializePhaseData();
 		virtual void BuildPhase();

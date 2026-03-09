@@ -4,13 +4,13 @@
 
 namespace ge
 {
-    void GConeMeshComp::Initialize(float Radius, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
+    void GConeMeshComp::Initialize(float Radius, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices, int CustomLongitudeSliceCount, int CustomLatitudeSliceCount)
     {
         this->Radius = Radius;
 
         this->Color = Color;
 
-        this->bShouldChoseSlices = bShouldChoseSlices;
+        this->bShouldChooseSlices = bShouldChooseSlices;
         this->CustomLongitudeSliceCount = CustomLongitudeSliceCount;
         this->CustomLatitudeSliceCount = CustomLatitudeSliceCount;
         BuildRadialGrid();
@@ -61,7 +61,7 @@ namespace ge
     {
         RadialGrid.clear();
 
-        if (bShouldChoseSlices)
+        if (bShouldChooseSlices)
         {
             LongitudeSliceCount = CustomLongitudeSliceCount;
             LatitudeSliceCount = CustomLatitudeSliceCount;

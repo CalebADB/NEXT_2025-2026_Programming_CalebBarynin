@@ -22,48 +22,21 @@ namespace ge
 {
     void GDefenseForceLevel3::Initialize(GGameData* GameData)
     {
+        GGameLevel::Initialize(GameData);
+
         bIsDefenseForceLevel = true;
 
-        float SurfaceRadius = 19.0f;
-        ADefenseForcePlanet* DefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 1.0f, 20.0f), math::MQuaternion::Identity());
-        DefenseForcePlanet->Initialize("Brown Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorGold());
+        PurpleDefenseForcePlanet = GAMEWORLD->SpawnActor<APurpleDefenseForcePlanet>(std::string("PurpleDefenseForcePlanet"), GAMEWORLD, math::MVector3(0.0f, 1.0f, 30.0f), math::MQuaternion::Identity());
+        PurpleDefenseForcePlanet->Initialize();
 
-        GTurretTrackComp* TurretTrackComp1 = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp"));
-        DefenseForcePlanet->AttachComp(DefenseForcePlanet, TurretTrackComp1);
-        TurretTrackComp1->Initialize(SurfaceRadius, math::MVector3::ForwardVector(), math::MVector3::GetColorGold());
-        DefenseForcePlanet->TurretTrackComps.push_back(TurretTrackComp1);
-
-        // Bluey
-        //BrownDefenseForcePlanet->AttemptPlaceTurret(ETurretType::BlueyBlaster, math::MVector3(5.0f, 2.0f, 0.0f));
-        // Shotgun
-        // Spray
-        // Laser
-
-        // Pink
-        int PinkyBlasterTurretCount = 9;
-        for (int Idx = 0; Idx < PinkyBlasterTurretCount; Idx++)
-        {
-            float Radius = 50.0f;
-            if (Idx % 2) Radius = 25.0f;
-            if (Idx % 3) Radius = 35.0f;
-
-            DefenseForcePlanet->AttemptPlaceTurret(ETurretType::PinkyBlaster,
-                math::MVector3::UpVector().GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::ForwardVector(), Idx * (math::M_DEG360 / PinkyBlasterTurretCount))) * Radius,
-                10.0f, -45.0f);
-        }
-        // Wall Turrets
-        // Canon 
-
+        BrownDefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("BrownDefenseForcePlanet"), GAMEWORLD, math::MVector3(30.0f, 25.0f, 70.0f), math::MQuaternion::Identity());
+        BrownDefenseForcePlanet->Initialize();
 
         AMrBluey* MrBluey = BuildMrBluey(GameData, math::MVector3(10.0f, 10.0f, 10.0f));
-        MrBluey->PlayerBuildingArmComp->UnlockDefenseForcePlanet(DefenseForcePlanet);
-
-        APlanetStore* PlanetStore = GAMEWORLD->SpawnActor<APlanetStore>(std::string("PlanetStore"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 0.0f), math::MQuaternion::Identity());
-        PlanetStore->Initialize(MrBluey->GetName(), DefenseForcePlanet, math::MVector3::BackwardVector(), 2.0f);
-        MrBluey->AddPlanetStore(PlanetStore);
+        MrBluey->PlayerBuildingArmComp->UnlockDefenseForcePlanet(PurpleDefenseForcePlanet);
 
         GUIDefenseForceNavOverlayComp* UIDefenseForceNavOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceNavOverlayComp>("DefenseForceNavOverlayComp");
-        UIDefenseForceNavOverlayComp->Initialize(MrBluey);
+        UIDefenseForceNavOverlayComp->Initialize(MrBluey, this);
         UIPassiveOverlayComp = UIDefenseForceNavOverlayComp;
 
         GUIDefenseForceMenuOverlayComp* UIDefenseForceMenuOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceMenuOverlayComp>("UIDefenseForceMenuOverlayComp");
@@ -71,7 +44,7 @@ namespace ge
             MrBluey,
             LevelSelectButtonCompMap[EGameLevelType::TitleMenu],
             LevelSelectButtonCompMap[EGameLevelType::StoreMenu],
-            LevelSelectButtonCompMap[EGameLevelType::DefenseForceLevel3]
+            LevelSelectButtonCompMap[EGameLevelType::DefenseForceLevel1]
         );
         UIInteractiveOverlayComp = UIDefenseForceMenuOverlayComp;
     }

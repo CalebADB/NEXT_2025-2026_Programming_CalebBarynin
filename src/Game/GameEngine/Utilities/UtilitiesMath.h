@@ -93,13 +93,20 @@ namespace ge
             static MVector3 GetColorWinBackground() { return GetColorGold(); }
             static MVector3 GetColorWinBackgroundBorder() { return GetColorDarkGold(); }
 
+            //Bluey
             static MVector3 GetColorMrBluey() { return MVector3::GetColorRGB(4, 106, 150); }
             static MVector3 GetColorBlueyBullet() { return MVector3::GetColorRGB(0, 190, 220); }
             static MVector3 GetColorBlueyBlaster() { return MVector3::GetColorRGB(30, 30, 100); }
             static MVector3 GetColorBlueyGrey() { return MVector3::GetColorRGB(110, 120, 240); }
 
+            static MVector3 GetColorBluePlanet() { return MVector3::GetColorRGB(60, 80, 220); }
+            static MVector3 GetColorGreenPlanet() { return MVector3::GetColorRGB(10, 220, 160); }
+            static MVector3 GetColorPurplePlanet() { return MVector3::GetColorRGB(120, 60, 240); }
+            static MVector3 GetColorBrownPlanet() { return MVector3::GetColorRGB(148, 53, 173); }
+
             static MVector3 GetColorBlueyStore() { return MVector3::GetColorRGB(40, 150, 200); }
 
+            //Pinky
             static MVector3 GetColorDrPinky() { return MVector3::GetColorRGB(150, 106, 4); }
             static MVector3 GetColorPinkyBullet() { return MVector3::GetColorRGB(220, 150, 60); }
             static MVector3 GetColorPinkyBlaster() { return MVector3::GetColorRGB(100, 30, 30); }

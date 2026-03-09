@@ -10,7 +10,7 @@
 #include "GameEngine/Actor/Player/Player.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
 #include "GameEngine/Comp/UI/Overlay/UIOverlayComp.h"
-#include "GameEngine/Actor/Planet/DefenseForcePlanet/BrownDefenseForcePlanet.h"
+#include "GameEngine/Actor/Planet/DefenseForcePlanet/BlueDefenseForcePlanet.h"
 #include "GameEngine/Actor/Turret/PinkyBlasterTurret.h"
 
 namespace ge
@@ -18,7 +18,7 @@ namespace ge
 	class GDefenseForceLevel1 : public GGameLevel
 	{
 	private:
-		ABrownDefenseForcePlanet* BrownDefenseForcePlanet = nullptr;
+		ABlueDefenseForcePlanet* BlueDefenseForcePlanet = nullptr;
 
 	public:
 		GDefenseForceLevel1(const std::string& Name)

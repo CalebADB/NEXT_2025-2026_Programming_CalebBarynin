@@ -18,7 +18,7 @@ namespace ge
 		float Radius = 1.0f;
 		math::MVector3 Color = math::MVector3(1, 0, 1);
 
-		bool bShouldChoseSlices = false;
+		bool bShouldChooseSlices = false;
 		int CustomLongitudeSliceCount = 0;
 		int CustomLatitudeSliceCount = 0;
 
@@ -54,7 +54,7 @@ namespace ge
 		{
 		};
 
-		void Initialize(float Radius, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChoseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
+		void Initialize(float Radius, math::MVector3 Color, bool bIsOcclusionPermitted, bool bShouldChooseSlices = false, int CustomLongitudeSliceCount = 0, int CustomLatitudeSliceCount = 0);
 		virtual void Destroy();
 
 	protected:

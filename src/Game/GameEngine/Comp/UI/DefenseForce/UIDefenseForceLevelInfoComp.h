@@ -5,6 +5,7 @@
 
 #include "GameEngine/Comp/UI/Elements/UITextComp.h"
 #include "GameEngine/Actor/Player/MrBluey.h"
+#include "GameEngine/Level/GameLevel.h"
 
 namespace ge
 {
@@ -14,6 +15,7 @@ namespace ge
 		GUITextComp* TextComp = nullptr;
 
 		AMrBluey* MrBluey = nullptr;
+		GGameLevel* GameLevel = nullptr;
 		float Spacing = 20.0f;
 		float Height = 60.0f;
 		float Width = 150.0f;
@@ -25,13 +27,11 @@ namespace ge
 		}
 
 		virtual void Begin();
-		void Initialize(AMrBluey* MrBluey);
+		void Initialize(AMrBluey* MrBluey, GGameLevel* GameLevel);
 
 		virtual void UpdateUI();
 		virtual void RenderUI();		
 
-	public:
-		void SetValues(int Par, int ThrowCount, float GameTime, float GoalTime);
 	};
 };
 

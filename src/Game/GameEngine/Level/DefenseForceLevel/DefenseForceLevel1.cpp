@@ -27,14 +27,14 @@ namespace ge
 
         bIsDefenseForceLevel = true;
 
-        BrownDefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("DefenseForcePlanet1"), GAMEWORLD, math::MVector3(0.0f, 1.0f, 20.0f), math::MQuaternion::Identity());
-        BrownDefenseForcePlanet->Initialize();
+        BlueDefenseForcePlanet = GAMEWORLD->SpawnActor<ABlueDefenseForcePlanet>(std::string("BlueDefenseForcePlanet"), GAMEWORLD, math::MVector3(0.0f, 1.0f, 20.0f), math::MQuaternion::Identity());
+        BlueDefenseForcePlanet->Initialize();
 
         AMrBluey* MrBluey = BuildMrBluey(GameData, math::MVector3(10.0f, 10.0f, 10.0f));
-        MrBluey->PlayerBuildingArmComp->UnlockDefenseForcePlanet(BrownDefenseForcePlanet);
+        MrBluey->PlayerBuildingArmComp->UnlockDefenseForcePlanet(BlueDefenseForcePlanet);
 
         GUIDefenseForceNavOverlayComp* UIDefenseForceNavOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceNavOverlayComp>("DefenseForceNavOverlayComp");
-        UIDefenseForceNavOverlayComp->Initialize(MrBluey);
+        UIDefenseForceNavOverlayComp->Initialize(MrBluey, this);
         UIPassiveOverlayComp = UIDefenseForceNavOverlayComp;
 
         GUIDefenseForceMenuOverlayComp* UIDefenseForceMenuOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceMenuOverlayComp>("UIDefenseForceMenuOverlayComp");
@@ -61,8 +61,8 @@ namespace ge
 
         FDefenseForcePhaseData DefenseForcePhaseData2;
 
-        DefenseForcePhaseData2.PreceedingTime = 1.0f;
-        DefenseForcePhaseData2.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
+        DefenseForcePhaseData2.PreceedingTime = 10.0f;
+        DefenseForcePhaseData2.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::Timed);
         DefenseForcePhaseData2.AllottedTime = 10.0f;
         DefenseForcePhaseData2.ProceedingTime = 5.0f;
 
@@ -104,13 +104,13 @@ namespace ge
                 float Radius = 20.0f;
                 //if (Idx % 2) Radius = 25.0f;
 
-                BrownDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
+                BlueDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
                     10.0f, -35.0f);
             }
 
             int NumMrPinkyTargetActors = 0;
-            for (GTurretTrackComp* TurretTrackComp : BrownDefenseForcePlanet->TurretTrackComps)
+            for (GTurretTrackComp* TurretTrackComp : BlueDefenseForcePlanet->TurretTrackComps)
             {
                 for (FPinkyTurretTrackData PinkyTurretTrackData : TurretTrackComp->PinkyTurrets)
                 {
@@ -132,13 +132,13 @@ namespace ge
             {
                 float Radius = 20.0f;
 
-                BrownDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
+                BlueDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
                     10.0f, -35.0f);
             }
 
             APlanetStore* PlanetStore = GAMEWORLD->SpawnActor<APlanetStore>(std::string("PlanetStore"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 0.0f), math::MQuaternion::Identity());
-            PlanetStore->Initialize(Player->GetName(), BrownDefenseForcePlanet, math::MVector3::BackwardVector(), 2.0f);
+            PlanetStore->Initialize(Player->GetName(), BlueDefenseForcePlanet, math::MVector3::BackwardVector(), 2.0f);
 
             if (Player == nullptr)
             {
@@ -166,7 +166,7 @@ namespace ge
                 float Radius = 20.0f;
                 //if (Idx % 2) Radius = 25.0f;
 
-                BrownDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
+                BlueDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
                     10.0f, -35.0f);
             }
@@ -178,13 +178,13 @@ namespace ge
                 float Radius = 20.0f;
                 if (Idx % 2) Radius = 25.0f;
 
-                BrownDefenseForcePlanet->PlaceTurret(1, ETurretType::PinkyBlaster, Radius,
+                BlueDefenseForcePlanet->PlaceTurret(1, ETurretType::PinkyBlaster, Radius,
                     (Idx * (math::M_DEG360 / Track1PinkyBlasterTurretCount)) + (math::M_DEG360 / (2 * Track1PinkyBlasterTurretCount)),
                     10.0f, -35.0f);
             }
 
             int NumMrPinkyTargetActors = 0;
-            for (GTurretTrackComp* TurretTrackComp : BrownDefenseForcePlanet->TurretTrackComps)
+            for (GTurretTrackComp* TurretTrackComp : BlueDefenseForcePlanet->TurretTrackComps)
             {
                 for (FPinkyTurretTrackData PinkyTurretTrackData : TurretTrackComp->PinkyTurrets)
                 {
@@ -207,7 +207,7 @@ namespace ge
 
         DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors = 0;
 
-        const std::vector<AActor*>& BrownDefenseForcePlanetAttachedActors = BrownDefenseForcePlanet->GetAttachedActors();
+        const std::vector<AActor*>& BrownDefenseForcePlanetAttachedActors = BlueDefenseForcePlanet->GetAttachedActors();
 
         for (AActor* AttachedActor : BrownDefenseForcePlanetAttachedActors)
         {

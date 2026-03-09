@@ -8,6 +8,7 @@
 #include "GameEngine/Comp/UI/DefenseForce/UIDefenseForceInfoComp.h"
 #include "GameEngine/Comp/UI/DefenseForce/UIDefenseForceLevelInfoComp.h"
 #include "GameEngine/Actor/Player/MrBluey.h"
+#include "GameEngine/Level/GameLevel.h"
 #include "GameEngine/Actor/Planet/DefenseForcePlanet/DefenseForcePlanet.h"
 
 
@@ -32,7 +33,7 @@ namespace ge
 
 		virtual void Begin();
 
-		void Initialize(AMrBluey* MrBluey);
+		void Initialize(AMrBluey* MrBluey, GGameLevel* GameLevel);
 
 	public:
 		void AddPlanetInfoComp(ADefenseForcePlanet* DefenseForcePlanet);

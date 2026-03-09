@@ -12,7 +12,7 @@ namespace ge
 		AttachComp(this, TextComp);
 
 	}
-	void GUIDefenseForceLevelInfoComp::Initialize(AMrBluey* MrBluey)
+	void GUIDefenseForceLevelInfoComp::Initialize(AMrBluey* MrBluey, GGameLevel* GameLevel)
 	{
 		this->MrBluey = MrBluey;
 
@@ -34,22 +34,11 @@ namespace ge
 	{
 		GUIComp::UpdateUI();
 
-		SetValues(0, 0, 0.0f, 0.0f);
 	}
 	void GUIDefenseForceLevelInfoComp::RenderUI()
 	{
 		GUIComp::RenderUI();
 
 		//TextComp->RenderUI();
-	}
-	void GUIDefenseForceLevelInfoComp::SetValues(int Par, int ThrowCount, float GameTime, float GoalTime)
-	{
-		TextComp->SetParamText(
-			{
-				{std::to_string(Par), std::to_string(ThrowCount)},
-				{std::to_string((int) GameTime), std::to_string((int)GoalTime)}
-			}
-		);
-
 	}
 }
