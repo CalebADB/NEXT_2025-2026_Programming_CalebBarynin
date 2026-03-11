@@ -6,7 +6,7 @@ namespace ge
 {
     void ABlueDefenseForcePlanet::Begin()
     {
-        ASpherePlanet::Begin();
+        ADefenseForcePlanet::Begin();
 
     }
 
@@ -19,11 +19,6 @@ namespace ge
         AttachComp(this, TurretTrackComp1);
         TurretTrackComp1->Initialize(SurfaceRadius, math::MVector3::ForwardVector(), math::MVector3::GetColorGold());
         TurretTrackComps.push_back(TurretTrackComp1);
-
-        GTurretTrackComp* TurretTrackComp2 = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp2"));
-        AttachComp(this, TurretTrackComp2);
-        TurretTrackComp2->Initialize(SurfaceRadius, math::MVector3::RightVector(), math::MVector3::GetColorGold());
-        TurretTrackComps.push_back(TurretTrackComp2);
     }
 
     void ABlueDefenseForcePlanet::Update(float deltaTime)

@@ -267,24 +267,15 @@ namespace ge
         ScreenSphereCenter.Z = SphereZValue;
 
 
-        int TorusRightStrandMin = (LongitudeSliceCount * 0.25) - 4;
-        int TorusRightStrandMax = (LongitudeSliceCount * 0.25) + 4;
-        int TorusLeftStrandMin = (LongitudeSliceCount * 0.75) - 4;
-        int TorusLeftStrandMax = (LongitudeSliceCount * 0.75) + 4;
+        int TorusRightStrandMin = (LongitudeSliceCount * 0.25) - 6;
+        int TorusRightStrandMax = (LongitudeSliceCount * 0.25) + 6;
+        int TorusLeftStrandMin = (LongitudeSliceCount * 0.75) - 6;
+        int TorusLeftStrandMax = (LongitudeSliceCount * 0.75) + 6;
 
         if (bIsWireframe)
         {
             for (int StrandIdx = 0; StrandIdx < LongitudeSliceCount; StrandIdx++)
             {
-                bool bIsTorusSide = false;
-                if (((TorusRightStrandMin < StrandIdx) &&
-                    (TorusRightStrandMin < StrandIdx)) ||
-                    ((TorusRightStrandMin < StrandIdx) &&
-                        (TorusRightStrandMin < StrandIdx)))
-                {
-                    bIsTorusSide = true;
-                }
-
 
                 math::MVector3 LineColor = Color;
 
@@ -297,15 +288,6 @@ namespace ge
 
                 for (int DegreeIdx = 0; DegreeIdx < LatitudeSliceCount - 1; DegreeIdx++)
                 {
-                    if (!bIsTorusSide)
-                    {
-                        if ((4 < DegreeIdx ) ||
-                            (DegreeIdx < LatitudeSliceCount - 1 - 4))
-                        {
-                            continue;
-                        }
-                    }
-
                     BuildSphereLineRenderDataBuffer(
                         SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx],
                         SphereCenter + DisplacementGrid[StrandIdx][DegreeIdx + 1],
@@ -358,12 +340,10 @@ namespace ge
                 {
                     if (!bIsTorusSide)
                     {
-                        continue;
-                        //if ((4 < DegreeIdx) ||
-                        //    (DegreeIdx < LatitudeSliceCount - 1 - 4))
-                        //{
-                        //    continue;
-                        //}
+                        if (!((DegreeIdx < 4) || (DegreeIdx > LatitudeSliceCount - 1 - 4)))
+                        {
+                            continue;
+                        }
                     }
 
                     BuildSphereTriRenderDataBuffer(

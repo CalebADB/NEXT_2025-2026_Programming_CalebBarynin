@@ -6,7 +6,7 @@ namespace ge
 {
     void ABrownDefenseForcePlanet::Begin()
     {
-        ASpherePlanet::Begin();
+        ADefenseForcePlanet::Begin();
 
     }
 

@@ -37,6 +37,8 @@ namespace ge
         UIDefenseForceNavOverlayComp->Initialize(MrBluey, this);
         UIPassiveOverlayComp = UIDefenseForceNavOverlayComp;
 
+        UIDefenseForceNavOverlayComp->AddPlanetInfoComp(BlueDefenseForcePlanet);
+
         GUIDefenseForceMenuOverlayComp* UIDefenseForceMenuOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceMenuOverlayComp>("UIDefenseForceMenuOverlayComp");
         UIDefenseForceMenuOverlayComp->Initialize(
             MrBluey,
@@ -54,35 +56,47 @@ namespace ge
         FDefenseForcePhaseData DefenseForcePhaseData1;
 
         DefenseForcePhaseData1.PreceedingTime = 2.0f;
+        DefenseForcePhaseData1.PreceedingBaseText = { "PreceedingBaseText" };
         DefenseForcePhaseData1.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
+        DefenseForcePhaseData1.ActiveBaseText = { "ActiveBaseText" };
         DefenseForcePhaseData1.ProceedingTime = 1.0f;
+        DefenseForcePhaseData1.ProceedingBaseText = { "ProceedingBaseText" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData1);
 
         FDefenseForcePhaseData DefenseForcePhaseData2;
 
         DefenseForcePhaseData2.PreceedingTime = 10.0f;
+        DefenseForcePhaseData2.PreceedingBaseText = { "PreceedingBaseText" };
         DefenseForcePhaseData2.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::Timed);
         DefenseForcePhaseData2.AllottedTime = 10.0f;
+        DefenseForcePhaseData2.ActiveBaseText = { "ActiveBaseText" };
         DefenseForcePhaseData2.ProceedingTime = 5.0f;
+        DefenseForcePhaseData2.ProceedingBaseText = { "ProceedingBaseText" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData2);
 
         FDefenseForcePhaseData DefenseForcePhaseData3;
 
         DefenseForcePhaseData3.PreceedingTime = 2.0f;
+        DefenseForcePhaseData3.PreceedingBaseText = { "PreceedingBaseText" };
         DefenseForcePhaseData3.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
-        DefenseForcePhaseData3.AllottedTime = 10.0f;
+        DefenseForcePhaseData3.ActiveBaseText = { "ActiveBaseText" };
         DefenseForcePhaseData3.ProceedingTime = 5.0f;
+        DefenseForcePhaseData3.ProceedingBaseText = { "ProceedingBaseText" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData3);
 
         FDefenseForcePhaseData DefenseForcePhaseData4;
 
         DefenseForcePhaseData4.PreceedingTime = 2.0f;
+        DefenseForcePhaseData4.PreceedingBaseText = { "PreceedingBaseText" };
         DefenseForcePhaseData4.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::Timed);
         DefenseForcePhaseData4.AllottedTime = 60.0f;
+        DefenseForcePhaseData4.ActiveBaseText = { "ActiveBaseText" };
         DefenseForcePhaseData4.ProceedingTime = 5.0f;
+        DefenseForcePhaseData4.ProceedingBaseText = { "ProceedingBaseText" };
+
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData4);
 
@@ -97,6 +111,8 @@ namespace ge
         {
         case 0:
         {
+            BlueDefenseForcePlanet->UnlockPlanet();
+
             // Pink
             int Track0PinkyBlasterTurretCount = 2;
             for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
@@ -168,18 +184,6 @@ namespace ge
 
                 BlueDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
-                    10.0f, -35.0f);
-            }
-
-            // Pink
-            int Track1PinkyBlasterTurretCount = 6;
-            for (int Idx = 0; Idx < Track1PinkyBlasterTurretCount; Idx++)
-            {
-                float Radius = 20.0f;
-                if (Idx % 2) Radius = 25.0f;
-
-                BlueDefenseForcePlanet->PlaceTurret(1, ETurretType::PinkyBlaster, Radius,
-                    (Idx * (math::M_DEG360 / Track1PinkyBlasterTurretCount)) + (math::M_DEG360 / (2 * Track1PinkyBlasterTurretCount)),
                     10.0f, -35.0f);
             }
 

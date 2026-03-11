@@ -8,9 +8,6 @@ namespace ge
 	{
 		GUIComp::Begin();
 
-		BoxComp = GAMEWORLD->NewComp<GUIBoxComp>("BoxComp");
-		AttachComp(this, TextComp);
-
 		TextComp = GAMEWORLD->NewComp<GUITextComp>("TextComp");
 		AttachComp(this, TextComp);
 
@@ -20,22 +17,16 @@ namespace ge
 		this->MrBluey = MrBluey;
 		this->GameLevel = GameLevel;
 
-		BoxComp->Initialize(
-			Position, // Position
-			Size, // Size
-			false, 3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
-		);
-
 		TextComp->Initialize(
 			Position, // Position
 			Size, // Size
-			GLUT_BITMAP_HELVETICA_18, 6, 16, 5, // Text
+			GLUT_BITMAP_HELVETICA_12, 6, 16, 5, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 
 		TextComp->SetBaseText(
 			{ 
-				{"Level: "} ,
+				{""} ,
 				{""}
 			}
 		);
@@ -43,6 +34,38 @@ namespace ge
 	void GUIDefenseForcePhaseInfoComp::UpdateUI()
 	{
 		GUIComp::UpdateUI();
+
+		switch (GameLevel->GetDefenseForcePhaseStepType())
+		{
+		case EDefenseForcePhaseStepType::Preceeding:
+		{
+			TextComp->SetParamText(
+				{ 
+					GameLevel->GetDefenseForcePhaseData().PreceedingBaseText, 
+					{"Debug1"} 
+				});
+			break;
+		}
+		case EDefenseForcePhaseStepType::Active:
+		{
+			TextComp->SetParamText(
+				{
+					GameLevel->GetDefenseForcePhaseData().ActiveBaseText,
+					{"Debug2"}
+				});
+			break;
+		}
+		case EDefenseForcePhaseStepType::Proceeding:
+		{
+			TextComp->SetParamText(
+				{
+					GameLevel->GetDefenseForcePhaseData().ProceedingBaseText,
+					{"Debug3"}
+				});
+			break;
+		}
+
+		}
 	}
 	void GUIDefenseForcePhaseInfoComp::RenderUI()
 	{

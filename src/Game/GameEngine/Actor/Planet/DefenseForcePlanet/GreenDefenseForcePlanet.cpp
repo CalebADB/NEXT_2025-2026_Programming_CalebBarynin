@@ -6,7 +6,7 @@ namespace ge
 {
     void AGreenDefenseForcePlanet::Begin()
     {
-        ASpherePlanet::Begin();
+        ADefenseForcePlanet::Begin();
 
     }
 

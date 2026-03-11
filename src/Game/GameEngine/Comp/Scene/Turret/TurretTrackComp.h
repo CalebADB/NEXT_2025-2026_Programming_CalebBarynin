@@ -36,7 +36,7 @@ namespace ge
 	private:
 		GTorusShapeComp* TorusShapeComp = nullptr;
 		float Radius = 0.0f;
-		float PlanetDisplacement = 0.2f;
+		float PlanetDisplacement = 0.5f;
 
 		math::MVector3 TrackOrigin = math::MVector3::UpVector();
 		math::MVector3 Axis = math::MVector3::ForwardVector();

@@ -39,6 +39,9 @@ namespace ge
         UIDefenseForceNavOverlayComp->Initialize(MrBluey, this);
         UIPassiveOverlayComp = UIDefenseForceNavOverlayComp;
 
+        UIDefenseForceNavOverlayComp->AddPlanetInfoComp(PurpleDefenseForcePlanet);
+        UIDefenseForceNavOverlayComp->AddPlanetInfoComp(BrownDefenseForcePlanet);
+
         GUIDefenseForceMenuOverlayComp* UIDefenseForceMenuOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceMenuOverlayComp>("UIDefenseForceMenuOverlayComp");
         UIDefenseForceMenuOverlayComp->Initialize(
             MrBluey,

@@ -12,7 +12,6 @@ namespace ge
 	class GUIDefenseForcePhaseInfoComp : public GUIComp
 	{
 	private:
-		GUIBoxComp* BoxComp = nullptr;
 		GUITextComp* TextComp = nullptr;
 
 		AMrBluey* MrBluey = nullptr;

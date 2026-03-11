@@ -53,6 +53,7 @@ namespace ge
 	{
 		GUIComp::UpdateUI();
 
+		DefenseForcePhaseInfoComp->UpdateUI();
 		MrBlueyHealthBarComp->SetScalar(0.6f / 1.0f);
 	}
 

@@ -14,7 +14,7 @@ namespace ge
 
 	void GUIDebugLogComp::Initialize()
 	{
-		math::MVector2 DebugPosition = math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - 90.0f);
+		math::MVector2 DebugPosition = math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - 180.0f);
 		GUIComp::Initialize(DebugPosition);
 
 		LogTextComp->Initialize(DebugPosition, MaxDebugLogLines);

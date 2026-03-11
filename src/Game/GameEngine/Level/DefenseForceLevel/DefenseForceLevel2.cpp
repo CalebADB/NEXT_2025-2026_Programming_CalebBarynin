@@ -36,6 +36,8 @@ namespace ge
         UIDefenseForceNavOverlayComp->Initialize(MrBluey, this);
         UIPassiveOverlayComp = UIDefenseForceNavOverlayComp;
 
+        UIDefenseForceNavOverlayComp->AddPlanetInfoComp(GreenDefenseForcePlanet);
+
         GUIDefenseForceMenuOverlayComp* UIDefenseForceMenuOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceMenuOverlayComp>("UIDefenseForceMenuOverlayComp");
         UIDefenseForceMenuOverlayComp->Initialize(
             MrBluey,
@@ -84,8 +86,6 @@ namespace ge
         DefenseForcePhaseData4.ProceedingTime = 5.0f;
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData4);
-
-
     }
 
     void GDefenseForceLevel2::BuildPhase()
