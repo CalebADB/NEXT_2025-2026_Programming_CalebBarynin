@@ -51,4 +51,144 @@ namespace ge
         );
         UIInteractiveOverlayComp = UIDefenseForceMenuOverlayComp;
     }
+
+    void GDefenseForceLevel3::InitializePhaseData()
+    {
+        GGameLevel::InitializePhaseData();
+
+        FDefenseForcePhaseData DefenseForcePhaseData1;
+
+        DefenseForcePhaseData1.PreceedingTime = 5.0f;
+        DefenseForcePhaseData1.PreceedingBaseText = { "We must defend against Dr Pinky." };
+        DefenseForcePhaseData1.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
+        DefenseForcePhaseData1.ActiveBaseText = { "Bounce into the turrets to destroy them!" };
+        DefenseForcePhaseData1.ProceedingTime = 4.0f;
+        DefenseForcePhaseData1.ProceedingBaseText = { "Good Job!" };
+
+        DefenseForcePhaseDatas.push_back(DefenseForcePhaseData1);
+
+        FDefenseForcePhaseData DefenseForcePhaseData2;
+
+        DefenseForcePhaseData2.PreceedingTime = 8.0f;
+        DefenseForcePhaseData2.PreceedingBaseText = { "Turret's can be purchased from the shop." };
+        DefenseForcePhaseData2.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::Timed);
+        DefenseForcePhaseData2.AllottedTime = 10.0f;
+        DefenseForcePhaseData2.ActiveBaseText = { "Find the turret shop on the planet" };
+        DefenseForcePhaseData2.ProceedingTime = 5.0f;
+        DefenseForcePhaseData2.ProceedingBaseText = { "Turret's are foundational to defending your planet" };
+
+        DefenseForcePhaseDatas.push_back(DefenseForcePhaseData2);
+
+    }
+
+    void GDefenseForceLevel3::BuildPhase()
+    {
+        GGameLevel::BuildPhase();
+
+        switch (PhaseIdx)
+        {
+        case 0:
+        {
+            // Pink
+            int Track0PinkyBlasterTurretCount = 2;
+            for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
+            {
+                float Radius = 20.0f;
+                //if (Idx % 2) Radius = 25.0f;
+
+                PurpleDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
+                    Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
+                    10.0f, -35.0f);
+            }
+
+            int NumMrPinkyTargetActors = 0;
+            for (GTurretTrackComp* TurretTrackComp : PurpleDefenseForcePlanet->TurretTrackComps)
+            {
+                NumMrPinkyTargetActors += TurretTrackComp->PinkyTurrets.size();
+            }
+
+            DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors = NumMrPinkyTargetActors;
+            DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors = NumMrPinkyTargetActors;
+
+            break;
+        }
+        case 1:
+        {
+            // Pink
+            int Track0PinkyBlasterTurretCount = 3;
+            for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
+            {
+                float Radius = 20.0f;
+
+                PurpleDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
+                    Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
+                    10.0f, -35.0f);
+            }
+
+            APlanetStore* PlanetStore = GAMEWORLD->SpawnActor<APlanetStore>(std::string("PlanetStore"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 0.0f), math::MQuaternion::Identity());
+            PlanetStore->Initialize(Player->GetName(), PurpleDefenseForcePlanet, math::MVector3::BackwardVector(), 2.0f);
+
+            if (Player == nullptr)
+            {
+                debug::Output(debug::EOutputType::Always, "Player_%s is nullptr");
+                break;
+            }
+
+            AMrBluey* MrBluey = (AMrBluey*)Player;
+            if (MrBluey == nullptr)
+            {
+                debug::Output(debug::EOutputType::Always, "Player_%s is not type AMrBluey");
+                break;
+            }
+
+            MrBluey->AddPlanetStore(PlanetStore);
+
+            break;
+        }
+        }
+    }
+
+    bool GDefenseForceLevel3::GetIsMrPinkyTargetsDestroyed()
+    {
+        bool bIsMrPinkyTargetsDestroyed = GGameLevel::GetIsMrPinkyTargetsDestroyed();
+
+        DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors = 0;
+
+        const std::list<AActor*>& PurpleDefenseForcePlanetAttachedActors = PurpleDefenseForcePlanet->GetAttachedActors();
+
+        for (AActor* AttachedActor : PurpleDefenseForcePlanetAttachedActors)
+        {
+            APinkyBlasterTurret* AttachedPinkyBlasterTurret = dynamic_cast<APinkyBlasterTurret*>(AttachedActor);
+
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Potential AttachedPinkyBlasterTurret: AttachedActor_%s", AttachedActor->GetCharName());
+
+            if (AttachedPinkyBlasterTurret != nullptr)
+            {
+                DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors++;
+            }
+        }
+
+        const std::list<AActor*>& BrownDefenseForcePlanetAttachedActors = BrownDefenseForcePlanet->GetAttachedActors();
+
+        for (AActor* AttachedActor : BrownDefenseForcePlanetAttachedActors)
+        {
+            APinkyBlasterTurret* AttachedPinkyBlasterTurret = dynamic_cast<APinkyBlasterTurret*>(AttachedActor);
+
+            debug::Output(debug::EOutputType::ToScreenFrameLife_C, "Potential AttachedPinkyBlasterTurret: AttachedActor_%s", AttachedActor->GetCharName());
+
+            if (AttachedPinkyBlasterTurret != nullptr)
+            {
+                DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors++;
+            }
+        }
+
+        debug::Output(debug::EOutputType::ToScreenFrameLife_C, "PhaseEndType: MrPinkyTargetsDestroyed: %d/%d", DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors, DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors);
+
+        if (0 >= DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors)
+        {
+            return true;
+        }
+
+        return false;
+    }
 }

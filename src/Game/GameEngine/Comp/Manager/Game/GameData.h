@@ -72,7 +72,6 @@ namespace ge
 
 		float AllottedTime = 0.0f;
 
-		std::vector<AActor*> MrPinkyTargetActors;
 		int NumMrPinkyTargetActors = 0;
 		int NumRemainingMrPinkyTargetActors = 0;
 

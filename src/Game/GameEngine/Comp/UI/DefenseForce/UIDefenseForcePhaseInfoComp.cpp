@@ -149,7 +149,7 @@ namespace ge
 		{
 			TextComp->SetParamText(
 				{
-					GameLevel->GetDefenseForcePhaseData().ProceedingBaseText,
+					{ "" },
 					{ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().ProceedingTime) }
 				});
 			break;

@@ -28,7 +28,7 @@ namespace ge
 		float Spacing = 5.0f;
 		float Height = 20.0f;
 
-		float InfoBoxLength = 230.0f;
+		float InfoBoxLength = 300.0f;
 		float NameTextLength = 130.0f;
 		float HealthBarLength = 150.0f;
 

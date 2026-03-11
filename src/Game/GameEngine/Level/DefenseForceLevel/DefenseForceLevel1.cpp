@@ -79,28 +79,25 @@ namespace ge
         FDefenseForcePhaseData DefenseForcePhaseData3;
 
         DefenseForcePhaseData3.PreceedingTime = 2.0f;
-        DefenseForcePhaseData3.PreceedingBaseText = { "PreceedingBaseText" };
+        DefenseForcePhaseData3.PreceedingBaseText = { "Round 2!" };
         DefenseForcePhaseData3.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
-        DefenseForcePhaseData3.ActiveBaseText = { "ActiveBaseText" };
+        DefenseForcePhaseData3.ActiveBaseText = { "Turrets are placed on the track with the square button" };
         DefenseForcePhaseData3.ProceedingTime = 5.0f;
-        DefenseForcePhaseData3.ProceedingBaseText = { "ProceedingBaseText" };
+        DefenseForcePhaseData3.ProceedingBaseText = { "Toggle firing with the Circle button" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData3);
 
         FDefenseForcePhaseData DefenseForcePhaseData4;
 
         DefenseForcePhaseData4.PreceedingTime = 2.0f;
-        DefenseForcePhaseData4.PreceedingBaseText = { "PreceedingBaseText" };
+        DefenseForcePhaseData4.PreceedingBaseText = { "Round 3!" };
         DefenseForcePhaseData4.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::Timed);
         DefenseForcePhaseData4.AllottedTime = 60.0f;
-        DefenseForcePhaseData4.ActiveBaseText = { "ActiveBaseText" };
-        DefenseForcePhaseData4.ProceedingTime = 5.0f;
-        DefenseForcePhaseData4.ProceedingBaseText = { "ProceedingBaseText" };
-
+        DefenseForcePhaseData4.ActiveBaseText = { "You got this" };
+        DefenseForcePhaseData4.ProceedingTime = 120.0f;
+        DefenseForcePhaseData4.ProceedingBaseText = { "I wish I had made a win screen before coming here" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData4);
-
-
     }
 
     void GDefenseForceLevel1::BuildPhase()
@@ -118,7 +115,6 @@ namespace ge
             for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
             {
                 float Radius = 20.0f;
-                //if (Idx % 2) Radius = 25.0f;
 
                 BlueDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
@@ -128,11 +124,7 @@ namespace ge
             int NumMrPinkyTargetActors = 0;
             for (GTurretTrackComp* TurretTrackComp : BlueDefenseForcePlanet->TurretTrackComps)
             {
-                for (FPinkyTurretTrackData PinkyTurretTrackData : TurretTrackComp->PinkyTurrets)
-                {
-                    DefenseForcePhaseDatas[PhaseIdx].MrPinkyTargetActors.push_back(PinkyTurretTrackData.Turret);
-                    NumMrPinkyTargetActors++;
-                }
+                NumMrPinkyTargetActors += TurretTrackComp->PinkyTurrets.size();
             }
 
             DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors = NumMrPinkyTargetActors;
@@ -142,17 +134,6 @@ namespace ge
         }
         case 1:
         {
-            // Pink
-            int Track0PinkyBlasterTurretCount = 3;
-            for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
-            {
-                float Radius = 20.0f;
-
-                BlueDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
-                    Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
-                    10.0f, -35.0f);
-            }
-
             APlanetStore* PlanetStore = GAMEWORLD->SpawnActor<APlanetStore>(std::string("PlanetStore"), GAMEWORLD, math::MVector3(0.0f, 0.0f, 0.0f), math::MQuaternion::Identity());
             PlanetStore->Initialize(Player->GetName(), BlueDefenseForcePlanet, math::MVector3::BackwardVector(), 2.0f);
 
@@ -176,11 +157,10 @@ namespace ge
         case 2:
         {
             // Pink
-            int Track0PinkyBlasterTurretCount = 6;
+            int Track0PinkyBlasterTurretCount = 3;
             for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
             {
                 float Radius = 20.0f;
-                //if (Idx % 2) Radius = 25.0f;
 
                 BlueDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
@@ -190,11 +170,33 @@ namespace ge
             int NumMrPinkyTargetActors = 0;
             for (GTurretTrackComp* TurretTrackComp : BlueDefenseForcePlanet->TurretTrackComps)
             {
-                for (FPinkyTurretTrackData PinkyTurretTrackData : TurretTrackComp->PinkyTurrets)
-                {
-                    DefenseForcePhaseDatas[PhaseIdx].MrPinkyTargetActors.push_back(PinkyTurretTrackData.Turret);
-                    NumMrPinkyTargetActors++;
-                }
+                NumMrPinkyTargetActors += TurretTrackComp->PinkyTurrets.size();
+
+            }
+
+            DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors = NumMrPinkyTargetActors;
+            DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors = NumMrPinkyTargetActors;
+
+            break;
+        }
+        case 3:
+        {
+            // Pink
+            int Track0PinkyBlasterTurretCount = 6;
+            for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
+            {
+                float Radius = 20.0f;
+                if (Idx % 2) Radius = 25.0f;
+
+                BlueDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
+                    Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
+                    10.0f, -35.0f);
+            }
+
+            int NumMrPinkyTargetActors = 0;
+            for (GTurretTrackComp* TurretTrackComp : BlueDefenseForcePlanet->TurretTrackComps)
+            {
+                NumMrPinkyTargetActors += TurretTrackComp->PinkyTurrets.size();
             }
 
             DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors = NumMrPinkyTargetActors;
@@ -211,9 +213,9 @@ namespace ge
 
         DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors = 0;
 
-        const std::vector<AActor*>& BrownDefenseForcePlanetAttachedActors = BlueDefenseForcePlanet->GetAttachedActors();
+        const std::list<AActor*>& BlueDefenseForcePlanetAttachedActors = BlueDefenseForcePlanet->GetAttachedActors();
 
-        for (AActor* AttachedActor : BrownDefenseForcePlanetAttachedActors)
+        for (AActor* AttachedActor : BlueDefenseForcePlanetAttachedActors)
         {
             APinkyBlasterTurret* AttachedPinkyBlasterTurret = dynamic_cast<APinkyBlasterTurret*>(AttachedActor);
 

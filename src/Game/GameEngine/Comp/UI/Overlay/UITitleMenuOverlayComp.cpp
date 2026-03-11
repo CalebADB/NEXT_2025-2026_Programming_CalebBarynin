@@ -131,14 +131,14 @@ namespace ge
 		TitleTextComp->SetParamText({ {""} });
 
 		TutorialTextComp->SetBaseText({ 
-			{"Movement:       Left Stick WASD"} ,
-			{"Camera:         Right Stick Mouse"} ,
-			{"Down (Space):   Left Trigger"} ,
-			{"Up (Space):     Right Trigger E"} ,
-			{"Jump (Surface): A Button Space"} ,
-			{"Toggle Fire:    B Button"} ,
-			{"Place Turret:   X Button"} ,
-			{"Snap To Rail:   Y Button"} ,
+			{"Movement:        Left Stick or WASD"} ,
+			{"Camera:            Right Stick or Mouse"} ,
+			{"Down (Space):   Left Trigger (Q shuts the game down)"} ,
+			{"Up (Space):       Right Trigger or E"} ,
+			{"Jump (Surface):  A Button or Space "} ,
+			{"Toggle Fire:       B Button"} ,
+			{"Place Turret:      X Button"} ,
+			{"Snap To Rail:     Y Button"} ,
 			});
 		TutorialTextComp->SetParamText({
 			{""} ,

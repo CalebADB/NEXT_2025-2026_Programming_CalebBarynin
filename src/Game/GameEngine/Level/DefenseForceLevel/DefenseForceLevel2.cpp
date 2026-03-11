@@ -111,11 +111,7 @@ namespace ge
             int NumMrPinkyTargetActors = 0;
             for (GTurretTrackComp* TurretTrackComp : GreenDefenseForcePlanet->TurretTrackComps)
             {
-                for (FPinkyTurretTrackData PinkyTurretTrackData : TurretTrackComp->PinkyTurrets)
-                {
-                    DefenseForcePhaseDatas[PhaseIdx].MrPinkyTargetActors.push_back(PinkyTurretTrackData.Turret);
-                    NumMrPinkyTargetActors++;
-                }
+                NumMrPinkyTargetActors += TurretTrackComp->PinkyTurrets.size();
             }
 
             DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors = NumMrPinkyTargetActors;
@@ -185,11 +181,7 @@ namespace ge
             int NumMrPinkyTargetActors = 0;
             for (GTurretTrackComp* TurretTrackComp : GreenDefenseForcePlanet->TurretTrackComps)
             {
-                for (FPinkyTurretTrackData PinkyTurretTrackData : TurretTrackComp->PinkyTurrets)
-                {
-                    DefenseForcePhaseDatas[PhaseIdx].MrPinkyTargetActors.push_back(PinkyTurretTrackData.Turret);
-                    NumMrPinkyTargetActors++;
-                }
+                NumMrPinkyTargetActors += TurretTrackComp->PinkyTurrets.size();
             }
 
             DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors = NumMrPinkyTargetActors;
@@ -206,9 +198,9 @@ namespace ge
 
         DefenseForcePhaseDatas[PhaseIdx].NumRemainingMrPinkyTargetActors = 0;
 
-        const std::vector<AActor*>& BrownDefenseForcePlanetAttachedActors = GreenDefenseForcePlanet->GetAttachedActors();
+        const std::list<AActor*>& GreenDefenseForcePlanetAttachedActors = GreenDefenseForcePlanet->GetAttachedActors();
 
-        for (AActor* AttachedActor : BrownDefenseForcePlanetAttachedActors)
+        for (AActor* AttachedActor : GreenDefenseForcePlanetAttachedActors)
         {
             APinkyBlasterTurret* AttachedPinkyBlasterTurret = dynamic_cast<APinkyBlasterTurret*>(AttachedActor);
 

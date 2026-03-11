@@ -10,8 +10,12 @@ namespace ge
 
         GSceneComp::UpdateGlobalTransform();
 
-        for (AActor* Actor : AttachedActors)
+        auto ActorIter = AttachedActors.begin();
+        while (ActorIter != AttachedActors.end())
         {
+            AActor* Actor = *ActorIter;
+            ActorIter++;
+
             Actor->UpdateGlobalTransform();
         }
     }
@@ -19,10 +23,13 @@ namespace ge
     {
         GSceneComp::Update(deltaTime);
 
-        std::vector<AActor*> SafeAttachedActors = AttachedActors;
-        for (auto It = SafeAttachedActors.begin(); It != SafeAttachedActors.end(); ++It)
+        std::list<AActor*> SafeAttachedActors = AttachedActors;
+        auto ActorIter = SafeAttachedActors.begin();
+        while (ActorIter != SafeAttachedActors.end())
         {
-            AActor* Actor = *It;
+            AActor* Actor = *ActorIter;
+            ActorIter++;
+
             Actor->Update(deltaTime);
         }
     }
@@ -34,8 +41,12 @@ namespace ge
         debug::Output(debug::EOutputType::Render, "%s: Attached actors:", GetCharName());
         RenderSceneData();
 
-        for (AActor* Actor : AttachedActors)
+        auto ActorIter = AttachedActors.begin();
+        while (ActorIter != AttachedActors.end())
         {
+            AActor* Actor = *ActorIter;
+            ActorIter++;
+            
             Actor->Render();
             debug::Output(debug::EOutputType::Render, "%s: Render Begins: ", Actor->GetCharName());
         }
@@ -101,7 +112,7 @@ namespace ge
 
     void AActor::DestroyAttachedActors()
     {
-        std::vector<AActor*> DoomedAttachedActors = AttachedActors;
+        std::list<AActor*> DoomedAttachedActors = AttachedActors;
 
         for (AActor* AttachedActor : DoomedAttachedActors)
         {
@@ -124,16 +135,16 @@ namespace ge
             debug::Output(debug::EOutputType::Initialize, "Warning: %s is not Owned by %s", Actor->GetCharName(), this->GetCharName());
             return false;
         }
-        
-        std::vector<AActor*>::iterator AttachedActorsIter = std::find(AttachedActors.begin(), AttachedActors.end(), Actor);
-        if (AttachedActorsIter == AttachedActors.end())
+
+        if (std::find(AttachedActors.begin(), AttachedActors.end(), Actor) == AttachedActors.end())
+
         {
             debug::Output(debug::EOutputType::Initialize, "Warning: %s is not in %s's AttachedActors", Actor->GetCharName(), this->GetCharName());
             return false;
         }
 
         // remove from list
-        AttachedActors.erase(AttachedActorsIter);
+        AttachedActors.remove(Actor);
 
         // Put in global space
         GAMEWORLD->AttachActor(Actor);
@@ -146,7 +157,7 @@ namespace ge
         return Owner;
     }
 
-    const std::vector<AActor*>& AActor::GetAttachedActors() const
+    const std::list<AActor*>& AActor::GetAttachedActors() const
     {
         return AttachedActors;
     }

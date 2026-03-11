@@ -106,11 +106,7 @@ namespace ge
             int NumMrPinkyTargetActors = 0;
             for (GTurretTrackComp* TurretTrackComp : BrownDefenseForcePlanet->TurretTrackComps)
             {
-                for (FPinkyTurretTrackData PinkyTurretTrackData : TurretTrackComp->PinkyTurrets)
-                {
-                    DefenseForcePhaseDatas[PhaseIdx].MrPinkyTargetActors.push_back(PinkyTurretTrackData.Turret);
-                    NumMrPinkyTargetActors++;
-                }
+                NumMrPinkyTargetActors += TurretTrackComp->PinkyTurrets.size();
             }
 
             DefenseForcePhaseDatas[PhaseIdx].NumMrPinkyTargetActors = NumMrPinkyTargetActors;

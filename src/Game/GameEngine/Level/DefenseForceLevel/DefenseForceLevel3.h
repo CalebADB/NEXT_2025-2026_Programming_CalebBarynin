@@ -30,6 +30,12 @@ namespace ge
 		}
 
 		virtual void Initialize(GGameData* GameData);
+
+	protected:
+		virtual void InitializePhaseData();
+		virtual void BuildPhase();
+
+		virtual bool GetIsMrPinkyTargetsDestroyed();
 	};
 };
 
