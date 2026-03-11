@@ -253,6 +253,11 @@ namespace ge
         return DefenseForcePhaseStepType;
     }
 
+    float GGameLevel::GetPhaseStepTime()
+    {
+        return PhaseStepTime;
+    }
+
     void GGameLevel::InitializePhaseData()
     {
         

@@ -7,7 +7,6 @@
 
 #include "GameEngine/Comp/Manager/Game/GameData.h"
 #include "GameEngine/Actor/Player/MrBluey.h"
-#include "GameEngine/Actor/Player/MrBluey.h"
 #include "GameEngine/Actor/Player/Player.h"
 #include "GameEngine/Comp/UI/Level/UILevelSelectButtonComp.h"
 #include "GameEngine/Comp/UI/Overlay/UIOverlayComp.h"
@@ -82,6 +81,7 @@ namespace ge
 
 		FDefenseForcePhaseData GetDefenseForcePhaseData();
 		EDefenseForcePhaseStepType GetDefenseForcePhaseStepType();
+		float GetPhaseStepTime();
 
 	protected:
 		virtual void InitializePhaseData();

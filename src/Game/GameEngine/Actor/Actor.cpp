@@ -20,12 +20,11 @@ namespace ge
         GSceneComp::Update(deltaTime);
 
         std::vector<AActor*> SafeAttachedActors = AttachedActors;
-        for (AActor* Actor : SafeAttachedActors)
+        for (auto It = SafeAttachedActors.begin(); It != SafeAttachedActors.end(); ++It)
         {
+            AActor* Actor = *It;
             Actor->Update(deltaTime);
         }
-
-
     }
     void AActor::Render()
     {

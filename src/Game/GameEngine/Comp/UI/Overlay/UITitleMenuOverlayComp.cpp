@@ -36,6 +36,9 @@ namespace ge
 		TitleTextComp = GAMEWORLD->NewComp<GUITextComp >("TitleTextComp ");;
 		AttachComp(this, TitleTextComp);
 		UIComps.push_back(TitleTextComp);
+		TutorialTextComp = GAMEWORLD->NewComp<GUITextComp >("TutorialTextComp");
+		AttachComp(this, TutorialTextComp);
+		UIComps.push_back(TutorialTextComp);
 
 		// Debug
 		DebugLogComp = GAMEWORLD->NewComp<GUIDebugLogComp>("DebugLogComp");
@@ -50,7 +53,6 @@ namespace ge
 		FuelScalarBarComp = GAMEWORLD->NewComp<GUIFuelScalarBarComp>("FuelScalarBarComp");
 		AttachComp(this, FuelScalarBarComp);
 		UIComps.push_back(FuelScalarBarComp);
-
 
 		// Title Menu Elements
 		StoreMenuLevelSelectButtonComp = GAMEWORLD->NewComp<GUIStoreMenuSelectButtonComp>("StoreMenuLevelSelectButtonComp");
@@ -118,20 +120,40 @@ namespace ge
 			5, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 
+		TutorialTextComp->Initialize(
+			math::MVector2(LeftComponentsLength + FrameBorder, FrameBorder), // Position
+			math::MVector2(APP_INIT_WINDOW_WIDTH - (2 * FrameBorder) - LeftComponentsLength, APP_INIT_WINDOW_HEIGHT - (FrameBorder * 2) - 100), // Size
+			GLUT_BITMAP_HELVETICA_12, 15, 15, 3, // Text
+			5, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
+		);
+
 		TitleTextComp->SetBaseText({ {"Mr Bluey's Defense Force!"} });
 		TitleTextComp->SetParamText({ {""} });
+
+		TutorialTextComp->SetBaseText({ 
+			{"Movement:       Left Stick WASD"} ,
+			{"Camera:         Right Stick Mouse"} ,
+			{"Down (Space):   Left Trigger"} ,
+			{"Up (Space):     Right Trigger E"} ,
+			{"Jump (Surface): A Button Space"} ,
+			{"Toggle Fire:    B Button"} ,
+			{"Place Turret:   X Button"} ,
+			{"Snap To Rail:   Y Button"} ,
+			});
+		TutorialTextComp->SetParamText({
+			{""} ,
+			{""} ,
+			{""} ,
+			{""} ,
+			{""} ,
+			{""} ,
+			{""} ,
+			{""} ,
+			});
 	}
 
 	void GUITitleMenuOverlayComp::InitializeBackground()
 	{
-		float FrameBorder = 20.0f;
-
-		float LeftComponentsLength = 650.0f;
-
-		float UnlockBoxHeight = 180.0f;
-		float DefenseForceLevelBoxHeight = 400.0f;
-		float TitleBoxHeight = APP_INIT_WINDOW_HEIGHT - DefenseForceLevelBoxHeight - UnlockBoxHeight;
-
 		BackgroundBoxComp->Initialize(
 			math::MVector2(0.0f, 0.0f), // Position
 			math::MVector2(APP_INIT_WINDOW_WIDTH, APP_INIT_WINDOW_HEIGHT), // Size GetColorBackground

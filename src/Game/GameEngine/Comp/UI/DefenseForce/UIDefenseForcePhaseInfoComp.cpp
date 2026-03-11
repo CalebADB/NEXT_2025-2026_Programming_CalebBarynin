@@ -35,24 +35,114 @@ namespace ge
 	{
 		GUIComp::UpdateUI();
 
+		HandleBaseStrings();
+		HandleParamStrings();
+	}
+	void GUIDefenseForcePhaseInfoComp::RenderUI()
+	{
+		GUIComp::RenderUI();
+
+		TextComp->RenderUI();
+	}
+
+	void GUIDefenseForcePhaseInfoComp::HandleBaseStrings()
+	{
 		switch (GameLevel->GetDefenseForcePhaseStepType())
 		{
 		case EDefenseForcePhaseStepType::Preceeding:
 		{
-			TextComp->SetParamText(
-				{ 
-					GameLevel->GetDefenseForcePhaseData().PreceedingBaseText, 
-					{"Debug1"} 
+			TextComp->SetBaseText(
+				{
+					{ GameLevel->GetDefenseForcePhaseData().PreceedingBaseText },
+					{"Preceeding Phase: ", "/"}
 				});
 			break;
 		}
 		case EDefenseForcePhaseStepType::Active:
 		{
+			std::vector<std::vector<std::string>> ParamStrings;
+
+			ParamStrings.push_back(GameLevel->GetDefenseForcePhaseData().ActiveBaseText);
+
+			if (GameLevel->GetDefenseForcePhaseData().PhaseEndTypes.size() == 0)
+			{
+				ParamStrings.push_back({ "No Phase End Type?" });
+			}
+			else
+			{
+				switch (GameLevel->GetDefenseForcePhaseData().PhaseEndTypes[0])
+				{
+				case EDefenseForcePhaseEndType::Timed:
+				{
+					ParamStrings.push_back({ "Time: ", "/"});
+					break;
+				}
+				case EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed:
+				{
+					ParamStrings.push_back({ "Targets Remaining: ", "/" });
+					break;
+				}
+				}
+
+			}
+
+			TextComp->SetBaseText(ParamStrings);
+			break;
+		}
+		case EDefenseForcePhaseStepType::Proceeding:
+		{
+			TextComp->SetBaseText(
+				{
+					GameLevel->GetDefenseForcePhaseData().ProceedingBaseText,
+					{"Proceeding Phase: ", "/"}
+				});
+			break;
+		}
+		}
+	}
+	
+	void GUIDefenseForcePhaseInfoComp::HandleParamStrings()
+	{
+		switch (GameLevel->GetDefenseForcePhaseStepType())
+		{
+		case EDefenseForcePhaseStepType::Preceeding:
+		{
 			TextComp->SetParamText(
 				{
-					GameLevel->GetDefenseForcePhaseData().ActiveBaseText,
-					{"Debug2"}
+					{ "" },
+					{ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().PreceedingTime) }
 				});
+			break;
+		}
+		case EDefenseForcePhaseStepType::Active:
+		{
+			std::vector<std::vector<std::string>> ParamStrings;
+
+			ParamStrings.push_back({ "" });
+
+			if (GameLevel->GetDefenseForcePhaseData().PhaseEndTypes.size() == 0)
+			{
+				ParamStrings.push_back({ "No Phase End Type?" });
+			}
+			else
+			{
+				switch (GameLevel->GetDefenseForcePhaseData().PhaseEndTypes[0])
+				{
+				case EDefenseForcePhaseEndType::Timed:
+				{
+					ParamStrings.push_back({ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().AllottedTime) });
+					break;
+				}
+				case EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed:
+				{
+					ParamStrings.push_back({ std::to_string(GameLevel->GetDefenseForcePhaseData().NumRemainingMrPinkyTargetActors), std::to_string(GameLevel->GetDefenseForcePhaseData().NumMrPinkyTargetActors) });
+					break;
+				}
+				}
+
+			}
+
+			TextComp->SetParamText(ParamStrings);
 			break;
 		}
 		case EDefenseForcePhaseStepType::Proceeding:
@@ -60,17 +150,10 @@ namespace ge
 			TextComp->SetParamText(
 				{
 					GameLevel->GetDefenseForcePhaseData().ProceedingBaseText,
-					{"Debug3"}
+					{ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().ProceedingTime) }
 				});
 			break;
 		}
-
 		}
-	}
-	void GUIDefenseForcePhaseInfoComp::RenderUI()
-	{
-		GUIComp::RenderUI();
-
-		TextComp->RenderUI();
 	}
 }

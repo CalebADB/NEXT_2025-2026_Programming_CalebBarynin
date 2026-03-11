@@ -55,24 +55,24 @@ namespace ge
 
         FDefenseForcePhaseData DefenseForcePhaseData1;
 
-        DefenseForcePhaseData1.PreceedingTime = 2.0f;
-        DefenseForcePhaseData1.PreceedingBaseText = { "PreceedingBaseText" };
+        DefenseForcePhaseData1.PreceedingTime = 5.0f;
+        DefenseForcePhaseData1.PreceedingBaseText = { "We must defend against Dr Pinky." };
         DefenseForcePhaseData1.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
-        DefenseForcePhaseData1.ActiveBaseText = { "ActiveBaseText" };
-        DefenseForcePhaseData1.ProceedingTime = 1.0f;
-        DefenseForcePhaseData1.ProceedingBaseText = { "ProceedingBaseText" };
+        DefenseForcePhaseData1.ActiveBaseText = { "Bounce into the turrets to destroy them!" };
+        DefenseForcePhaseData1.ProceedingTime = 4.0f;
+        DefenseForcePhaseData1.ProceedingBaseText = { "Good Job!" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData1);
 
         FDefenseForcePhaseData DefenseForcePhaseData2;
 
-        DefenseForcePhaseData2.PreceedingTime = 10.0f;
-        DefenseForcePhaseData2.PreceedingBaseText = { "PreceedingBaseText" };
+        DefenseForcePhaseData2.PreceedingTime = 8.0f;
+        DefenseForcePhaseData2.PreceedingBaseText = { "Turret's can be purchased from the shop." };
         DefenseForcePhaseData2.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::Timed);
         DefenseForcePhaseData2.AllottedTime = 10.0f;
-        DefenseForcePhaseData2.ActiveBaseText = { "ActiveBaseText" };
+        DefenseForcePhaseData2.ActiveBaseText = { "Find the turret shop on the planet" };
         DefenseForcePhaseData2.ProceedingTime = 5.0f;
-        DefenseForcePhaseData2.ProceedingBaseText = { "ProceedingBaseText" };
+        DefenseForcePhaseData2.ProceedingBaseText = { "Turret's are foundational to defending your planet" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData2);
 

@@ -33,8 +33,9 @@ namespace ge
 		virtual void UpdateUI();
 		virtual void RenderUI();		
 
-	public:
-
+	private:
+		void HandleBaseStrings();
+		void HandleParamStrings();
 	};
 };
 

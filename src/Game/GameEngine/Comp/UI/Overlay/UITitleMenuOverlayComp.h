@@ -26,6 +26,8 @@ namespace ge
 
 		GUITextComp* TitleTextComp = nullptr;
 
+		GUITextComp* TutorialTextComp = nullptr;
+
 		GUIMoneyTextComp* MoneyTextComp = nullptr;
 		GUIFuelScalarBarComp* FuelScalarBarComp = nullptr;
 		
@@ -34,6 +36,13 @@ namespace ge
 		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel2LevelSelectButtonComp = nullptr;
 		GUIDefenseForceLevelSelectButtonComp* DefenseForceLevel3LevelSelectButtonComp = nullptr;
 
+		float FrameBorder = 20.0f;
+
+		float LeftComponentsLength = 650.0f;
+
+		float UnlockBoxHeight = 180.0f;
+		float DefenseForceLevelBoxHeight = 400.0f;
+		float TitleBoxHeight = APP_INIT_WINDOW_HEIGHT - DefenseForceLevelBoxHeight - UnlockBoxHeight;
 
 	public:
 		GUITitleMenuOverlayComp(const std::string& Name)

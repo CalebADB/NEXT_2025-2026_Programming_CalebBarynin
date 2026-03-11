@@ -24,7 +24,7 @@ namespace ge
 
 		DefenseForcePhaseInfoComp->Initialize(
 			math::MVector2(20.0f, APP_INIT_WINDOW_HEIGHT - Height - Spacing - Height - 20.0f), // Position
-			math::MVector2(NameTextLength, Height + Spacing + Height), // Size
+			math::MVector2(InfoBoxLength, Height + Spacing + Height), // Size
 			MrBluey, // Text
 			GameLevel // Box
 		);
