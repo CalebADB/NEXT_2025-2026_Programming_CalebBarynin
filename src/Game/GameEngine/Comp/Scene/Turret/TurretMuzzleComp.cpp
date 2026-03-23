@@ -7,12 +7,12 @@
 
 namespace ge
 {
-	void GTurretMuzzleComp::Initialize(EBulletType BulletType, float ReloadPeriod, float ExitSpeed, math::MVector3 MuzzleDirection)
+	void GTurretMuzzleComp::Initialize(math::MVector3 MuzzleDirection, EBulletType BulletType, float ReloadPeriod, float ExitSpeed)
 	{
+        this->MuzzleDirection = MuzzleDirection;
         this->BulletType = BulletType;
         this->ReloadPeriod = ReloadPeriod;        
         this->ExitSpeed = ExitSpeed;
-        this->MuzzleDirection = MuzzleDirection;
         ReloadingTime = ReloadPeriod;
 	}
 
@@ -36,16 +36,18 @@ namespace ge
 
         switch (BulletType)
         {
+        case EBulletType::BlueyShotgun:
         case EBulletType::BlueyBlaster:
         {
-            ABlueyBullet* Bullet = GAMEWORLD->SpawnActor<ABlueyBullet>(std::string("BlueyBlasterBullet"), GAMEWORLD, TransformData.Position, TransformData.Rotation);
+            ABlueyBullet* Bullet = GAMEWORLD->SpawnActor<ABlueyBullet>(std::string("BlueyBullet"), GAMEWORLD, TransformData.Position, TransformData.Rotation);
             Bullet->Initialize(BulletVelocity);
             Bullet->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->BlueyBlasterBulletEntityData);
             break;
         }
+        case EBulletType::PinkyShotgun:
         case EBulletType::PinkyBlaster:
         {
-            APinkyBullet* Bullet = GAMEWORLD->SpawnActor<APinkyBullet>(std::string("PinkyBlasterBullet"), GAMEWORLD, TransformData.Position, TransformData.Rotation);
+            APinkyBullet* Bullet = GAMEWORLD->SpawnActor<APinkyBullet>(std::string("PinkyBullet"), GAMEWORLD, TransformData.Position, TransformData.Rotation);
             Bullet->Initialize(BulletVelocity);
             Bullet->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->PinkyBlasterBulletEntityData);
             break;

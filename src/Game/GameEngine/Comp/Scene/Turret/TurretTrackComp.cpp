@@ -3,7 +3,9 @@
 #include "GameEngine/Utilities/UtilitiesGameGlobals.h"
 
 #include "GameEngine/Actor/Turret/BlueyBlasterTurret.h"
+#include "GameEngine/Actor/Turret/BlueyShotgunTurret.h"
 #include "GameEngine/Actor/Turret/PinkyBlasterTurret.h"
+#include "GameEngine/Actor/Turret/PinkyShotgunTurret.h"
 
 namespace ge
 {
@@ -84,6 +86,11 @@ namespace ge
 			((ABlueyBlasterTurret*)Turret)->Initialize();
 			Turret->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->BlueyBlasterBulletEntityData);
 			break;
+		case ETurretType::BlueyShotgun:
+			Turret = GAMEWORLD->SpawnActor<ABlueyShotgunTurret>(std::string("BlueyShotgunTurret"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
+			((ABlueyShotgunTurret*)Turret)->Initialize();
+			Turret->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->BlueyBlasterBulletEntityData);
+			break;
 		case ETurretType::Null:
 			break;
 		}
@@ -115,6 +122,11 @@ namespace ge
 		case ETurretType::PinkyBlaster:
 			Turret = GAMEWORLD->SpawnActor<APinkyBlasterTurret>(std::string("PinkyBlasterTurret"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
 			((APinkyBlasterTurret*)Turret)->Initialize();
+			Turret->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->PinkyBlasterTurretEntityData);
+			break;
+		case ETurretType::PinkyShotgun:
+			Turret = GAMEWORLD->SpawnActor<APinkyShotgunTurret>(std::string("PinkyShotgunTurret"), GAMEWORLD, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
+			((APinkyShotgunTurret*)Turret)->Initialize();
 			Turret->SetGameEntityData(GAMEWORLD->GameManagerComp->GetGameData()->PinkyBlasterTurretEntityData);
 			break;
 		}

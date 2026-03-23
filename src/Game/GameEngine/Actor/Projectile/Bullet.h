@@ -15,7 +15,9 @@ namespace ge
 	enum struct EBulletType
 	{
 		BlueyBlaster,
+		BlueyShotgun,
 		PinkyBlaster,
+		PinkyShotgun,
 		Null
 	};
 

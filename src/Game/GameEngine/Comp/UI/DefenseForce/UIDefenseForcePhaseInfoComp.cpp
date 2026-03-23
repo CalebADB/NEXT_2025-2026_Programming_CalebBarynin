@@ -20,7 +20,7 @@ namespace ge
 		TextComp->Initialize(
 			Position, // Position
 			Size, // Size
-			GLUT_BITMAP_HELVETICA_12, 6, 16, 5, // Text
+			GLUT_BITMAP_HELVETICA_12, 6, 13, 5, // Text
 			3, math::MVector3(0.2f, 0.2f, 1.0f), true, math::MVector3(0.5f, 0.5f, 1.0f) // Box
 		);
 

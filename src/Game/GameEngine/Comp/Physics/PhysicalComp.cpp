@@ -308,6 +308,11 @@ namespace ge
 		Velocity = math::MVector3::ZeroVector();
 	}
 
+	void GPhysicalComp::SetBaseHealth(float BaseHealth)
+	{
+		this->BaseHealth = BaseHealth;
+	}
+
 	void GPhysicalComp::SetHealth(float Health)
 	{
 		this->Health = Health;
@@ -321,6 +326,11 @@ namespace ge
 	void GPhysicalComp::SetReward(float Reward)
 	{
 		this->Reward = Reward;
+	}
+
+	float GPhysicalComp::GetBaseHealth()
+	{
+		return BaseHealth;
 	}
 
 	float GPhysicalComp::GetHealth()

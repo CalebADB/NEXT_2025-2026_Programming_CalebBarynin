@@ -14,7 +14,7 @@ namespace ge
 
     void APinkyBlasterTurret::Initialize()
     {
-        ATurret::Initialize(ECollisionMask::Pinky, SphereShapeOffset, math::MVector3::DownVector(), EBulletType::PinkyBlaster, 1.0f, 20.0f);
+        ATurret::Initialize(ECollisionMask::Pinky, SphereShapeOffset, math::MVector3::DownVector(), 1, 0.0f, EBulletType::PinkyBlaster, 1.0f, 20.0f);
 
         SphereBodyMeshComp->Initialize(SphereShapeOffset, math::MVector3::GetColorPinkyBlaster(), false);
         math::MTransformData TransformData = math::MTransformData::Identity();

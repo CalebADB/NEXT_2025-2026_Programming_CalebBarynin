@@ -13,6 +13,7 @@
 #include "GameEngine/Actor/Planet/DefenseForcePlanet/PurpleDefenseForcePlanet.h"
 #include "GameEngine/Actor/Planet/DefenseForcePlanet/BrownDefenseForcePlanet.h"
 #include "GameEngine/Actor/Turret/PinkyBlasterTurret.h"
+#include "GameEngine/Actor/Turret/PinkyShotgunTurret.h"
 
 namespace ge
 {
@@ -21,6 +22,7 @@ namespace ge
 	private:
 		APurpleDefenseForcePlanet* PurpleDefenseForcePlanet = nullptr;
 		ABrownDefenseForcePlanet* BrownDefenseForcePlanet = nullptr;
+		AMrBluey* MrBluey = nullptr;
 
 	public:
 		GDefenseForceLevel3(const std::string& Name)

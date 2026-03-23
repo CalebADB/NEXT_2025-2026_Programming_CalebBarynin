@@ -2,29 +2,27 @@
 
 namespace ge
 {
-    void GOrbitComp::Initialize(float Radius, float AngularSpeed, float AngularDistance, math::MVector3 Axis)
+    void GOrbitComp::Initialize(float Radius, float AngularSpeed, float AngularPosition, math::MVector3 Axis)
     {
         this->Radius = Radius;
         this->AngularSpeed = AngularSpeed;
-        this->AngularDistance = AngularDistance;
+        this->AngularPosition = AngularPosition;
         this->Axis = Axis;
+
+        RadialOrigin = math::MVector3(-Axis.Y, Axis.X, 0).GetNormalized();
     }
     void GOrbitComp::Update(float deltaTime)
     {
-        AngularDistance += AngularSpeed * deltaTime;
+        AngularPosition += AngularSpeed * deltaTime;
     }
     math::MVector3 GOrbitComp::GetOrbitRelPosition()
     {
-        math::MVector3 BaseRadialDisplacement = math::MVector3(Radius, 0, 0);
-        math::MQuaternion OrbitRotation = math::MQuaternion::FromAxisAngle(Axis, AngularDistance);
+        math::MVector3 RadialPosition = RadialOrigin.GetRotatedBy(math::MQuaternion::FromAxisAngle(Axis, AngularPosition)) * Radius;
 
-        return BaseRadialDisplacement.GetRotatedBy(OrbitRotation);;
+        return RadialPosition;
     }
     math::MQuaternion GOrbitComp::GetOrbitRelRotation()
     {
-        math::MVector3 BaseRadialDisplacement = math::MVector3(1, 0, 0);
-        math::MQuaternion OrbitRotation = math::MQuaternion::FromAxisAngle(Axis, -(AngularDistance + (AngularSpeed > 0 ? (math::M_PI / 1.0f) : 0.0f )));
-
-        return OrbitRotation;
+        return math::MQuaternion::Identity(); // math::MQuaternion::FromAxisAngle(Axis, AngularPosition);
     }
 };

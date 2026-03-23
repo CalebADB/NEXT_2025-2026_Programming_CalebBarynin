@@ -24,7 +24,7 @@ namespace ge
 		{};
 
 		virtual void Begin();
-		void Initialize(float Radius, float AngularSpeed, float AngularDistance = 0.0f, math::MVector3 Axis = math::MVector3::UpVector());
+		void Initialize(float Radius, float AngularSpeed, float AngularPosition = 0.0f, math::MVector3 Axis = math::MVector3::UpVector());
 
 	protected:
 		virtual void Update(float deltaTime);

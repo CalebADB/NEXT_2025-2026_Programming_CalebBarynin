@@ -39,8 +39,9 @@ namespace ge
     void ABullet::SetGameEntityData(FGameEntityData GameEntityData)
     {
         this->GameEntityData = GameEntityData;
+        PhysicalComp->SetBaseHealth(GameEntityData.Health);
         PhysicalComp->SetHealth(GameEntityData.Health);
-        PhysicalComp->SetDamage(GameEntityData.Damage); 
+        PhysicalComp->SetDamage(GameEntityData.Damage);
         PhysicalComp->SetReward(GameEntityData.Reward);
     }
     

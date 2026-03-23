@@ -102,7 +102,7 @@ namespace ge
             static MVector3 GetColorBluePlanet() { return MVector3::GetColorRGB(60, 80, 220); }
             static MVector3 GetColorGreenPlanet() { return MVector3::GetColorRGB(10, 220, 160); }
             static MVector3 GetColorPurplePlanet() { return MVector3::GetColorRGB(120, 60, 240); }
-            static MVector3 GetColorBrownPlanet() { return MVector3::GetColorRGB(148, 53, 173); }
+            static MVector3 GetColorBrownPlanet() { return MVector3::GetColorRGB(138, 153, 123); }
 
             static MVector3 GetColorBlueyStore() { return MVector3::GetColorRGB(40, 150, 200); }
 

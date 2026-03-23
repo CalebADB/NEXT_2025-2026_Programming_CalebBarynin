@@ -58,7 +58,7 @@ namespace ge
 	{
 		GUIComp::UpdateUI();
 
-		PlanetHealthBarComp->SetScalar(0.6f / 1.0f);
+		PlanetHealthBarComp->SetScalar(DefenseForcePlanet->GetHealth() / DefenseForcePlanet->GetBaseHealth());
 	}
 
 	void GUIDefenseForcePlanetInfoComp::RenderUI()

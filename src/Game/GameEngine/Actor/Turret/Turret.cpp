@@ -12,10 +12,9 @@ namespace ge
         AttachComp(PhysicalComp, ColliderComp);
         PhysicalComp->AddShape(ColliderComp);
 
-        MuzzleComp = GAMEWORLD->NewComp<GTurretMuzzleComp>(std::string("TurretMuzzleComp"));
-        AttachComp(this, MuzzleComp);
+
     }
-    void ATurret::Initialize(ECollisionMask CollisionMask, float ColliderRadius, math::MVector3 MuzzleDisplacment, EBulletType BulletType, float ReloadPeriod, float ExitSpeed)
+    void ATurret::Initialize(ECollisionMask CollisionMask, float ColliderRadius, math::MVector3 MuzzleDisplacment, int NumMuzzle, float MuzzleSpacingDegree, EBulletType BulletType, float ReloadPeriod, float ExitSpeed)
     {
         ATrigger::Initialize(math::MVector3::ZeroVector());
 
@@ -23,10 +22,19 @@ namespace ge
         ColliderComp->SetIsWireframe(true);
         PhysicalComp->SetCollisionMask(CollisionMask);
 
-        MuzzleComp->Initialize(BulletType, ReloadPeriod, ExitSpeed, MuzzleDisplacment);
-        math::MTransformData TransformData = math::MTransformData::Identity();
-        TransformData.Translate(MuzzleDisplacment);
-        MuzzleComp->SetLocalTransformData(TransformData);
+        float MuzzleSpacing = MuzzleSpacingDegree * math::M_DEG_TO_RAD;
+        float MuzzleOffset = -(MuzzleSpacing * (NumMuzzle - 1)) / 2;
+
+        for (int Idx = 0; Idx < NumMuzzle; Idx++)
+        {
+            GTurretMuzzleComp* MuzzleComp = GAMEWORLD->NewComp<GTurretMuzzleComp>(std::string("TurretMuzzleComp"));
+            AttachComp(this, MuzzleComp);
+            math::MVector3 MuzzleDirection = MuzzleDisplacment.GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::RightVector(), MuzzleOffset + (Idx * MuzzleSpacing)).GetNormalized()).GetNormalized();
+            MuzzleComp->Initialize(MuzzleDirection, BulletType, ReloadPeriod, ExitSpeed);
+            math::MTransformData TransformData = math::MTransformData::Identity();
+            TransformData.Translate(MuzzleDirection * MuzzleDisplacment.GetMagnitude());
+            MuzzleComp->SetLocalTransformData(TransformData);
+        }
     }
 
     void ATurret::Update(float deltaTime)
@@ -41,6 +49,7 @@ namespace ge
     void ATurret::SetGameEntityData(FGameEntityData GameEntityData)
     {
         this->GameEntityData = GameEntityData;
+        PhysicalComp->SetBaseHealth(GameEntityData.Health);
         PhysicalComp->SetHealth(GameEntityData.Health);
         PhysicalComp->SetDamage(GameEntityData.Damage);
         PhysicalComp->SetReward(GameEntityData.Reward);

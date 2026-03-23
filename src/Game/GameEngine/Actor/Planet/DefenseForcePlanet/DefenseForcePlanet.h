@@ -39,6 +39,8 @@ namespace ge
 
 	public:
 		bool GetIsUnlocked();
+		float GetBaseHealth();
+		float GetHealth();
 		void UnlockPlanet();
 		GTurretTrackComp* GetNearestTurretTrackComp(math::MVector3 Position);
 		bool AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position, float DegreeSpeed = 0.0f, float DegreeOffset = 0.0f);

@@ -53,6 +53,7 @@ namespace ge
         math::MVector3 PlanetSurfaceVelocity = math::MVector3::ZeroVector();
 
         // Game
+        float BaseHealth = 2.0f;
         float Health = 2.0f;
         float Damage = 1.0f;
         int Reward = 1;
@@ -96,9 +97,11 @@ namespace ge
         void StopMovement();
 
         // Game
+        void SetBaseHealth(float BaseHealth);
         void SetHealth(float Health);
         void SetDamage(float Damage);
         void SetReward(float Reward);
+        float GetBaseHealth();
         float GetHealth();
         float GetDamage();
         int GetReward();

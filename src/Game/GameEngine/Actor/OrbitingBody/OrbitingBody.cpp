@@ -15,9 +15,9 @@ namespace ge
         AActor::Begin();
     }
 
-    void AOrbitingBody::Initialize(float Radius, float AngularSpeed, float AngularDistance, math::MVector3 Axis)
+    void AOrbitingBody::Initialize(float Radius, float AngularSpeed, float AngularPosition, math::MVector3 Axis)
     {
-        OrbitComp->Initialize(Radius, AngularSpeed, AngularDistance, Axis);
+        OrbitComp->Initialize(Radius, AngularSpeed, AngularPosition, Axis);
     }
 
     void AOrbitingBody::Update(float deltaTime)

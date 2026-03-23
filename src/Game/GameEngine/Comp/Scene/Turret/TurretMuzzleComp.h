@@ -10,10 +10,10 @@ namespace ge
 	class GTurretMuzzleComp : public GSceneComp
 	{
 	private:
+		math::MVector3 MuzzleDirection = math::MVector3::UpVector();
 		EBulletType BulletType = EBulletType::Null;
 		float ReloadPeriod = 0.0f;
 		float ExitSpeed = 0.0f;
-		math::MVector3 MuzzleDirection = math::MVector3::UpVector();
 
 		float ReloadingTime = 0.0f;
 		bool bShouldFire = true;
@@ -24,7 +24,7 @@ namespace ge
 			GSceneComp(Name)
 		{
 		}
-		void Initialize(EBulletType BulletType, float ReloadPeriod, float ExitSpeed, math::MVector3 MuzzleDirection = math::MVector3::UpVector());
+		void Initialize(math::MVector3 MuzzleDirection, EBulletType BulletType, float ReloadPeriod, float ExitSpeed);
 
 	protected:
 		virtual void Update(float deltaTime);

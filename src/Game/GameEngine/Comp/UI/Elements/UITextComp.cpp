@@ -84,8 +84,20 @@ namespace ge
 	{
 		FormattedStrings.clear();
 
+		if (BaseStrings.size() < ParamStrings.size())
+		{
+			debug::Output(debug::Always, "Error: BaseStrings is smaller than ParamStrings");
+			return;
+		}
+
 		for (int ParamStringIdx = 0; ParamStringIdx < ParamStrings.size(); ParamStringIdx++)
 		{
+			if (BaseStrings[ParamStringIdx].size() < ParamStrings[ParamStringIdx].size())
+			{
+				debug::Output(debug::Always, "Error: BaseString line is smaller than ParamString line");
+				return;
+			}
+
 			std::string FormattedString = "";
 			for (int ParamIdx = 0; ParamIdx < ParamStrings[ParamStringIdx].size(); ParamIdx++)
 			{

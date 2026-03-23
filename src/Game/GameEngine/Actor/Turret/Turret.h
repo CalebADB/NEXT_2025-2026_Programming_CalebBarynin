@@ -16,10 +16,18 @@ namespace ge
 	enum struct ETurretType
 	{
 		BlueyBlaster,
+		BlueyShotgun,
 		PinkyBlaster,
+		PinkyShotgun,
 		Null
 	};
 
+	//struct FTurretMuzzleData
+	//{
+	//	GTurretMuzzleComp* MuzzleComp = nullptr;
+
+	//	math::MQuaternion RotationOffset = math::MQuaternion::Identity();
+	//};
 
 	class ATurret : public ATrigger
 	{
@@ -29,7 +37,8 @@ namespace ge
 	private:
 		GSphereShapeComp* ColliderComp = nullptr;
 
-		GTurretMuzzleComp* MuzzleComp = nullptr;
+		//std::vector<FTurretMuzzleData> MuzzleDatas;
+		std::vector<GTurretMuzzleComp*> MuzzleComps;
 
 		EBulletType BulletType = EBulletType::Null;
 		float ReloadPeriod = 0.0f;
@@ -46,7 +55,7 @@ namespace ge
 		};
 
 		virtual void Begin();
-		void Initialize(ECollisionMask CollisionMask, float ColliderRadius, math::MVector3 MuzzleDisplacment, EBulletType BulletType, float ReloadPeriod, float ExitSpeed);
+		void Initialize(ECollisionMask CollisionMask, float ColliderRadius, math::MVector3 MuzzleDisplacment, int NumMuzzle, float MuzzleSpacingDegree, EBulletType BulletType, float ReloadPeriod, float ExitSpeed);
 
 	protected:
 		virtual void Update(float deltaTime);

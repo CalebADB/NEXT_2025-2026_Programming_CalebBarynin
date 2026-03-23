@@ -63,9 +63,9 @@ namespace ge
 
 		int Reward = 0;
 
-		std::vector<std::string> PreceedingBaseText;
-		std::vector<std::string> ActiveBaseText;
-		std::vector<std::string> ProceedingBaseText;
+		std::vector<std::string> PreceedingBaseText = { "" };
+		std::vector<std::string> ActiveBaseText = { "" };
+		std::vector<std::string> ProceedingBaseText = { "" };
 
 		float PreceedingTime = 0.0f;
 		float ProceedingTime = 0.0f;

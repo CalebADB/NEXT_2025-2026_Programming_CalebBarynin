@@ -37,6 +37,9 @@ namespace ge
 		float GetFuelTankVersion() { return GameData->MrBluey.FuelTankVersion; };
 		float GetFuelLevelRatio() { return GameData->MrBluey.FuelLevel / GameData->MrBluey.MaxFuelLevel; };
 	
+		float GetBaseHealth() { return PhysicalComp->GetBaseHealth(); }
+		float GetHealth() { return PhysicalComp->GetHealth(); }
+
 		float GetLevelTime() { return LevelTime; };
 		bool GetIsGameWon() { return bIsGameWon; };
 
@@ -62,7 +65,7 @@ namespace ge
 		void UpgradeArmServos(float Price, int NewVersion, float NewMaxThrowImpulse);
 		void UpgradeArmServosCPU(float Price, int NewVersion, float NewWindUpRate);
 
-		bool AMrBluey::AttemptPurchaseTurret(ETurretType TurretType);
+		bool AttemptPurchaseTurret(ETurretType TurretType);
 
 	protected:
 		virtual void Update(float deltaTime);

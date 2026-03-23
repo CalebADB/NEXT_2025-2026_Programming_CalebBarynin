@@ -50,6 +50,7 @@ namespace ge
         template<typename... Args>
         void Output(EOutputType Type, const char* InString, Args... args)
         {
+            return;
             switch (Type)
             {
             case Initialize:
@@ -77,7 +78,7 @@ namespace ge
 
             if (Type == EOutputType::ToScreen)
             {
-                //OutputLog.Log.push_back(Buffer);
+                OutputLog.Log.push_back(Buffer);
             }
             else if (Type == EOutputType::ToScreenFrameLife_A)
             {

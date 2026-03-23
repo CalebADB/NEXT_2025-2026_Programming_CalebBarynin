@@ -26,6 +26,16 @@ namespace ge
         return bIsUnlocked;
     }
 
+    float ADefenseForcePlanet::GetBaseHealth()
+    {
+        return PhysicalComp->GetBaseHealth();
+    }
+
+    float ADefenseForcePlanet::GetHealth()
+    {
+        return PhysicalComp->GetHealth();
+    }
+
     void ADefenseForcePlanet::UnlockPlanet()
     {
         bIsUnlocked = true;
@@ -69,7 +79,8 @@ namespace ge
         switch (TurretType)
         {
         case ETurretType::BlueyBlaster:
-        {            
+        case ETurretType::BlueyShotgun:
+        {
             return NearestTurretTrackComp->AttemptPlaceBlueyTurret(TurretType, Position);;
         }
         }
@@ -88,6 +99,7 @@ namespace ge
         switch (TurretType)
         {
         case ETurretType::PinkyBlaster:
+        case ETurretType::PinkyShotgun:
         {
             TurretTrackComps[TurretTrackIdx]->PlacePinkyTurret(TurretType, Radius, DegreeAngle, DegreeSpeed, DegreeOffset);
             break;
@@ -98,6 +110,7 @@ namespace ge
     void ADefenseForcePlanet::SetGameEntityData(FGameEntityData GameEntityData)
     {
         this->GameEntityData = GameEntityData;
+        PhysicalComp->SetBaseHealth(GameEntityData.Health);
         PhysicalComp->SetHealth(GameEntityData.Health);
         PhysicalComp->SetDamage(GameEntityData.Damage);
         PhysicalComp->SetReward(GameEntityData.Reward);

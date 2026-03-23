@@ -8,12 +8,16 @@ namespace ge
     {
         ADefenseForcePlanet::Begin();
 
+        OrbitingPlanet = GAMEWORLD->SpawnActor<AOrbitingSpherePlanet>(std::string("OrbitingPlanet"), this, math::MVector3::ZeroVector(), math::MQuaternion::Identity());
     }
 
     void APurpleDefenseForcePlanet::Initialize()
     {
         float SurfaceRadius = 12.0f;
-        ADefenseForcePlanet::Initialize("Brown Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorPurplePlanet());
+        ADefenseForcePlanet::Initialize("Purple Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorPurplePlanet());
+
+        OrbitingPlanet->Initialize(5, 1, 10, math::MVector3::GetColorPurplePlanet() * 0.6, SurfaceRadius * 2, 10 * math::M_DEG_TO_RAD, 0, math::MVector3(0,1,0).GetNormalized());
+        this->AttachActor(OrbitingPlanet);
 
         GTurretTrackComp* TurretTrackComp1 = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp1"));
         AttachComp(this, TurretTrackComp1);
@@ -22,7 +26,7 @@ namespace ge
 
         GTurretTrackComp* TurretTrackComp2 = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp2"));
         AttachComp(this, TurretTrackComp2);
-        TurretTrackComp2->Initialize(SurfaceRadius, math::MVector3(1, 1, 1).GetNormalized(), math::MVector3::GetColorGold());
+        TurretTrackComp2->Initialize(SurfaceRadius, math::MVector3::OneVector().GetNormalized(), math::MVector3::GetColorGold());
         TurretTrackComps.push_back(TurretTrackComp2);
     }
 
