@@ -36,6 +36,7 @@ events:
     found: "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCCompilerId.c.in"
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -68,7 +69,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
   -
     kind: "message-v1"
     backtrace:
@@ -84,8 +89,8 @@ events:
       
       The output was:
       0
-      MSBuild version 17.14.23+b0019275e for .NET Framework
-      Build started 2026-01-17 4:38:20 AM.
+      MSBuild version 17.14.40+3e7442088 for .NET Framework
+      Build started 2026-03-24 3:19:17 AM.
       
       Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\4.2.1\\CompilerIdC\\CompilerIdC.vcxproj" on node 1 (default targets).
       PrepareForBuild:
@@ -114,7 +119,7 @@ events:
           0 Warning(s)
           0 Error(s)
       
-      Time Elapsed 00:00:00.81
+      Time Elapsed 00:00:00.77
       
       
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
@@ -147,6 +152,7 @@ events:
       - "link"
     candidate_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/"
       - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
       - "C:/VulkanSDK/1.3.280.0/Bin/"
@@ -179,12 +185,17 @@ events:
       - "C:/Users/TN-2019/AppData/Local/Programs/Microsoft VS Code/bin/"
       - "C:/ghcup/bin/"
       - "C:/DeveloperTools/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/"
+      - "C:/Users/TN-2019/.local/bin/"
+      - "C:/sqlite/"
       - "C:/Users/TN-2019/.dotnet/tools/"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/"
     searched_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.com"
     found: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -217,7 +228,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -241,6 +256,7 @@ events:
       - "lld-link"
     candidate_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/"
       - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
       - "C:/VulkanSDK/1.3.280.0/Bin/"
@@ -273,11 +289,18 @@ events:
       - "C:/Users/TN-2019/AppData/Local/Programs/Microsoft VS Code/bin/"
       - "C:/ghcup/bin/"
       - "C:/DeveloperTools/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/"
+      - "C:/Users/TN-2019/.local/bin/"
+      - "C:/sqlite/"
       - "C:/Users/TN-2019/.dotnet/tools/"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/"
     searched_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.com"
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.exe"
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/lld-link.com"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/lld-link.exe"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/lld-link"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link.com"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link.exe"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link"
@@ -374,12 +397,25 @@ events:
       - "C:/DeveloperTools/lld-link.com"
       - "C:/DeveloperTools/lld-link.exe"
       - "C:/DeveloperTools/lld-link"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/lld-link.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/lld-link.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/lld-link"
+      - "C:/Users/TN-2019/.local/bin/lld-link.com"
+      - "C:/Users/TN-2019/.local/bin/lld-link.exe"
+      - "C:/Users/TN-2019/.local/bin/lld-link"
+      - "C:/sqlite/lld-link.com"
+      - "C:/sqlite/lld-link.exe"
+      - "C:/sqlite/lld-link"
       - "C:/Users/TN-2019/.dotnet/tools/lld-link.com"
       - "C:/Users/TN-2019/.dotnet/tools/lld-link.exe"
       - "C:/Users/TN-2019/.dotnet/tools/lld-link"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/lld-link.com"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/lld-link.exe"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/lld-link"
     found: false
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -412,7 +448,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -434,6 +474,7 @@ events:
       - "link"
     candidate_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/"
       - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
       - "C:/VulkanSDK/1.3.280.0/Bin/"
@@ -466,12 +507,17 @@ events:
       - "C:/Users/TN-2019/AppData/Local/Programs/Microsoft VS Code/bin/"
       - "C:/ghcup/bin/"
       - "C:/DeveloperTools/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/"
+      - "C:/Users/TN-2019/.local/bin/"
+      - "C:/sqlite/"
       - "C:/Users/TN-2019/.dotnet/tools/"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/"
     searched_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.com"
     found: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -504,7 +550,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -526,6 +576,7 @@ events:
       - "mt"
     candidate_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/"
       - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
       - "C:/VulkanSDK/1.3.280.0/Bin/"
@@ -558,11 +609,18 @@ events:
       - "C:/Users/TN-2019/AppData/Local/Programs/Microsoft VS Code/bin/"
       - "C:/ghcup/bin/"
       - "C:/DeveloperTools/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/"
+      - "C:/Users/TN-2019/.local/bin/"
+      - "C:/sqlite/"
       - "C:/Users/TN-2019/.dotnet/tools/"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/"
     searched_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt.com"
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt.exe"
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/mt.com"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/mt.exe"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/mt"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/mt.com"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/mt.exe"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/mt"
@@ -659,12 +717,25 @@ events:
       - "C:/DeveloperTools/mt.com"
       - "C:/DeveloperTools/mt.exe"
       - "C:/DeveloperTools/mt"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/mt.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/mt.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/mt"
+      - "C:/Users/TN-2019/.local/bin/mt.com"
+      - "C:/Users/TN-2019/.local/bin/mt.exe"
+      - "C:/Users/TN-2019/.local/bin/mt"
+      - "C:/sqlite/mt.com"
+      - "C:/sqlite/mt.exe"
+      - "C:/sqlite/mt"
       - "C:/Users/TN-2019/.dotnet/tools/mt.com"
       - "C:/Users/TN-2019/.dotnet/tools/mt.exe"
       - "C:/Users/TN-2019/.dotnet/tools/mt"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/mt.com"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/mt.exe"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/mt"
     found: false
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -697,7 +768,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -719,6 +794,7 @@ events:
       - "lib"
     candidate_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/"
       - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
       - "C:/VulkanSDK/1.3.280.0/Bin/"
@@ -751,12 +827,17 @@ events:
       - "C:/Users/TN-2019/AppData/Local/Programs/Microsoft VS Code/bin/"
       - "C:/ghcup/bin/"
       - "C:/DeveloperTools/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/"
+      - "C:/Users/TN-2019/.local/bin/"
+      - "C:/sqlite/"
       - "C:/Users/TN-2019/.dotnet/tools/"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/"
     searched_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lib.com"
     found: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lib.exe"
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -789,7 +870,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -817,6 +902,7 @@ events:
     found: "C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeCXXCompilerId.cpp.in"
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -849,7 +935,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
   -
     kind: "message-v1"
     backtrace:
@@ -865,8 +955,8 @@ events:
       
       The output was:
       0
-      MSBuild version 17.14.23+b0019275e for .NET Framework
-      Build started 2026-01-17 4:38:21 AM.
+      MSBuild version 17.14.40+3e7442088 for .NET Framework
+      Build started 2026-03-24 3:19:18 AM.
       
       Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\4.2.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
       PrepareForBuild:
@@ -895,7 +985,7 @@ events:
           0 Warning(s)
           0 Error(s)
       
-      Time Elapsed 00:00:00.77
+      Time Elapsed 00:00:00.73
       
       
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
@@ -928,6 +1018,7 @@ events:
       - "lld-link"
     candidate_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/"
       - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
       - "C:/VulkanSDK/1.3.280.0/Bin/"
@@ -960,11 +1051,18 @@ events:
       - "C:/Users/TN-2019/AppData/Local/Programs/Microsoft VS Code/bin/"
       - "C:/ghcup/bin/"
       - "C:/DeveloperTools/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/"
+      - "C:/Users/TN-2019/.local/bin/"
+      - "C:/sqlite/"
       - "C:/Users/TN-2019/.dotnet/tools/"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/"
     searched_directories:
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.com"
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.exe"
       - "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/lld-link.com"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/lld-link.exe"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/lld-link"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link.com"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link.exe"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/lld-link"
@@ -1061,12 +1159,25 @@ events:
       - "C:/DeveloperTools/lld-link.com"
       - "C:/DeveloperTools/lld-link.exe"
       - "C:/DeveloperTools/lld-link"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/lld-link.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/lld-link.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/lld-link"
+      - "C:/Users/TN-2019/.local/bin/lld-link.com"
+      - "C:/Users/TN-2019/.local/bin/lld-link.exe"
+      - "C:/Users/TN-2019/.local/bin/lld-link"
+      - "C:/sqlite/lld-link.com"
+      - "C:/sqlite/lld-link.exe"
+      - "C:/sqlite/lld-link"
       - "C:/Users/TN-2019/.dotnet/tools/lld-link.com"
       - "C:/Users/TN-2019/.dotnet/tools/lld-link.exe"
       - "C:/Users/TN-2019/.dotnet/tools/lld-link"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/lld-link.com"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/lld-link.exe"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/lld-link"
     found: false
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -1099,7 +1210,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
   -
     kind: "find-v1"
     backtrace:
@@ -1123,6 +1238,7 @@ events:
     names:
       - "rc"
     candidate_directories:
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/"
       - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
       - "C:/VulkanSDK/1.3.280.0/Bin/"
@@ -1155,7 +1271,11 @@ events:
       - "C:/Users/TN-2019/AppData/Local/Programs/Microsoft VS Code/bin/"
       - "C:/ghcup/bin/"
       - "C:/DeveloperTools/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/"
+      - "C:/Users/TN-2019/.local/bin/"
+      - "C:/sqlite/"
       - "C:/Users/TN-2019/.dotnet/tools/"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/"
       - "C:/Program Files/bin/"
       - "C:/Program Files/sbin/"
       - "C:/Program Files/"
@@ -1169,6 +1289,9 @@ events:
       - "C:/Program Files (x86)/UbiTorContestAPI/sbin/"
       - "C:/Program Files (x86)/UbiTorContestAPI/"
     searched_directories:
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/rc.com"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/rc.exe"
+      - "C:/Program Files/Eclipse Adoptium/jdk-25.0.1.8-hotspot/bin/rc"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/rc.com"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/rc.exe"
       - "C:/Program Files/Common Files/Oracle/Java/javapath/rc"
@@ -1265,9 +1388,21 @@ events:
       - "C:/DeveloperTools/rc.com"
       - "C:/DeveloperTools/rc.exe"
       - "C:/DeveloperTools/rc"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/rc.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/rc.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2025.3.2/bin/rc"
+      - "C:/Users/TN-2019/.local/bin/rc.com"
+      - "C:/Users/TN-2019/.local/bin/rc.exe"
+      - "C:/Users/TN-2019/.local/bin/rc"
+      - "C:/sqlite/rc.com"
+      - "C:/sqlite/rc.exe"
+      - "C:/sqlite/rc"
       - "C:/Users/TN-2019/.dotnet/tools/rc.com"
       - "C:/Users/TN-2019/.dotnet/tools/rc.exe"
       - "C:/Users/TN-2019/.dotnet/tools/rc"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/rc.com"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/rc.exe"
+      - "C:/Program Files/JetBrains/JetBrains Rider 2025.3.3/bin/rc"
       - "C:/Program Files/bin/rc.com"
       - "C:/Program Files/bin/rc.exe"
       - "C:/Program Files/bin/rc"
@@ -1307,6 +1442,7 @@ events:
     found: false
     search_context:
       ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\\bin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
         - "C:\\VulkanSDK\\1.3.280.0\\Bin"
@@ -1339,7 +1475,11 @@ events:
         - "C:\\Users\\TN-2019\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
         - "C:\\ghcup\\bin"
         - "c:\\DeveloperTools"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.3.2\\bin"
+        - "C:\\Users\\TN-2019\\.local\\bin"
+        - "C:\\sqlite"
         - "C:\\Users\\TN-2019\\.dotnet\\tools"
+        - "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin"
       CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/UbiTorContestAPI"
       CMAKE_SYSTEM_PREFIX_PATH:
         - "C:/Program Files"
@@ -1355,8 +1495,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-p7z4j6"
-      binary: "C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-p7z4j6"
+      source: "C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-6x5van"
+      binary: "C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-6x5van"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
       CMAKE_C_FLAGS_DEBUG: "/Ob0 /Od"
@@ -1365,39 +1505,39 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-p7z4j6'
+        Change Dir: 'C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-6x5van'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_46cc8.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
-        MSBuild version 17.14.23+b0019275e for .NET Framework
-        Build started 2026-01-17 4:38:23 AM.
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_8c140.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.40+3e7442088 for .NET Framework
+        Build started 2026-03-24 3:19:20 AM.
         
-        Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-p7z4j6\\cmTC_46cc8.vcxproj" on node 1 (default targets).
+        Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-6x5van\\cmTC_8c140.vcxproj" on node 1 (default targets).
         PrepareForBuild:
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-p7z4j6\\Debug\\".
-          Creating directory "cmTC_46cc8.dir\\Debug\\cmTC_46cc8.tlog\\".
+          Creating directory "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-6x5van\\Debug\\".
+          Creating directory "cmTC_8c140.dir\\Debug\\cmTC_8c140.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_46cc8.dir\\Debug\\cmTC_46cc8.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_46cc8.dir\\Debug\\cmTC_46cc8.tlog\\unsuccessfulbuild".
+          Creating "cmTC_8c140.dir\\Debug\\cmTC_8c140.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_8c140.dir\\Debug\\cmTC_8c140.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_46cc8.dir\\Debug\\\\" /Fd"cmTC_46cc8.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.2\\Modules\\CMakeCCompilerABI.c"
-          Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35222 for x64
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_8c140.dir\\Debug\\\\" /Fd"cmTC_8c140.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.2\\Modules\\CMakeCCompilerABI.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35223 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_46cc8.dir\\Debug\\\\" /Fd"cmTC_46cc8.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.2\\Modules\\CMakeCCompilerABI.c"
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_8c140.dir\\Debug\\\\" /Fd"cmTC_8c140.dir\\Debug\\vc143.pdb" /external:W1 /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.2\\Modules\\CMakeCCompilerABI.c"
           CMakeCCompilerABI.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-p7z4j6\\Debug\\cmTC_46cc8.exe" /INCREMENTAL /ILK:"cmTC_46cc8.dir\\Debug\\cmTC_46cc8.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-p7z4j6/Debug/cmTC_46cc8.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-p7z4j6/Debug/cmTC_46cc8.lib" /MACHINE:X64  /machine:x64 cmTC_46cc8.dir\\Debug\\CMakeCCompilerABI.obj
-          cmTC_46cc8.vcxproj -> C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-p7z4j6\\Debug\\cmTC_46cc8.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-6x5van\\Debug\\cmTC_8c140.exe" /INCREMENTAL /ILK:"cmTC_8c140.dir\\Debug\\cmTC_8c140.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-6x5van/Debug/cmTC_8c140.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-6x5van/Debug/cmTC_8c140.lib" /MACHINE:X64  /machine:x64 cmTC_8c140.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_8c140.vcxproj -> C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-6x5van\\Debug\\cmTC_8c140.exe
         FinalizeBuildStatus:
-          Deleting file "cmTC_46cc8.dir\\Debug\\cmTC_46cc8.tlog\\unsuccessfulbuild".
-          Touching "cmTC_46cc8.dir\\Debug\\cmTC_46cc8.tlog\\cmTC_46cc8.lastbuildstate".
-        Done Building Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-p7z4j6\\cmTC_46cc8.vcxproj" (default targets).
+          Deleting file "cmTC_8c140.dir\\Debug\\cmTC_8c140.tlog\\unsuccessfulbuild".
+          Touching "cmTC_8c140.dir\\Debug\\cmTC_8c140.tlog\\cmTC_8c140.lastbuildstate".
+        Done Building Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-6x5van\\cmTC_8c140.vcxproj" (default targets).
         
         Build succeeded.
             0 Warning(s)
             0 Error(s)
         
-        Time Elapsed 00:00:00.75
+        Time Elapsed 00:00:00.71
         
       exitCode: 0
   -
@@ -1426,7 +1566,7 @@ events:
       - "CMakeLists.txt:7 (project)"
     message: |
       Running the C compiler's linker: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
-      Microsoft (R) Incremental Linker Version 14.44.35222.0
+      Microsoft (R) Incremental Linker Version 14.44.35223.0
       Copyright (C) Microsoft Corporation.  All rights reserved.
   -
     kind: "try_compile-v1"
@@ -1437,8 +1577,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-bk36v6"
-      binary: "C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-bk36v6"
+      source: "C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-xr5pn9"
+      binary: "C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-xr5pn9"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/Ob0 /Od"
@@ -1448,39 +1588,39 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-bk36v6'
+        Change Dir: 'C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-xr5pn9'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d8698.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
-        MSBuild version 17.14.23+b0019275e for .NET Framework
-        Build started 2026-01-17 4:38:24 AM.
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_ca022.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.40+3e7442088 for .NET Framework
+        Build started 2026-03-24 3:19:21 AM.
         
-        Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-bk36v6\\cmTC_d8698.vcxproj" on node 1 (default targets).
+        Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-xr5pn9\\cmTC_ca022.vcxproj" on node 1 (default targets).
         PrepareForBuild:
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-bk36v6\\Debug\\".
-          Creating directory "cmTC_d8698.dir\\Debug\\cmTC_d8698.tlog\\".
+          Creating directory "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-xr5pn9\\Debug\\".
+          Creating directory "cmTC_ca022.dir\\Debug\\cmTC_ca022.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_d8698.dir\\Debug\\cmTC_d8698.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_d8698.dir\\Debug\\cmTC_d8698.tlog\\unsuccessfulbuild".
+          Creating "cmTC_ca022.dir\\Debug\\cmTC_ca022.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_ca022.dir\\Debug\\cmTC_ca022.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /std:c++17 /Fo"cmTC_d8698.dir\\Debug\\\\" /Fd"cmTC_d8698.dir\\Debug\\vc143.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.2\\Modules\\CMakeCXXCompilerABI.cpp"
-          Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35222 for x64
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /std:c++17 /Fo"cmTC_ca022.dir\\Debug\\\\" /Fd"cmTC_ca022.dir\\Debug\\vc143.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.2\\Modules\\CMakeCXXCompilerABI.cpp"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35223 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /std:c++17 /Fo"cmTC_d8698.dir\\Debug\\\\" /Fd"cmTC_d8698.dir\\Debug\\vc143.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.2\\Modules\\CMakeCXXCompilerABI.cpp"
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /std:c++17 /Fo"cmTC_ca022.dir\\Debug\\\\" /Fd"cmTC_ca022.dir\\Debug\\vc143.pdb" /external:W1 /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.2\\Modules\\CMakeCXXCompilerABI.cpp"
           CMakeCXXCompilerABI.cpp
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-bk36v6\\Debug\\cmTC_d8698.exe" /INCREMENTAL /ILK:"cmTC_d8698.dir\\Debug\\cmTC_d8698.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-bk36v6/Debug/cmTC_d8698.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-bk36v6/Debug/cmTC_d8698.lib" /MACHINE:X64  /machine:x64 cmTC_d8698.dir\\Debug\\CMakeCXXCompilerABI.obj
-          cmTC_d8698.vcxproj -> C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-bk36v6\\Debug\\cmTC_d8698.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-xr5pn9\\Debug\\cmTC_ca022.exe" /INCREMENTAL /ILK:"cmTC_ca022.dir\\Debug\\cmTC_ca022.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-xr5pn9/Debug/cmTC_ca022.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/build/win64/CMakeFiles/CMakeScratch/TryCompile-xr5pn9/Debug/cmTC_ca022.lib" /MACHINE:X64  /machine:x64 cmTC_ca022.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_ca022.vcxproj -> C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-xr5pn9\\Debug\\cmTC_ca022.exe
         FinalizeBuildStatus:
-          Deleting file "cmTC_d8698.dir\\Debug\\cmTC_d8698.tlog\\unsuccessfulbuild".
-          Touching "cmTC_d8698.dir\\Debug\\cmTC_d8698.tlog\\cmTC_d8698.lastbuildstate".
-        Done Building Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-bk36v6\\cmTC_d8698.vcxproj" (default targets).
+          Deleting file "cmTC_ca022.dir\\Debug\\cmTC_ca022.tlog\\unsuccessfulbuild".
+          Touching "cmTC_ca022.dir\\Debug\\cmTC_ca022.tlog\\cmTC_ca022.lastbuildstate".
+        Done Building Project "C:\\Users\\TN-2019\\Desktop\\Work\\Ubisoft\\Next2026\\NEXT_2025-2026_Programming_CalebBarynin\\build\\win64\\CMakeFiles\\CMakeScratch\\TryCompile-xr5pn9\\cmTC_ca022.vcxproj" (default targets).
         
         Build succeeded.
             0 Warning(s)
             0 Error(s)
         
-        Time Elapsed 00:00:00.74
+        Time Elapsed 00:00:00.69
         
       exitCode: 0
   -
@@ -1509,6 +1649,6 @@ events:
       - "CMakeLists.txt:7 (project)"
     message: |
       Running the CXX compiler's linker: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
-      Microsoft (R) Incremental Linker Version 14.44.35222.0
+      Microsoft (R) Incremental Linker Version 14.44.35223.0
       Copyright (C) Microsoft Corporation.  All rights reserved.
 ...

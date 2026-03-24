@@ -59,6 +59,11 @@ namespace ge
 			debug::Output(debug::EOutputType::Always, "Debug: Health_%f, BaseHealth_%f", MrBluey->GetHealth(), MrBluey->GetBaseHealth());
 		}
 		MrBlueyHealthBarComp->SetScalar(MrBluey->GetHealth() / MrBluey->GetBaseHealth());
+
+		for (GUIDefenseForcePlanetInfoComp* PlanetInfoComp : PlanetInfoComps)
+		{
+			PlanetInfoComp->UpdateUI();
+		}
 	}
 
 	void GUIDefenseForceInfoComp::RenderUI()
@@ -83,5 +88,17 @@ namespace ge
 		PlanetInfoComp->Initialize(MrBluey, DefenseForcePlanet, PlanetInfoComps.size(), Spacing, Height, NameTextLength, HealthBarLength);
 
 		PlanetInfoComps.push_back(PlanetInfoComp);
+	}
+	void GUIDefenseForceInfoComp::SetPlanetHealth(ADefenseForcePlanet* DefenseForcePlanet, float BaseHealth, float Health)
+	{
+		for (GUIDefenseForcePlanetInfoComp* PlanetInfoComp : PlanetInfoComps)
+		{
+			if (!PlanetInfoComp->GetIsSamePlanet(DefenseForcePlanet))
+			{
+				continue;
+			}
+
+			PlanetInfoComp->SetValues(BaseHealth, Health);
+		}
 	}
 }

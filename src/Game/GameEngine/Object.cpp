@@ -25,7 +25,7 @@ namespace ge
 	{
 		if (!bIsGameNameDefined)
 		{
-			debug::Output(debug::EOutputType::Always, "Object_%s is accessing undefined game name", this->GetName());
+			debug::Output(debug::EOutputType::Always, "Object_%s is accessing undefined game name", this->GetCharName());
 			return Name;
 		}
 

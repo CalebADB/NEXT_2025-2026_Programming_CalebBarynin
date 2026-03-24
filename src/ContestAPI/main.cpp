@@ -144,10 +144,10 @@ void Idle()
 			gRenderUpdateTimes = !gRenderUpdateTimes;
 		}
 
-		if (App::IsKeyPressed(APP_QUIT_KEY))
-		{		
-			glutLeaveMainLoop();
-		}
+		//if (App::IsKeyPressed(APP_QUIT_KEY))
+		//{		
+		//	glutLeaveMainLoop();
+		//}
 #endif //BUILD_PLATFORM_WINDOWS
 		gUpdateDeltaTime.Start();
 	}

@@ -49,7 +49,7 @@ namespace ge
 
 		PlanetNameTextComp->SetParamText({ {"", ""}});
 
-		PlanetLockedTextComp->SetBaseText({ {"Unlocked at _____"} });
+		PlanetLockedTextComp->SetBaseText({ {""} });
 
 		PlanetLockedTextComp->SetParamText({ {""} });
 	}
@@ -58,7 +58,15 @@ namespace ge
 	{
 		GUIComp::UpdateUI();
 
-		PlanetHealthBarComp->SetScalar(DefenseForcePlanet->GetHealth() / DefenseForcePlanet->GetBaseHealth());
+		if (DefenseForcePlanet->GetIsUnlocked())
+		{
+			PlanetHealthBarComp->SetScalar(DefenseForcePlanet->GetHealth() / DefenseForcePlanet->GetBaseHealth());
+		}
+		else
+		{
+			PlanetLockedTextComp->SetParamText(DefenseForcePlanet->GetPlanetUnlockParamText());
+		}
+
 	}
 
 	void GUIDefenseForcePlanetInfoComp::RenderUI()
@@ -78,8 +86,18 @@ namespace ge
 		
 	}
 
-	void GUIDefenseForcePlanetInfoComp::SetValues()
+	void GUIDefenseForcePlanetInfoComp::SetValues(float BaseHealth, float Health)
 	{
+		PlanetHealthBarComp->SetScalar(Health / BaseHealth);
 
+	}
+	bool GUIDefenseForcePlanetInfoComp::GetIsSamePlanet(ADefenseForcePlanet* DefenseForcePlanet)
+	{
+		if (this->DefenseForcePlanet == DefenseForcePlanet)
+		{
+			return true;
+		}
+
+		return false;
 	}
 }

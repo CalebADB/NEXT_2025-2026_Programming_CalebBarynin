@@ -16,8 +16,12 @@ namespace ge
 		bool bIsUnlocked = false;
 
 		float TurretTrackDisplacement = 0.2f;
+		float BaseHealth = 1.0f;
+		float Health = 1.0f;
 
 	protected:
+		std::vector<std::vector<std::string>> PlanetLockedParamText;
+
 		FGameEntityData GameEntityData;
 
 
@@ -41,6 +45,9 @@ namespace ge
 		bool GetIsUnlocked();
 		float GetBaseHealth();
 		float GetHealth();
+		void SetHealth(float Health);
+
+		const std::vector<std::vector<std::string>> GetPlanetUnlockParamText() const;
 		void UnlockPlanet();
 		GTurretTrackComp* GetNearestTurretTrackComp(math::MVector3 Position);
 		bool AttemptPlaceTurret(ETurretType TurretType, math::MVector3 Position, float DegreeSpeed = 0.0f, float DegreeOffset = 0.0f);

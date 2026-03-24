@@ -14,6 +14,7 @@ namespace ge
     {
         SetGameName(GameName);
         ASpherePlanet::Initialize(1.0f, math::MVector3::ZeroVector(), SurfaceRadius, GravityStrength, GravityReachRadius, Color);
+        PhysicalComp->SetCollisionMask(ECollisionMask::BlueyPlanet);
     }
 
     void ADefenseForcePlanet::Update(float deltaTime)
@@ -28,12 +29,21 @@ namespace ge
 
     float ADefenseForcePlanet::GetBaseHealth()
     {
-        return PhysicalComp->GetBaseHealth();
+        return BaseHealth;
     }
 
     float ADefenseForcePlanet::GetHealth()
     {
-        return PhysicalComp->GetHealth();
+        return Health;
+    }
+    void ADefenseForcePlanet::SetHealth(float Health)
+    {
+        this->Health = Health;
+    }
+
+    const std::vector<std::vector<std::string>> ADefenseForcePlanet::GetPlanetUnlockParamText() const
+    {
+        return PlanetLockedParamText;
     }
 
     void ADefenseForcePlanet::UnlockPlanet()
@@ -110,6 +120,10 @@ namespace ge
     void ADefenseForcePlanet::SetGameEntityData(FGameEntityData GameEntityData)
     {
         this->GameEntityData = GameEntityData;
+
+        BaseHealth = GameEntityData.Health;
+        Health = GameEntityData.Health;
+
         PhysicalComp->SetBaseHealth(GameEntityData.Health);
         PhysicalComp->SetHealth(GameEntityData.Health);
         PhysicalComp->SetDamage(GameEntityData.Damage);

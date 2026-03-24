@@ -50,7 +50,6 @@ namespace ge
         template<typename... Args>
         void Output(EOutputType Type, const char* InString, Args... args)
         {
-            return;
             switch (Type)
             {
             case Initialize:

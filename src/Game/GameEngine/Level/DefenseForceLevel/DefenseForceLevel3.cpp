@@ -28,10 +28,12 @@ namespace ge
         bIsDefenseForceLevel = true;
 
         PurpleDefenseForcePlanet = GAMEWORLD->SpawnActor<APurpleDefenseForcePlanet>(std::string("PurpleDefenseForcePlanet"), GAMEWORLD, math::MVector3(0.0f, 1.0f, 30.0f), math::MQuaternion::Identity());
-        PurpleDefenseForcePlanet->Initialize();
+        PurpleDefenseForcePlanet->Initialize(); 
+        PurpleDefenseForcePlanet->SetGameEntityData(GameData->PurpleDefenseForcePlanetEntityData);
 
         BrownDefenseForcePlanet = GAMEWORLD->SpawnActor<ABrownDefenseForcePlanet>(std::string("BrownDefenseForcePlanet"), GAMEWORLD, math::MVector3(30.0f, 25.0f, 70.0f), math::MQuaternion::Identity());
         BrownDefenseForcePlanet->Initialize();
+        BrownDefenseForcePlanet->SetGameEntityData(GameData->BrownDefenseForcePlanetEntityData);
 
         MrBluey = BuildMrBluey(GameData, math::MVector3(10.0f, 10.0f, 10.0f));
         MrBluey->PlayerBuildingArmComp->UnlockDefenseForcePlanet(PurpleDefenseForcePlanet);
@@ -123,7 +125,7 @@ namespace ge
 
                 PurpleDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
-                    0.0f, -35.0f);
+                    0.0f, -25.0f);
             }
 
             int NumMrPinkyTargetActors = 0;

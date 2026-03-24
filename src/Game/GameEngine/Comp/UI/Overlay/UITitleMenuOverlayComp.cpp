@@ -90,9 +90,9 @@ namespace ge
 		FuelScalarBarComp->Initialize(MrBluey);
 
 		StoreMenuLevelSelectButtonComp->Initialize(math::MVector2(60.0f, 60.0f), CursorComp);
-		DefenseForceLevel1LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 275.0f), CursorComp, 1, Course1Reward);
-		DefenseForceLevel2LevelSelectButtonComp->Initialize(math::MVector2(240.0f, 250.0f), CursorComp, 2, Course2Reward);
-		DefenseForceLevel3LevelSelectButtonComp->Initialize(math::MVector2(424.0f, 225.0f), CursorComp, 3, Course3Reward);
+		DefenseForceLevel1LevelSelectButtonComp->Initialize(math::MVector2(55.0f, 325.0f), CursorComp, 1, Course1Reward);
+		DefenseForceLevel2LevelSelectButtonComp->Initialize(math::MVector2(340.0f, 300.0f), CursorComp, 2, Course2Reward);
+		DefenseForceLevel3LevelSelectButtonComp->Initialize(math::MVector2(624.0f, 275.0f), CursorComp, 3, Course3Reward);
 
 		StoreMenuLevelSelectButtonCompPtr = StoreMenuLevelSelectButtonComp;
 		DefenseForceLevel1LevelSelectButtonCompPtr = DefenseForceLevel1LevelSelectButtonComp;
@@ -163,7 +163,7 @@ namespace ge
 		BackgroundTitleBoxComp->Initialize(
 			math::MVector2(FrameBorder, UnlockBoxHeight + DefenseForceLevelBoxHeight + FrameBorder), // Position
 			math::MVector2(LeftComponentsLength - (2 * FrameBorder), TitleBoxHeight - (2 * FrameBorder)), // Size
-			false, 1, math::MVector3::GetColorFrameBackgroundBorder(), true, math::MVector3::GetColorFrameBackground()// Box
+			false, 5, math::MVector3::GetColorFrameBackgroundBorder(), true, math::MVector3::GetColorFrameBackground()// Box
 		);
 		
 		BackgroundDefenseForceLevelBoxComp->Initialize(

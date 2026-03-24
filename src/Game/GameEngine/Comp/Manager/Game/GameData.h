@@ -99,7 +99,13 @@ namespace ge
 			1000.0f,
 			600,
 			0);
-			
+
+		FGameEntityData BlueyShotgunTurretEntityData = FGameEntityData(
+			1000.0f,
+			1000.0f,
+			600,
+			0);
+
 		FGameEntityData BlueyBlasterBulletEntityData = FGameEntityData(
 			500.0f,
 			60.0f,
@@ -113,6 +119,12 @@ namespace ge
 			200,
 			2500);
 
+		FGameEntityData PinkyShotgunTurretEntityData = FGameEntityData(
+			500.0f,
+			500.0f,
+			200,
+			2500);
+
 		FGameEntityData PinkyBlasterBulletEntityData = FGameEntityData(
 			50.0f,
 			60.0f,
@@ -120,6 +132,12 @@ namespace ge
 			5);
 
 		// Planets
+		FGameEntityData PurpleDefenseForcePlanetEntityData = FGameEntityData(
+			5000.0f,
+			5000.0f,
+			0,
+			0);
+
 		FGameEntityData BrownDefenseForcePlanetEntityData = FGameEntityData(
 			5000.0f,
 			5000.0f,

@@ -13,8 +13,8 @@ namespace ge
 		SetSpaceBootsImpulse(GameData->MrBluey.JumpImpulse);
 		SetSpaceBootsSpeed(GameData->MrBluey.SurfaceThrust);
 
-		PhysicalComp->SetBaseHealth(9001.0f);
-		PhysicalComp->SetHealth(9001.0f);
+		PhysicalComp->SetBaseHealth(19001.0f);
+		PhysicalComp->SetHealth(19001.0f);
 		PhysicalComp->SetDamage(100.0f);
 		PhysicalComp->SetReward(0);
 

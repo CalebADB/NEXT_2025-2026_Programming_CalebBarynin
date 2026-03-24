@@ -47,6 +47,7 @@ namespace ge
 
 	public:
 		void AddPlanetInfoComp(ADefenseForcePlanet* DefenseForcePlanet);
+		void SetPlanetHealth(ADefenseForcePlanet* DefenseForcePlanet, float BaseHealth, float Health);
 	};
 };
 

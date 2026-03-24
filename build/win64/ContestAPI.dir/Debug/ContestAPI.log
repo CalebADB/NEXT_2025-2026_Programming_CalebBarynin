@@ -1,6 +1,10 @@
-﻿  SimpleController.cpp
+﻿  Building Custom Rule C:/Users/TN-2019/Desktop/Work/Ubisoft/Next2026/NEXT_2025-2026_Programming_CalebBarynin/CMakeLists.txt
+  SimpleController.cpp
+  SimpleSound.cpp
   SimpleSprite.cpp
   app.cpp
   main.cpp
+  miniaudio.cpp
+  stb_image.cpp
   Generating Code...
   ContestAPI.vcxproj -> C:\Users\TN-2019\Desktop\Work\Ubisoft\Next2026\NEXT_2025-2026_Programming_CalebBarynin\build\win64\Debug\ContestAPI.lib

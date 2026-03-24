@@ -580,7 +580,8 @@ namespace ge
     }
     void GPhysicsManagerComp::HandleGameEntityCollision(GPhysicalComp* PhysicalComp1, GPhysicalComp* PhysicalComp2)
     {
-        if ((PhysicalComp1->GetCollisionMask() == ECollisionMask::Bluey && PhysicalComp2->GetCollisionMask() == ECollisionMask::Pinky))
+        if ((PhysicalComp1->GetCollisionMask() == ECollisionMask::Bluey && PhysicalComp2->GetCollisionMask() == ECollisionMask::Pinky)||
+            (PhysicalComp1->GetCollisionMask() == ECollisionMask::BlueyPlanet && PhysicalComp2->GetCollisionMask() == ECollisionMask::Pinky))
         {
             float Health1 = PhysicalComp1->GetHealth();
             float Health2 = PhysicalComp2->GetHealth();
@@ -599,11 +600,13 @@ namespace ge
             PhysicalComp1->SetHealth(Health1);
             PhysicalComp2->SetHealth(Health2);
 
+            debug::Output(debug::EOutputType::ToScreen, "HandleGameEntityCollision: Health1_%.01f, Health2_%.01f", Health1, Health2);
+
             //debug::Output(debug::EOutputType::ToScreen, "D1_%.02f NH1_%.02f, D2_%.02f NH2_%.02f.  PC1_%s Collided With PC2_%s", Damage1, Damage2, PhysicalComp1->GetHealth(), PhysicalComp2->GetHealth(), PhysicalComp1->GetActorRoot()->GetCharName(), PhysicalComp2->GetActorRoot()->GetCharName());
 
             if (Health1 <= 0.0f)
             {
-                ((AActor*)(PhysicalComp1->GetActorRoot()))->Destroy();
+                debug::Output(debug::ToScreenFrameLife_C, "Actor_%s, is CollisionMask_Bluey, and is now negative health_%.0f", PhysicalComp1->GetActorRoot()->GetName(), Health1);
             }
 
             if (Health2 <= 0.0f)
@@ -612,6 +615,11 @@ namespace ge
                 ((AActor*)(PhysicalComp2->GetActorRoot()))->Destroy();
             }
 
+            if (PhysicalComp1->GetCollisionMask() == ECollisionMask::BlueyPlanet)
+            {
+                ADefenseForcePlanet* DefenseForcePlanet = ((ADefenseForcePlanet*)PhysicalComp1->GetActorRoot());
+                DefenseForcePlanet->SetHealth(Health1);
+            }
 
             //GGameEntityComp* GameEntityComp1 = PhysicalComp1->GetGameEntityComp();
             //GGameEntityComp* GameEntityComp2 = PhysicalComp2->GetGameEntityComp();

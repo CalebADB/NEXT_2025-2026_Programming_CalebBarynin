@@ -38,10 +38,10 @@ namespace ge
 
 		float FrameBorder = 20.0f;
 
-		float LeftComponentsLength = 650.0f;
+		float LeftComponentsLength = 900.0f;
 
 		float UnlockBoxHeight = 180.0f;
-		float DefenseForceLevelBoxHeight = 400.0f;
+		float DefenseForceLevelBoxHeight = 600.0f;
 		float TitleBoxHeight = APP_INIT_WINDOW_HEIGHT - DefenseForceLevelBoxHeight - UnlockBoxHeight;
 
 	public:

@@ -15,6 +15,8 @@ namespace ge
         float SurfaceRadius = 5.0f;
         ADefenseForcePlanet::Initialize("Brown Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorBrownPlanet());
 
+        PlanetLockedParamText = { { "Unlocked at Phase 2" } };
+
         GTurretTrackComp* TurretTrackComp1 = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp1"));
         AttachComp(this, TurretTrackComp1);
         TurretTrackComp1->Initialize(SurfaceRadius, math::MVector3::ForwardVector(), math::MVector3::GetColorGold());

@@ -33,7 +33,8 @@ namespace ge
 		virtual void RenderUI();
 
 	public:
-		void SetValues();
+		void SetValues(float BaseHealth, float Health);
+		bool GetIsSamePlanet(ADefenseForcePlanet* DefenseForcePlanet);
 	};
 };
 

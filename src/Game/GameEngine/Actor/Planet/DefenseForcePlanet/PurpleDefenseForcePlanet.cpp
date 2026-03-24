@@ -14,7 +14,9 @@ namespace ge
     void APurpleDefenseForcePlanet::Initialize()
     {
         float SurfaceRadius = 12.0f;
-        ADefenseForcePlanet::Initialize("Purple Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorPurplePlanet());
+        ADefenseForcePlanet::Initialize("Purple Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 3, 50, math::MVector3::GetColorPurplePlanet());
+
+        PlanetLockedParamText = { { "Unlocked at Phase 1" } };
 
         OrbitingPlanet->Initialize(5, 1, 10, math::MVector3::GetColorPurplePlanet() * 0.6, SurfaceRadius * 2, 10 * math::M_DEG_TO_RAD, 0, math::MVector3(0,1,0).GetNormalized());
         this->AttachActor(OrbitingPlanet);

@@ -10,6 +10,7 @@ namespace ge
     enum struct ECollisionMask
     {
         Bluey,
+        BlueyPlanet,
         Pinky,
         Null
     };

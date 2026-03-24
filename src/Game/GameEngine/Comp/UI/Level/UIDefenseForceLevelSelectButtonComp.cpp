@@ -4,7 +4,8 @@ namespace ge
 {
 	void GUIDefenseForceLevelSelectButtonComp::Initialize(math::MVector2 Position, GUICursorComp* CursorComp, int LevelNumber, int LevelReward)
 	{
-		GUILevelSelectButtonComp::Initialize(Position, math::MVector2(175.f, 250.0f), CursorComp);
+		GUILevelSelectButtonComp::Initialize(Position, math::MVector2(225.f, 375.0f), CursorComp);
+
 		std::vector<std::vector<std::string>> BaseStrings =
 		{
 			{ "Level: " },
