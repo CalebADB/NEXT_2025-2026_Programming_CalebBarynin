@@ -29,7 +29,7 @@ namespace ge
         {
             GTurretMuzzleComp* MuzzleComp = GAMEWORLD->NewComp<GTurretMuzzleComp>(std::string("TurretMuzzleComp"));
             AttachComp(this, MuzzleComp);
-            math::MVector3 MuzzleDirection = MuzzleDisplacment.GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::RightVector(), MuzzleOffset + (Idx * MuzzleSpacing)).GetNormalized()).GetNormalized();
+            math::MVector3 MuzzleDirection = MuzzleDisplacment.GetRotatedBy(math::MQuaternion::FromAxisAngle(math::MVector3::ForwardVector(), MuzzleOffset + (Idx * MuzzleSpacing)).GetNormalized()).GetNormalized();
             MuzzleComp->Initialize(MuzzleDirection, BulletType, ReloadPeriod, ExitSpeed);
             math::MTransformData TransformData = math::MTransformData::Identity();
             TransformData.Translate(MuzzleDirection * MuzzleDisplacment.GetMagnitude());

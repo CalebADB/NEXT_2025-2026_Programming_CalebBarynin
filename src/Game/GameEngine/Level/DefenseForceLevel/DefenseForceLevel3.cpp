@@ -35,7 +35,7 @@ namespace ge
         BrownDefenseForcePlanet->Initialize();
         BrownDefenseForcePlanet->SetGameEntityData(GameData->BrownDefenseForcePlanetEntityData);
 
-        MrBluey = BuildMrBluey(GameData, math::MVector3(10.0f, 10.0f, 10.0f));
+        MrBluey = BuildMrBluey(GameData, math::MVector3(20.0f, 0.0f, -10.0f));
         MrBluey->PlayerBuildingArmComp->UnlockDefenseForcePlanet(PurpleDefenseForcePlanet);
 
         GUIDefenseForceNavOverlayComp* UIDefenseForceNavOverlayComp = GAMEWORLD->NewComp<GUIDefenseForceNavOverlayComp>("DefenseForceNavOverlayComp");
@@ -61,7 +61,7 @@ namespace ge
 
         FDefenseForcePhaseData DefenseForcePhaseData1;
 
-        DefenseForcePhaseData1.PreceedingTime = 5.0f;
+        DefenseForcePhaseData1.PreceedingTime = 4.0f;
         DefenseForcePhaseData1.PreceedingBaseText = { "We must defend against Dr Pinky." };
         DefenseForcePhaseData1.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
         DefenseForcePhaseData1.ActiveBaseText = { "You can purchase turrets from the shop!" };
@@ -72,22 +72,22 @@ namespace ge
 
         FDefenseForcePhaseData DefenseForcePhaseData2;
 
-        DefenseForcePhaseData2.PreceedingTime = 8.0f;
+        DefenseForcePhaseData2.PreceedingTime = 4.0f;
         DefenseForcePhaseData2.PreceedingBaseText = { "Watch out! They're coming for the Emerald Planet" };
         DefenseForcePhaseData2.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
         DefenseForcePhaseData2.ActiveBaseText = { "Use melee and bullets to defend the Emerald Planet!" };
-        DefenseForcePhaseData2.ProceedingTime = 5.0f;
+        DefenseForcePhaseData2.ProceedingTime = 4.0f;
         DefenseForcePhaseData2.ProceedingBaseText = { "Good Job!" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData2);
 
         FDefenseForcePhaseData DefenseForcePhaseData3;
 
-        DefenseForcePhaseData3.PreceedingTime = 8.0f;
+        DefenseForcePhaseData3.PreceedingTime = 10.0f;
         DefenseForcePhaseData3.PreceedingBaseText = { "Here comes the big wave. Prepare your planets" };
         DefenseForcePhaseData3.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::Timed);
-        DefenseForcePhaseData3.AllottedTime = 10.0f;
-        DefenseForcePhaseData3.ActiveBaseText = { "Next wave coming in 10 seconds." };
+        DefenseForcePhaseData3.AllottedTime = 20.0f;
+        DefenseForcePhaseData3.ActiveBaseText = { "Next wave coming in 20 seconds." };
         DefenseForcePhaseData3.ProceedingTime = 0.0f;
         DefenseForcePhaseData3.ProceedingBaseText = { "" };
 
@@ -100,7 +100,7 @@ namespace ge
         DefenseForcePhaseData4.PhaseEndTypes.push_back(EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed);
         DefenseForcePhaseData4.ActiveBaseText = { "They're attacking the emerald planet" };
         DefenseForcePhaseData4.ProceedingTime = 5.0f;
-        DefenseForcePhaseData4.ProceedingBaseText = { "Congrats! We have defended against the evil Dr Pinky!" };
+        DefenseForcePhaseData4.ProceedingBaseText = { "Congrats! You defended against the evil Dr Pinky!" };
 
         DefenseForcePhaseDatas.push_back(DefenseForcePhaseData4);
 
@@ -125,7 +125,7 @@ namespace ge
 
                 PurpleDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
-                    0.0f, -25.0f);
+                    10.0f, -45.0f);
             }
 
             int NumMrPinkyTargetActors = 0;
@@ -191,7 +191,7 @@ namespace ge
             int Track0PinkyBlasterTurretCount = 3;
             for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
             {
-                float Radius = 20.0f;
+                float Radius = 35.0f;
 
                 PurpleDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyShotgun, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),
@@ -201,7 +201,7 @@ namespace ge
             int Track1PinkyBlasterTurretCount = 3;
             for (int Idx = 0; Idx < Track1PinkyBlasterTurretCount; Idx++)
             {
-                float Radius = 20.0f;
+                float Radius = 35.0f;
 
                 PurpleDefenseForcePlanet->PlaceTurret(1, ETurretType::PinkyShotgun, Radius,
                     Idx * (math::M_DEG360 / Track1PinkyBlasterTurretCount),
@@ -222,10 +222,10 @@ namespace ge
         case 3:
         {
             // Pink
-            int Track0PinkyBlasterTurretCount = 7;
+            int Track0PinkyBlasterTurretCount = 5;
             for (int Idx = 0; Idx < Track0PinkyBlasterTurretCount; Idx++)
             {
-                float Radius = 20.0f;
+                float Radius = 30.0f;
 
                 BrownDefenseForcePlanet->PlaceTurret(0, ETurretType::PinkyBlaster, Radius,
                     Idx * (math::M_DEG360 / Track0PinkyBlasterTurretCount),

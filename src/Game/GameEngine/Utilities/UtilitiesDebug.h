@@ -77,7 +77,7 @@ namespace ge
 
             if (Type == EOutputType::ToScreen)
             {
-                OutputLog.Log.push_back(Buffer);
+                //OutputLog.Log.push_back(Buffer);
             }
             else if (Type == EOutputType::ToScreenFrameLife_A)
             {
@@ -89,7 +89,7 @@ namespace ge
             }
             else if (Type == EOutputType::ToScreenFrameLife_C)
             {
-                OutputLogFrameLife.Log.push_back(Buffer);
+                //OutputLogFrameLife.Log.push_back(Buffer);
             }
             else
             {

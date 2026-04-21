@@ -54,7 +54,7 @@ namespace ge
 			TextComp->SetBaseText(
 				{
 					{ GameLevel->GetDefenseForcePhaseData().PreceedingBaseText },
-					{"Preceeding Phase: ", "/"}
+					{"Preceeding Phase: ", "/", "s"}
 				});
 			break;
 		}
@@ -74,12 +74,12 @@ namespace ge
 				{
 				case EDefenseForcePhaseEndType::Timed:
 				{
-					ParamStrings.push_back({ "Time: ", "/"});
+					ParamStrings.push_back({ "Time: ", "/", "s"});
 					break;
 				}
 				case EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed:
 				{
-					ParamStrings.push_back({ "Targets Remaining: ", "/" });
+					ParamStrings.push_back({ "Targets Remaining: ", "/", "s" });
 					break;
 				}
 				}
@@ -94,7 +94,7 @@ namespace ge
 			TextComp->SetBaseText(
 				{
 					GameLevel->GetDefenseForcePhaseData().ProceedingBaseText,
-					{"Proceeding Phase: ", "/"}
+					{"Proceeding Phase: ", "/", "s"}
 				});
 			break;
 		}
@@ -110,7 +110,7 @@ namespace ge
 			TextComp->SetParamText(
 				{
 					{ "" },
-					{ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().PreceedingTime) }
+					{ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().PreceedingTime) , ""}
 				});
 			break;
 		}
@@ -130,7 +130,7 @@ namespace ge
 				{
 				case EDefenseForcePhaseEndType::Timed:
 				{
-					ParamStrings.push_back({ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().AllottedTime) });
+					ParamStrings.push_back({ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().AllottedTime) , "" });
 					break;
 				}
 				case EDefenseForcePhaseEndType::MrPinkyTargetsDestroyed:
@@ -150,7 +150,7 @@ namespace ge
 			TextComp->SetParamText(
 				{
 					{ "" },
-					{ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().ProceedingTime) }
+					{ std::to_string((int)GameLevel->GetPhaseStepTime()), std::to_string((int)GameLevel->GetDefenseForcePhaseData().ProceedingTime), ""}
 				});
 			break;
 		}

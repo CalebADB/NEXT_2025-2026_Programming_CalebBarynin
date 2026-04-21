@@ -40,6 +40,7 @@ namespace ge
 
 		math::MVector3 TrackOrigin = math::MVector3::UpVector();
 		math::MVector3 Axis = math::MVector3::ForwardVector();
+		math::MQuaternion TrackRotation = math::MQuaternion::Identity(); 
 
 	public:
 		std::vector<FBlueyTurretTrackData> BlueyTurrets;

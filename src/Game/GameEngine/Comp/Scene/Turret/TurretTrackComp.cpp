@@ -25,10 +25,13 @@ namespace ge
 
 		TorusShapeComp->Initialize(Radius + PlanetDisplacement, true, Color, false);
 
+		TrackRotation = math::MQuaternion::RotationFromVectorToVector(math::MVector3::ForwardVector(), Axis).GetNormalized();
+
 		math::MTransformData TransformData = TorusShapeComp->GetLocalTransformData();
-		TransformData.Rotation = math::MQuaternion::RotationFromVectorToVector(math::MVector3::ForwardVector(), Axis);
+		TransformData.Rotation = TrackRotation;
 		TransformData.Stretch(math::MVector3(1.0f, 1.0f, 0.1f));
 		TorusShapeComp->SetLocalTransformData(TransformData);
+
 	}
 
 	void GTurretTrackComp::Update(float deltaTime)
@@ -175,8 +178,8 @@ namespace ge
 			math::MTransformData TransformData = math::MTransformData::Identity();
 
 			PinkyTurrets[Idx].AngularLocation += PinkyTurrets[Idx].RadianSpeed * deltaTime;
-
-			TransformData.Rotation = math::MQuaternion::FromAxisAngle(Axis, PinkyTurrets[Idx].AngularLocation);
+			
+			TransformData.Rotation = math::MQuaternion::FromAxisAngle(Axis, PinkyTurrets[Idx].AngularLocation) * TrackRotation;
 			TransformData.Position = (TrackOrigin * PinkyTurrets[Idx].Distance).GetRotatedBy(TransformData.Rotation).GetRotatedBy(PinkyTurrets[Idx].RotationalOffset);
 
 			PinkyTurrets[Idx].Turret->SetLocalTransformData(TransformData);

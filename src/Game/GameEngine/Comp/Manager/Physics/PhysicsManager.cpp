@@ -247,9 +247,9 @@ namespace ge
         {
             for (GPhysicalComp* PhysicalComp2 : PhysicalComps)
             {
-                if (PhysicalComp1 == PhysicalComp2) continue;
-
                 if (PhysicalComp1->GetCollisionMask() == PhysicalComp2->GetCollisionMask()) continue;
+
+                if (PhysicalComp1 == PhysicalComp2) continue;
 
                 if (!GPhysicalComp::CalcCollision(PhysicalComp1, PhysicalComp2)) continue;
 
@@ -589,6 +589,11 @@ namespace ge
                 Health2 <= 0.0f)
             {
                 return;
+            }
+
+            if (PhysicalComp2->GetPhysicalType() == EPhysicalType::Trigger)
+            {
+                float debug = 1.0f;
             }
 
             float Damage1 = PhysicalComp1->GetDamage();

@@ -18,7 +18,7 @@ namespace ge
 
         PlanetLockedParamText = { { "Unlocked at Phase 1" } };
 
-        OrbitingPlanet->Initialize(5, 1, 10, math::MVector3::GetColorPurplePlanet() * 0.6, SurfaceRadius * 2, 10 * math::M_DEG_TO_RAD, 0, math::MVector3(0,1,0).GetNormalized());
+        OrbitingPlanet->Initialize(5, 2, 20, math::MVector3::GetColorPurplePlanet() * 0.6, 28, 10 * math::M_DEG_TO_RAD, 90 * math::M_DEG_TO_RAD, math::MVector3(0,1,0).GetNormalized());
         this->AttachActor(OrbitingPlanet);
 
         GTurretTrackComp* TurretTrackComp1 = GAMEWORLD->NewComp<GTurretTrackComp>(std::string("TurretTrackComp1"));

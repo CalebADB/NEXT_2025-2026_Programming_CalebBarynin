@@ -61,7 +61,7 @@ namespace ge
             DefenseForceRuleData,
             1.0f, math::MVector3(0, 0.0f, 0), math::MVector3::GetColorDarkGold()
         );
-
+        MrBluey->SetGameEntityData(GameData->MrBlueyEntityData);
         Player = MrBluey;
 
         return MrBluey;
@@ -151,7 +151,7 @@ namespace ge
                 {
                 case EDefenseForcePhaseEndType::Timed:
                 { 
-                    if (PhaseStepTime < DefenseForcePhaseDatas[PhaseIdx].AllottedTime)
+                    if (PhaseStepTime > DefenseForcePhaseDatas[PhaseIdx].AllottedTime)
                     {
                         bIsPhaseEnded = true;
                     }

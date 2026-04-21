@@ -31,6 +31,8 @@ namespace ge
 		int Money = 0;
 
 	protected:
+		FGameEntityData GameEntityData = FGameEntityData();
+
 		AParticleEffect* ParticleEffect = nullptr;
 
 		GPlayerPhysicalComp* PhysicalComp = nullptr;
@@ -70,6 +72,8 @@ namespace ge
 		GCameraComp* GetActiveCamera();
 
 		void AddPlanetStore(APlanetStore* PlanetStore);
+
+		void SetGameEntityData(FGameEntityData GameEntityData);
 
 	private:
 		void HandleSnapToTurretTrack();

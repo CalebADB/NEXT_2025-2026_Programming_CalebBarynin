@@ -94,8 +94,14 @@ namespace ge
 	{
 	public:
 		// Mr Bluey Team
+		FGameEntityData MrBlueyEntityData = FGameEntityData(
+			20000.0f,
+			200.0f,
+			0,
+			0);
+
 		FGameEntityData BlueyBlasterTurretEntityData = FGameEntityData(
-			1000.0f,
+			10000.0f,
 			1000.0f,
 			600,
 			0);
@@ -107,8 +113,8 @@ namespace ge
 			0);
 
 		FGameEntityData BlueyBlasterBulletEntityData = FGameEntityData(
-			500.0f,
-			60.0f,
+			100.0f,
+			150.0f,
 			0,
 			0);
 
@@ -190,7 +196,7 @@ namespace ge
 
 		struct FMrBlueyData
 		{
-			float Money = 100.0f;
+			float Money = 10000.0f;
 
 			int DefenseForceLevelsUnlocked = 3;
 

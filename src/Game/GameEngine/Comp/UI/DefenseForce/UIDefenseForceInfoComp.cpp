@@ -54,10 +54,10 @@ namespace ge
 		GUIComp::UpdateUI();
 
 		DefenseForcePhaseInfoComp->UpdateUI();
-		if (MrBluey->GetHealth() != MrBluey->GetBaseHealth())
-		{
-			debug::Output(debug::EOutputType::Always, "Debug: Health_%f, BaseHealth_%f", MrBluey->GetHealth(), MrBluey->GetBaseHealth());
-		}
+		//if (MrBluey->GetHealth() != MrBluey->GetBaseHealth())
+		//{
+		//	debug::Output(debug::EOutputType::Always, "Debug: Health_%f, BaseHealth_%f", MrBluey->GetHealth(), MrBluey->GetBaseHealth());
+		//}
 		MrBlueyHealthBarComp->SetScalar(MrBluey->GetHealth() / MrBluey->GetBaseHealth());
 
 		for (GUIDefenseForcePlanetInfoComp* PlanetInfoComp : PlanetInfoComps)

@@ -13,7 +13,7 @@ namespace ge
     void ABrownDefenseForcePlanet::Initialize()
     {
         float SurfaceRadius = 5.0f;
-        ADefenseForcePlanet::Initialize("Brown Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 50, math::MVector3::GetColorBrownPlanet());
+        ADefenseForcePlanet::Initialize("Brown Planet", 1.0f, math::MVector3::ZeroVector(), SurfaceRadius, 1, 30, math::MVector3::GetColorBrownPlanet());
 
         PlanetLockedParamText = { { "Unlocked at Phase 2" } };
 
