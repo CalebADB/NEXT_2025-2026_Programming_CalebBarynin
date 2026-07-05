@@ -17,7 +17,7 @@ namespace ge
 	class GDefenseForceDebugLevel1 : public GGameLevel
 	{
 	private:
-		ABrownDefenseForcePlanet* BrownDefenseForcePlanet = nullptr;
+		ASpherePlanet* DebugPlanet = nullptr;
 
 	public:
 		GDefenseForceDebugLevel1(const std::string& Name)
